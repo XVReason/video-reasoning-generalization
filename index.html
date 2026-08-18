@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/style.css">
+<script src="static/js/charts.js" defer></script>
 </head>
 <body>
 
@@ -50,10 +51,20 @@
 
 <section>
   <div class="container">
-    <figure>
-      <img src="static/images/teaser.png" alt="Overview: abstract reasoning as video generation, and benchmark results across four domains">
-      <figcaption><b>(a)</b> An abstract-reasoning video poses a visual puzzle; the model must reason to generate the solution video. Fine-tuning on such clips generalizes to three unrelated domains. <b>(b&ndash;e)</b> On all four benchmarks reasoning fine-tuning beats the base model, and ReasonGraft, a 3:7 weight-space blend of a reasoning LoRA and an in-domain LoRA, beats in-domain fine-tuning on every application domain.</figcaption>
-    </figure>
+    <div class="teaser">
+      <div class="teaser-left">
+        <img src="static/images/teaser_a.png" alt="Abstract reasoning as video generation">
+      </div>
+      <div class="teaser-right">
+        <div class="panel-title">Benchmark results (Wan2.2-I2V-A14B)</div>
+        <div id="lg-results"></div>
+        <div class="grid2">
+          <div id="ch-abs"></div><div id="ch-perc"></div>
+          <div id="ch-emb"></div><div id="ch-sim"></div>
+        </div>
+      </div>
+    </div>
+    <p class="figcap"><b>Left:</b> an abstract-reasoning video poses a visual puzzle; the model must reason to generate the solution video. Fine-tuning on such clips generalizes to three unrelated domains. <b>Right:</b> on all four benchmarks reasoning fine-tuning beats the base model, and ReasonGraft (RG), a 3:7 weight-space blend of a reasoning LoRA and an in-domain LoRA, beats in-domain fine-tuning on every application domain.</p>
   </div>
 </section>
 
@@ -68,10 +79,8 @@
   <div class="container">
     <h2>Asymmetric generalization</h2>
     <p>We post-train Wan2.2-I2V-A14B and LTX-2.3-I2V separately on each of the four domains with the same sample budget, optimizer, LoRA configuration and inference settings, and evaluate every resulting model on all four benchmarks. Read as a whole, exactly one row of the resulting matrix is positive in every column: training on abstract reasoning improves perception, embodied manipulation and world simulation, while every application-domain source regresses on at least one benchmark outside its own domain. The mean off-diagonal gain is +24.6% for the abstract-reasoning row against +8.9%, +2.3% and +2.6% for the embodied, perception and simulation rows; the same sign pattern holds on the second backbone (Pearson 0.96 across the 16 cells).</p>
-    <figure class="narrow">
-      <img src="static/images/matrix_heatmap.png" alt="4x4 cross-domain matrix on Wan2.2">
-      <figcaption>The 4&times;4 cross-domain matrix on Wan2.2-I2V-A14B (relative &Delta; over the base model). Rows are training domains, columns are benchmarks; the last column is the mean off-diagonal &Delta;.</figcaption>
-    </figure>
+    <div class="hm" id="ch-heat"></div>
+    <p class="figcap">The 4&times;4 cross-domain matrix on Wan2.2-I2V-A14B (relative &Delta; over the base model). Rows are training domains, columns are benchmarks; the last column is the mean off-diagonal &Delta;. Boxed diagonal cells are in-domain fine-tuning.</p>
   </div>
 </section>
 
@@ -84,10 +93,18 @@
       <div class="take"><b>Data scale</b>In-domain scores keep rising from 10K to 200K clips, but the cross-domain gain peaks at 50K and then declines. The stronger the fit, the weaker the generalization.</div>
       <div class="take"><b>Data composition</b>Splitting the corpus into reasoning and instruction-following task types, the instruction-following subset carries most of the gain on the application domains; the two subsets write to different parts of the network.</div>
     </div>
-    <figure>
-      <img src="static/images/analysis_figure.png" alt="Factors governing generalization">
-      <figcaption><b>(a)</b> LoRA vs.&nbsp;full fine-tuning. <b>(b)</b> Data scale sweep. <b>(c)</b> Reasoning vs.&nbsp;instruction-following subsets on the three application domains. <b>(d)</b> The same split on the abstract benchmark, by task type.</figcaption>
-    </figure>
+    <div class="panel-title">(a) Adaptation regime: relative &Delta; over the base model, LoRA vs. full fine-tuning (XVReason 50K)</div>
+    <div id="lg-a"></div>
+    <div class="narrow-wrap" id="ch-a"></div>
+    <div class="panel-title">(b) Data scale: scores after LoRA fine-tuning on 10K / 50K / 200K abstract-reasoning clips</div>
+    <div id="lg-b"></div>
+    <div class="grid4" id="ch-b"></div>
+    <div class="panel-title">(c) Data composition: instruction-following subset vs. full corpus vs. reasoning subset</div>
+    <div id="lg-c"></div>
+    <div class="grid4" id="ch-c"></div>
+    <div class="panel-title">(d) Generalization by task type on the abstract benchmark</div>
+    <div id="lg-d"></div>
+    <div class="narrow-wrap" id="ch-d"></div>
   </div>
 </section>
 
@@ -146,5 +163,45 @@
   </div>
 </footer>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var C = XV.C, $ = function (id) { return document.getElementById(id); };
+  // ---- headline results ----
+  XV.legend($("lg-results"), [["Base", C.base], ["Reasoning FT (full corpus)", C.reason], ["Reasoning subset", C.rsub], ["Instruction subset", C.isub], ["In-domain FT", C.indom], ["ReasonGraft ★", C.ours]]);
+  XV.bars($("ch-abs"), { title: "Abstract reasoning", ymin: 20, cats: [
+    { label: "Base", value: 37.1, color: C.base }, { label: "Reason", value: 61.8, color: C.reason },
+    { label: "R-sub", value: 58.4, color: C.rsub }, { label: "I-sub", value: 53.4, color: C.isub }], delta: [0, 1] });
+  XV.bars($("ch-perc"), { title: "Visual perception", ymin: 20, cats: [
+    { label: "Base", value: 32.5, color: C.base }, { label: "Reason", value: 46.2, color: C.reason },
+    { label: "R-sub", value: 41.7, color: C.rsub }, { label: "I-sub", value: 47.1, color: C.isub },
+    { label: "In-dom", value: 78.7, color: C.indom }, { label: "RG", value: 78.9, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
+  XV.bars($("ch-emb"), { title: "Embodied manipulation", ymin: 35, cats: [
+    { label: "Base", value: 40.7, color: C.base }, { label: "Reason", value: 49.1, color: C.reason },
+    { label: "R-sub", value: 47.4, color: C.rsub }, { label: "I-sub", value: 49.9, color: C.isub },
+    { label: "In-dom", value: 48.8, color: C.indom }, { label: "RG", value: 52.3, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
+  XV.bars($("ch-sim"), { title: "World simulation", ymin: 55, cats: [
+    { label: "Base", value: 62.0, color: C.base }, { label: "Reason", value: 68.6, color: C.reason },
+    { label: "R-sub", value: 64.5, color: C.rsub }, { label: "I-sub", value: 68.5, color: C.isub },
+    { label: "In-dom", value: 69.4, color: C.indom }, { label: "RG", value: 69.7, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
+  // ---- heatmap ----
+  XV.heatmap($("ch-heat"), { cols: ["Abstract", "Embodied", "Perception", "Simulation"], rows: ["Abstract", "Embodied", "Perception", "Simulation"],
+    base: [37.1, 40.7, 32.47, 61.99], abs: [[61.82, 49.1, 46.21, 68.64], [36.51, 48.8, 38.94, 67.09], [42.27, 38.2, 78.72, 61.38], [31.24, 47.3, 34.90, 69.39]] });
+  // ---- factors ----
+  XV.legend($("lg-a"), [["LoRA (50K)", C.reason], ["Full fine-tuning (50K)", C.ours]]);
+  XV.dotline($("ch-a"), { w: 520, h: 230, cats: ["Abstract\n(ID)", "Abstract\n(OOD)", "Embodied", "Perception", "Simulation"],
+    series: [{ name: "LoRA", color: C.reason, values: [64.5, 69.8, 20.6, 42.3, 10.7] }, { name: "Full FT", color: C.ours, values: [72.6, 48.5, -21.4, 37.3, -5.7] }] });
+  XV.legend($("lg-b"), [["10K", C.scale[0]], ["50K", C.scale[1]], ["200K", C.scale[2]]]);
+  var B = { "Abstract": [58.7, 61.8, 63.7], "Embodied": [50.6, 49.1, 48.0], "Perception": [43.4, 46.2, 45.1], "Simulation": [67.5, 68.6, 66.8] };
+  Object.keys(B).forEach(function (k) { var d = document.createElement("div"); $("ch-b").appendChild(d);
+    XV.bars(d, { title: k, w: 220, h: 190, cats: ["10K", "50K", "200K"].map(function (l, i) { return { label: l, value: B[k][i], color: C.scale[i] }; }) }); });
+  XV.legend($("lg-c"), [["Instruction subset", C.ours], ["Full corpus", C.full], ["Reasoning subset", C.reason]]);
+  var Cc = { "Abstract": [53.4, 61.8, 58.4], "Embodied": [49.9, 49.1, 47.4], "Perception": [47.1, 46.2, 41.7], "Simulation": [68.5, 68.6, 64.5] };
+  Object.keys(Cc).forEach(function (k) { var d = document.createElement("div"); $("ch-c").appendChild(d);
+    XV.bars(d, { title: k, w: 220, h: 190, cats: ["Instr.", "Full", "Reason."].map(function (l, i) { return { label: l, value: Cc[k][i], color: [C.ours, C.full, C.reason][i] }; }) }); });
+  XV.legend($("lg-d"), [["FT on instruction subset", C.ours], ["FT on reasoning subset", C.reason]]);
+  XV.grouped($("ch-d"), { w: 520, h: 240, groups: ["Reason.", "Instr.", "Reason.", "Instr."], sub: [["In-domain", 0, 1], ["Out-of-domain", 2, 3]],
+    series: [{ name: "Instr FT", color: C.ours, values: [50.8, 63.6, 48.2, 52.1] }, { name: "Reason FT", color: C.reason, values: [72.5, 50.4, 65.3, 48.2] }] });
+});
+</script>
 </body>
 </html>
