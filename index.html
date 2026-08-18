@@ -51,20 +51,10 @@
 
 <section>
   <div class="container">
-    <div class="teaser">
-      <div class="teaser-left">
-        <img src="static/images/teaser_a.png" alt="Abstract reasoning as video generation">
-      </div>
-      <div class="teaser-right">
-        <div class="panel-title">Benchmark results (Wan2.2-I2V-A14B)</div>
-        <div id="lg-results"></div>
-        <div class="grid2">
-          <div id="ch-abs"></div><div id="ch-perc"></div>
-          <div id="ch-emb"></div><div id="ch-sim"></div>
-        </div>
-      </div>
-    </div>
-    <p class="figcap"><b>Left:</b> an abstract-reasoning video poses a visual puzzle; the model must reason to generate the solution video. Fine-tuning on such clips generalizes to three unrelated domains. <b>Right:</b> on all four benchmarks reasoning fine-tuning beats the base model, and ReasonGraft (RG), a 3:7 weight-space blend of a reasoning LoRA and an in-domain LoRA, beats in-domain fine-tuning on every application domain.</p>
+    <figure>
+      <img src="static/images/teaser.png" alt="Overview: abstract reasoning as video generation, and benchmark results across four domains">
+      <figcaption><b>(a)</b> An abstract-reasoning video poses a visual puzzle; the model must reason to generate the solution video. Fine-tuning on such clips generalizes to three unrelated domains. <b>(b&ndash;e)</b> On all four benchmarks reasoning fine-tuning beats the base model, and ReasonGraft, a 3:7 weight-space blend of a reasoning LoRA and an in-domain LoRA, beats in-domain fine-tuning on every application domain.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -79,8 +69,11 @@
   <div class="container">
     <h2>Asymmetric generalization</h2>
     <p>We post-train Wan2.2-I2V-A14B and LTX-2.3-I2V separately on each of the four domains with the same sample budget, optimizer, LoRA configuration and inference settings, and evaluate every resulting model on all four benchmarks. Read as a whole, exactly one row of the resulting matrix is positive in every column: training on abstract reasoning improves perception, embodied manipulation and world simulation, while every application-domain source regresses on at least one benchmark outside its own domain. The mean off-diagonal gain is +24.6% for the abstract-reasoning row against +8.9%, +2.3% and +2.6% for the embodied, perception and simulation rows; the same sign pattern holds on the second backbone (Pearson 0.96 across the 16 cells).</p>
-    <div class="hm" id="ch-heat"></div>
-    <p class="figcap">The 4&times;4 cross-domain matrix on Wan2.2-I2V-A14B (relative &Delta; over the base model). Rows are training domains, columns are benchmarks; the last column is the mean off-diagonal &Delta;. Boxed diagonal cells are in-domain fine-tuning.</p>
+    <div class="hm2">
+      <div><div class="panel-title center">Wan2.2-I2V-A14B</div><div id="ch-heat"></div></div>
+      <div><div class="panel-title center">LTX-2.3-I2V</div><div id="ch-heat-ltx"></div></div>
+    </div>
+    <p class="figcap">The 4&times;4 cross-domain matrices on both backbones (relative &Delta; over each base model). Rows are training domains, columns are benchmarks; the last column is the mean off-diagonal &Delta;. Boxed diagonal cells are in-domain fine-tuning; on both backbones the abstract-reasoning row is the only one that is positive in every column.</p>
   </div>
 </section>
 
@@ -166,26 +159,11 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var C = XV.C, $ = function (id) { return document.getElementById(id); };
-  // ---- headline results ----
-  XV.legend($("lg-results"), [["Base", C.base], ["Reasoning FT (full corpus)", C.reason], ["Reasoning subset", C.rsub], ["Instruction subset", C.isub], ["In-domain FT", C.indom], ["ReasonGraft ★", C.ours]]);
-  XV.bars($("ch-abs"), { title: "Abstract reasoning", ymin: 20, cats: [
-    { label: "Base", value: 37.1, color: C.base }, { label: "Reason", value: 61.8, color: C.reason },
-    { label: "R-sub", value: 58.4, color: C.rsub }, { label: "I-sub", value: 53.4, color: C.isub }], delta: [0, 1] });
-  XV.bars($("ch-perc"), { title: "Visual perception", ymin: 20, cats: [
-    { label: "Base", value: 32.5, color: C.base }, { label: "Reason", value: 46.2, color: C.reason },
-    { label: "R-sub", value: 41.7, color: C.rsub }, { label: "I-sub", value: 47.1, color: C.isub },
-    { label: "In-dom", value: 78.7, color: C.indom }, { label: "RG", value: 78.9, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
-  XV.bars($("ch-emb"), { title: "Embodied manipulation", ymin: 35, cats: [
-    { label: "Base", value: 40.7, color: C.base }, { label: "Reason", value: 49.1, color: C.reason },
-    { label: "R-sub", value: 47.4, color: C.rsub }, { label: "I-sub", value: 49.9, color: C.isub },
-    { label: "In-dom", value: 48.8, color: C.indom }, { label: "RG", value: 52.3, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
-  XV.bars($("ch-sim"), { title: "World simulation", ymin: 55, cats: [
-    { label: "Base", value: 62.0, color: C.base }, { label: "Reason", value: 68.6, color: C.reason },
-    { label: "R-sub", value: 64.5, color: C.rsub }, { label: "I-sub", value: 68.5, color: C.isub },
-    { label: "In-dom", value: 69.4, color: C.indom }, { label: "RG", value: 69.7, color: C.ours, mark: "★" }], delta: [4, 5, C.ours] });
   // ---- heatmap ----
   XV.heatmap($("ch-heat"), { cols: ["Abstract", "Embodied", "Perception", "Simulation"], rows: ["Abstract", "Embodied", "Perception", "Simulation"],
     base: [37.1, 40.7, 32.47, 61.99], abs: [[61.82, 49.1, 46.21, 68.64], [36.51, 48.8, 38.94, 67.09], [42.27, 38.2, 78.72, 61.38], [31.24, 47.3, 34.90, 69.39]] });
+  XV.heatmap($("ch-heat-ltx"), { cols: ["Abstract", "Embodied", "Perception", "Simulation"], rows: ["Abstract", "Embodied", "Perception", "Simulation"],
+    base: [35.10, 35.2, 28.76, 58.69], abs: [[53.04, 39.3, 36.46, 65.99], [36.32, 40.9, 33.77, 52.16], [36.54, 22.1, 68.67, 55.63], [33.72, 35.1, 30.64, 70.38]] });
   // ---- factors ----
   XV.legend($("lg-a"), [["LoRA (50K)", C.reason], ["Full fine-tuning (50K)", C.ours]]);
   XV.dotline($("ch-a"), { w: 520, h: 230, cats: ["Abstract\n(ID)", "Abstract\n(OOD)", "Embodied", "Perception", "Simulation"],
