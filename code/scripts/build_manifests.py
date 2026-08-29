@@ -87,36 +87,19 @@ def simulation():
     return out, ["idx", "video_path", "upstream", "upstream_id", "upstream_extra", "policy"]
 
 
-ROVIDX_SAMPLE = 100_000
-ROVIDX_SEED = 42
-
-
 def rovidx():
-    """RoVid-X, id list only -- a random 100k draw from the 500k quality-filtered pool.
+    """RoVid-X: the 100,000 clips used for training, read from the frozen list.
 
-    The paper trains on a random sample of this size, so any seeded draw is a faithful
-    instance of what it describes; recording the seed is what makes the published list itself
-    reproducible rather than an arbitrary artifact. The idiom matches how every other subset
-    in this project was sampled (build_vbvr_embodied_rovidx_mix.py).
-
-    The ids are RoVid-X's own filenames, so one row is enough to fetch the clip upstream.
+    Unlike the other subsets this one is not re-derived -- `manifests/rovidx_manifest.csv` IS
+    the selection, and regenerating it here would only risk drifting from what shipped. The
+    32-hex names are RoVid-X's own filenames, so one row is enough to fetch a clip upstream.
     """
-    entries = []
-    path = os.environ.get("ROVIDX_PROMPTS", "./RoVidX_filtered/prompts.jsonl")
+    path = os.path.join(OUT, "rovidx_manifest.csv")
+    if not os.path.isfile(path):
+        raise SystemExit(f"rovidx: {path} is the canonical list and it is missing")
     with open(path) as f:
-        for i, line in enumerate(f):
-            entries.append((i, json.loads(line)["video_path"]))
-    n = int(os.environ.get("ROVIDX_SAMPLE", ROVIDX_SAMPLE))
-    seed = os.environ.get("ROVIDX_SEED", str(ROVIDX_SEED))
-    if n > len(entries):
-        raise SystemExit(f"rovidx: asked for {n} but the pool holds {len(entries)}")
-    # Sorted after sampling so the CSV diffs cleanly; the draw is the sampled set, not its order.
-    drawn = sorted(random.Random(f"{seed}:rovidx").sample(entries, n))
-    return ([dict(idx=i, video_path=vp, upstream="rovid-x",
-                  upstream_id=vp.split("/")[-1][:-4], policy="id-list-only",
-                  pool_size=len(entries), seed=seed)
-             for i, vp in drawn],
-            ["idx", "video_path", "upstream", "upstream_id", "policy", "pool_size", "seed"])
+        out = list(csv.DictReader(f))
+    return out, ["idx", "video_path", "upstream", "upstream_id", "policy"]
 
 
 def embodied():

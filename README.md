@@ -10,7 +10,6 @@ from their upstream sources. **Most of the corpus is not distributed as video**;
 code/perception/<task>/   01_prepare_data.py, 02_generate_gt_video.py, 03_evaluate.py
 code/scripts/             build_manifests.py, build_eval_jsonl.py, run_eval.py, merge_loras.py
 data/manifests/           per-clip provenance and license, one CSV per subset (gzipped)
-                          rovidx is a seeded random 100k draw from the 500k filtered pool
 data/samples/             per-sample degradation parameters, one JSONL per perception task
 data/benchmark300_inputs/ the 300-sample perception benchmark, as ids + prompts
 ```
@@ -47,13 +46,8 @@ python code/scripts/build_manifests.py
 It fails loudly on any clip it cannot attribute to an upstream asset — an unattributable clip
 is a release blocker, not a warning.
 
-`rovidx_manifest.csv` is a random 100,000-clip draw from the 500,000-clip quality-filtered
-pool, matching the random sample the paper trains on. The seed (42) is recorded in every row
-and the draw reproduces exactly, so the published list is itself verifiable:
-
-```bash
-ROVIDX_SAMPLE=100000 ROVIDX_SEED=42 python code/scripts/build_manifests.py --subsets rovidx
-```
+`rovidx_manifest.csv` is the 100,000-clip RoVid-X selection used for training. It is a
+frozen list rather than something the script re-derives, so it is read back as-is.
 
 ## License
 
