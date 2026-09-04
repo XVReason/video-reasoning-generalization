@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=3">
-<script src="static/js/charts.js?v=3" defer></script>
+<link rel="stylesheet" href="static/css/style.css?v=4">
+<script src="static/js/charts.js?v=4" defer></script>
 </head>
 <body>
 
@@ -36,7 +36,8 @@
         <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>Paper</a>
       <a class="btn disabled" data-soon="coming soon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity=".2"/><path d="M7 7h10v2H7zm0 4h10v2H7zm0 4h6v2H7z"/></svg>arXiv</a>
       <a class="btn disabled" data-soon="coming soon"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
-      <a class="btn disabled" data-soon="coming soon"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 4.6 3 6.5v11C3 19.4 7 21 12 21s9-1.6 9-3.5v-11C21 4.6 17 3 12 3zm0 2c4.4 0 7 1.3 7 1.5S16.4 8 12 8 5 6.7 5 6.5 7.6 5 12 5z"/></svg>Data &amp; Models</a>
+      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-datasets" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 4.6 3 6.5v11C3 19.4 7 21 12 21s9-1.6 9-3.5v-11C21 4.6 17 3 12 3zm0 2c4.4 0 7 1.3 7 1.5S16.4 8 12 8 5 6.7 5 6.5 7.6 5 12 5z"/></svg>Datasets</a>
+      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-models" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9v-6.6l6-3.3v6.6z"/></svg>Models</a>
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h7v-2z"/></svg>BibTeX</a>
     </div>
 
@@ -116,10 +117,64 @@
       <tr><td>RobustMerge</td><td>78.5</td><td><u>51.3</u></td><td><u>70.4</u></td></tr>
     </table>
     <p class="tabnote">Ratios are reasoning : in-domain. Underlined cells exceed in-domain fine-tuning; ReasonGraft (3:7) is the only row that does so in every column.</p>
-    <figure>
-      <img src="static/images/cases_main.png" alt="Qualitative cases">
-      <figcaption>Qualitative cases on the three application domains. Left: the base model; right: the same backbone after fine-tuning on abstract reasoning data only. The reasoning-tuned model traces the contours, completes the manipulation goal, and keeps the scene stable under the camera instruction.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>What reasoning fine-tuning fixes</h2>
+    <p>Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K abstract-reasoning clips only. No perception, robot, or simulation data was used. Two cases per application domain; the first of each pair appears in the paper.</p>
+    <div class="cases">
+      <div class="case">
+        <div class="case-head"><span class="chip">Perception</span> <b>Edge detection.</b> <i>&ldquo;Edges and boundaries gradually sharpen into black outlines while all textures and colors fade away; final frame strictly binary black and white.&rdquo;</i></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_edge_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>“Edge map” is executed as a style effect: the photo is shrunk onto a black canvas, still in full color.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_edge_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The tableware is traced into line-drawing contours, frame by frame.</p></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-head"><span class="chip">Perception</span> <b>Instance segmentation.</b> <i>&ldquo;The person gradually turns solid magenta while the background stays unchanged.&rdquo;</i></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_seg_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Magenta floods the entire scene; the target is never isolated.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_seg_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Only the target person is painted magenta; every other pixel is preserved.</p></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-head"><span class="chip">Embodied</span> <b>Press the button to turn the lamp off.</b> <i>&ldquo;The robotic gripper presses the button on the blue desk lamp to turn it off.&rdquo;</i></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_lamp_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The gripper reaches the lamp and retreats; the lamp is still lit at the end.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_lamp_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>After the press the light pool on the desk is gone: the lamp is off.</p></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-head"><span class="chip">Embodied</span> <b>Place the cup on the saucer.</b> <i>&ldquo;The robotic gripper picks up the cup and places it on the saucer.&rdquo;</i></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_cup_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Mid-episode the scene mutates: new tables appear, the viewpoint jumps, and the cup never reaches the saucer.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_cup_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The gripper picks the cup and sets it on the saucer; the scene stays fixed throughout.</p></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-head"><span class="chip">Simulation</span> <b>Modern kitchen.</b> <i>&ldquo;The Modern Kitchen: a minimalist dining table and chairs, sleek cabinetry in the background.&rdquo;</i> <span class="cam">Camera: move left</span></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_kitchen_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Instructed to move left, the camera instead pushes in and then cuts to a different room.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_kitchen_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera trucks left inside the same kitchen, exactly as instructed.</p></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-head"><span class="chip">Simulation</span> <b>Hot-air balloon festival.</b> <i>&ldquo;Hot-air balloons ascend gracefully above the rocky landscape at sunrise.&rdquo;</i> <span class="cam">Camera: move left</span></div>
+        <div class="pair">
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_balloons_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera never executes the leftward move; the frame is nearly frozen and the balloons barely rise.</p></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_balloons_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera moves left while the balloons visibly ascend over a stable landscape.</p></div>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Show the annotated figure from the paper</summary>
+      <figure>
+        <img src="static/images/cases_main.png" alt="Qualitative cases">
+        <figcaption>Qualitative cases on the three application domains. Left: the base model; right: the same backbone after fine-tuning on abstract reasoning data only. The reasoning-tuned model traces the contours, completes the manipulation goal, and keeps the scene stable under the camera instruction.</figcaption>
+      </figure>
+    </details>
   </div>
 </section>
 
@@ -127,6 +182,17 @@
   <div class="container">
     <h2>XVReason and XVReason-Bench</h2>
     <p>XVReason pairs a training split with a matched benchmark in each of four domains: abstract visual reasoning (VBVR-Bench task generators), low-level perception (six restoration and annotation tasks rendered as videos on COCO), embodied manipulation (DROID, RoboTwin 2.0 and RoVid-X, evaluated with RBench) and world simulation (SpatialVID-HQ, RealEstate10K and DL3DV-10K, evaluated with WorldScore-Static). All scores are on a common 0&ndash;100 scale.</p>
+    <p class="subhead">Training clips, two per domain. Each clip is an input frame plus a text instruction, and the target video is the solution.</p>
+    <div class="vgrid4">
+      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Move the agent from the purple start square to the yellow end square along the shortest path.</p></div>
+      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</p></div>
+      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Edges sharpen into black outlines while textures and colors fade; final frame binary black and white.</p></div>
+      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The person gradually turns solid magenta while the background stays unchanged.</p></div>
+      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot. (DROID)</p></div>
+      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The robot uses its right arm to hang the konjac noodles on the snack rack. (RoVid-X)</p></div>
+      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera pan left. Aerial view of luxury homes on a lush island. (RealEstate10K)</p></div>
+      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera orbit left. A modern building with coffee and pizza outlets. (DL3DV-10K)</p></div>
+    </div>
     <details>
       <summary>Show training samples from every source</summary>
       <figure><img src="static/images/dataset_samples_a.png" alt="Training samples: abstract reasoning and perception"></figure>
@@ -158,6 +224,12 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  var vids = document.querySelectorAll("video[autoplay]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.play().catch(function(){}); } else { e.target.pause(); } }); }, { rootMargin: "200px" });
+    vids.forEach(function (v) { io.observe(v); });
+  }
   var C = XV.C, $ = function (id) { return document.getElementById(id); };
   // ---- heatmap ----
   XV.heatmap($("ch-heat"), { cols: ["Abstract", "Embodied", "Perception", "Simulation"], rows: ["Abstract", "Embodied", "Perception", "Simulation"],
