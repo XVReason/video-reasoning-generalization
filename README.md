@@ -1,14 +1,14 @@
 # Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation
 
-[Project page](https://zane-zyqiu.github.io/xvreason) &middot;
-[Datasets on Hugging Face](https://huggingface.co/collections/Zane-QIU/xvreason-datasets) &middot;
-[Models on Hugging Face](https://huggingface.co/collections/Zane-QIU/xvreason-models)
+🌐 [Project page](https://zane-zyqiu.github.io/xvreason) &middot;
+🤗 [Datasets](https://huggingface.co/collections/Zane-QIU/xvreason-datasets) &middot;
+🤗 [Models](https://huggingface.co/collections/Zane-QIU/xvreason-models)
 
 <p align="center"><img src="assets/teaser.png" width="100%" alt="XVReason overview"></p>
 
 XVReason pairs a training split with a matched benchmark in four domains: abstract visual reasoning, low-level perception, robotic manipulation, and world simulation. A controlled 4x4 cross-domain study on two video backbones shows that fine-tuning on abstract reasoning data improves every other domain, whereas fine-tuning on any application domain regresses on at least one domain it was not trained on. ReasonGraft, a 3:7 weight-space blend of a reasoning LoRA and an in-domain LoRA, beats in-domain fine-tuning on every application domain at no extra training or inference cost.
 
-## Training data
+## 🎬 Training data
 
 One clip from each of the four domains. More samples on the [project page](https://zane-zyqiu.github.io/xvreason).
 
@@ -17,7 +17,7 @@ One clip from each of the four domains. More samples on the [project page](https
 | <img src="assets/samples/abstract.gif" width="220"> | <img src="assets/samples/perception.gif" width="220"> | <img src="assets/samples/embodied.gif" width="220"> | <img src="assets/samples/simulation.gif" width="220"> |
 | Move the agent from the purple start square to the yellow end square along the shortest path. | Edges sharpen into black outlines while textures and colors fade; final frame binary black and white. | A robotic arm picks a metal cylinder from a conveyor belt, rotates it, and places it in a slot. | Camera pan left. Aerial view of luxury homes on a lush island. |
 
-## What reasoning fine-tuning fixes
+## ✨ Before and After Reasoning Fine-Tuning
 
 Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K abstract-reasoning clips only. No perception, robot, or simulation data was used.
 
@@ -27,7 +27,7 @@ Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K
 | **Embodied, "press the button to turn the lamp off."** The base gripper reaches the lamp and retreats with the lamp still lit; after reasoning fine-tuning the press lands and the light goes off. | <img src="assets/cases/embodied_lamp_base.gif" width="300"> | <img src="assets/cases/embodied_lamp_reason.gif" width="300"> |
 | **Simulation, "modern kitchen", camera move left.** The base camera pushes in and cuts to a different room; the reasoning-tuned model trucks left inside the same kitchen. | <img src="assets/cases/simulation_kitchen_base.gif" width="300"> | <img src="assets/cases/simulation_kitchen_reason.gif" width="300"> |
 
-## BibTeX
+## 📖 BibTeX
 
 ```bibtex
 @article{qiu2026xvreason,
@@ -38,7 +38,7 @@ Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K
 }
 ```
 
-## Release tooling and manifests
+## 🛠️ Release tooling and manifests
 
 Everything needed to reconstruct the XVReason training corpus and the perception benchmark
 from their upstream sources. **Most of the corpus is not distributed as video**; see
