@@ -121,7 +121,7 @@
 <section class="alt">
   <div class="container">
     <h2>ReasonGraft</h2>
-    <p>The three findings specify a recipe. Because generalization survives only parameter-efficient adaptation, the two capabilities are combined in LoRA weight space rather than in data space: a single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates, &Delta;W = &lambda;&middot;&Delta;W<sub>reason</sub> + (1&minus;&lambda;)&middot;&Delta;W<sub>in-dom</sub>. One ratio, &lambda; = 0.3, works for every target domain, and the result exceeds both endpoints on all three domains at no additional training or inference cost. Dedicated LoRA-merging methods applied to the same two adapters land within noise of the plain weighted sum.</p>
+    <p>The three findings specify a recipe. Because generalization survives only parameter-efficient adaptation, the two capabilities are combined in LoRA weight space rather than in data space: a single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates, &Delta;W = &lambda;&middot;&Delta;W<sub>reason</sub> + (1&minus;&lambda;)&middot;&Delta;W<sub>in-dom</sub>. One ratio, &lambda; = 0.3, works for every target domain, and the result exceeds both endpoints on all three domains at no additional training or inference cost. Dedicated LoRA-merging methods applied to the same two adapters land within noise of the plain weighted sum. Mixing the two corpora 3:7 into a single LoRA under the same budget does not recover the gain: it only matches in-domain fine-tuning on simulation and falls below it on perception and embodied manipulation.</p>
     <table>
       <tr><th>Model (Wan2.2)</th><th>Perception</th><th>Embodied</th><th>Simulation</th></tr>
       <tr><td>Reasoning FT</td><td>46.2</td><td><u>49.1</u></td><td>68.6</td></tr>
@@ -131,6 +131,7 @@
       <tr class="ours"><td>ReasonGraft (3:7)</td><td><u>78.9</u></td><td><u>52.3</u></td><td><u>69.7</u></td></tr>
       <tr><td>LoRA-LEGO</td><td>78.4</td><td><u>52.7</u></td><td><u>70.1</u></td></tr>
       <tr><td>RobustMerge</td><td>78.5</td><td><u>51.3</u></td><td><u>70.4</u></td></tr>
+      <tr><td>Mixed-data FT (3:7)</td><td>78.3</td><td>40.9</td><td><u>69.5</u></td></tr>
     </table>
     <p class="tabnote">Ratios are reasoning : in-domain. Underlined cells exceed in-domain fine-tuning; ReasonGraft (3:7) is the only row that does so in every column.</p>
   </div>
