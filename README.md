@@ -3,7 +3,6 @@
 **Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation**
 
 [Project page](https://zane-zyqiu.github.io/xvreason) &middot;
-[Paper (PDF)](https://zane-zyqiu.github.io/xvreason/static/xvreason.pdf) &middot;
 [Datasets on Hugging Face](https://huggingface.co/collections/Zane-QIU/xvreason-datasets) &middot;
 [Models on Hugging Face](https://huggingface.co/collections/Zane-QIU/xvreason-models)
 
