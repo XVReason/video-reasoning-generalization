@@ -137,49 +137,49 @@
 </section>
 <section>
   <div class="container">
-    <h2>What reasoning fine-tuning fixes</h2>
+    <h2>Before and After Reasoning Fine-Tuning</h2>
     <p>Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K abstract-reasoning clips only. No perception, robot, or simulation data was used. Two cases per application domain; the first of each pair appears in the paper.</p>
     <div class="cases">
       <div class="case">
         <div class="case-head"><span class="chip">Perception</span> <b>Edge detection.</b> <i>&ldquo;Edges and boundaries gradually sharpen into black outlines while all textures and colors fade away; final frame strictly binary black and white.&rdquo;</i></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_edge_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>“Edge map” is executed as a style effect: the photo is shrunk onto a black canvas, still in full color.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_edge_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The tableware is traced into line-drawing contours, frame by frame.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_edge_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_edge_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
       <div class="case">
         <div class="case-head"><span class="chip">Perception</span> <b>Instance segmentation.</b> <i>&ldquo;The person gradually turns solid magenta while the background stays unchanged.&rdquo;</i></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_seg_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Magenta floods the entire scene; the target is never isolated.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_seg_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Only the target person is painted magenta; every other pixel is preserved.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_seg_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_seg_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
       <div class="case">
         <div class="case-head"><span class="chip">Embodied</span> <b>Press the button to turn the lamp off.</b> <i>&ldquo;The robotic gripper presses the button on the blue desk lamp to turn it off.&rdquo;</i></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_lamp_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The gripper reaches the lamp and retreats; the lamp is still lit at the end.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_lamp_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>After the press the light pool on the desk is gone: the lamp is off.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_lamp_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_lamp_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
       <div class="case">
         <div class="case-head"><span class="chip">Embodied</span> <b>Place the cup on the saucer.</b> <i>&ldquo;The robotic gripper picks up the cup and places it on the saucer.&rdquo;</i></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_cup_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Mid-episode the scene mutates: new tables appear, the viewpoint jumps, and the cup never reaches the saucer.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_cup_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The gripper picks the cup and sets it on the saucer; the scene stays fixed throughout.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_cup_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_cup_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
       <div class="case">
         <div class="case-head"><span class="chip">Simulation</span> <b>Modern kitchen.</b> <i>&ldquo;The Modern Kitchen: a minimalist dining table and chairs, sleek cabinetry in the background.&rdquo;</i> <span class="cam">Camera: move left</span></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_kitchen_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Instructed to move left, the camera instead pushes in and then cuts to a different room.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_kitchen_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera trucks left inside the same kitchen, exactly as instructed.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_kitchen_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_kitchen_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
       <div class="case">
         <div class="case-head"><span class="chip">Simulation</span> <b>Hot-air balloon festival.</b> <i>&ldquo;Hot-air balloons ascend gracefully above the rocky landscape at sunrise.&rdquo;</i> <span class="cam">Camera: move left</span></div>
         <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_balloons_base.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera never executes the leftward move; the frame is nearly frozen and the balloons barely rise.</p></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_balloons_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The camera moves left while the balloons visibly ascend over a stable landscape.</p></div>
+          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_balloons_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_balloons_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
         </div>
       </div>
     </div>
