@@ -56,15 +56,35 @@
     </figure>
   </div>
 </section>
-
 <section class="alt">
   <div class="container">
     <h2>Abstract</h2>
     <p>Progress in video generation has been driven largely by visual fidelity. These models are now being deployed as world models and embodied planners, where success depends on reasoning-like competences rather than on pixels alone. Whether such competences can be acquired by post-training, and whether they generalize beyond the domain they were trained on, remains unanswered. We introduce <strong>XVReason</strong> and <strong>XVReason-Bench</strong>, a video corpus that pairs training data with matched evaluation across four domains: abstract visual reasoning, low-level perception, robotic manipulation, and world simulation. On this foundation, we run a controlled 4&times;4 cross-domain study on two video backbones. Generalization turns out to be <em>asymmetric</em>. Fine-tuning on abstract reasoning data improves every downstream domain over the base model (+42.3 / +20.6 / +10.7%), whereas fine-tuning on any application domain regresses on at least one domain it was not trained on. Follow-up experiments show that generalization varies with the adaptation regime, the data scale, and the task composition of the data. These constraints point to a recipe, <strong>ReasonGraft</strong>, which blends a reasoning LoRA with an in-domain LoRA at a 3:7 ratio in weight space. It beats in-domain fine-tuning on all three application domains at no additional training or inference cost. Abstract reasoning data is an under-used general-purpose resource for video post-training.</p>
   </div>
 </section>
-
 <section>
+  <div class="container">
+    <h2>XVReason and XVReason-Bench</h2>
+    <p>XVReason pairs a training split with a matched benchmark in each of four domains: abstract visual reasoning (VBVR-Bench task generators), low-level perception (six restoration and annotation tasks rendered as videos on COCO), embodied manipulation (DROID, RoboTwin 2.0 and RoVid-X, evaluated with RBench) and world simulation (SpatialVID-HQ, RealEstate10K and DL3DV-10K, evaluated with WorldScore-Static). All scores are on a common 0&ndash;100 scale.</p>
+    <p class="subhead">Training clips, two per domain. Each clip is an input frame plus a text instruction, and the target video is the solution.</p>
+    <div class="vgrid4">
+      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Move the agent from the purple start square to the yellow end square along the shortest path.</p></div>
+      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</p></div>
+      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Edges sharpen into black outlines while textures and colors fade; final frame binary black and white.</p></div>
+      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The person gradually turns solid magenta while the background stays unchanged.</p></div>
+      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot. (DROID)</p></div>
+      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The robot uses its right arm to hang the konjac noodles on the snack rack. (RoVid-X)</p></div>
+      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera pan left. Aerial view of luxury homes on a lush island. (RealEstate10K)</p></div>
+      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera orbit left. A modern building with coffee and pizza outlets. (DL3DV-10K)</p></div>
+    </div>
+    <details>
+      <summary>Show training samples from every source</summary>
+      <figure><img src="static/images/dataset_samples_a.png" alt="Training samples: abstract reasoning and perception"></figure>
+      <figure><img src="static/images/dataset_samples_b.png" alt="Training samples: embodied manipulation and simulation"></figure>
+    </details>
+  </div>
+</section>
+<section class="alt">
   <div class="container">
     <h2>Asymmetric generalization</h2>
     <p>We post-train Wan2.2-I2V-A14B and LTX-2.3-I2V separately on each of the four domains with the same sample budget, optimizer, LoRA configuration and inference settings, and evaluate every resulting model on all four benchmarks. Read as a whole, exactly one row of the resulting matrix is positive in every column: training on abstract reasoning improves perception, embodied manipulation and world simulation, while every application-domain source regresses on at least one benchmark outside its own domain. The mean off-diagonal gain is +24.6% for the abstract-reasoning row against +8.9%, +2.3% and +2.6% for the embodied, perception and simulation rows; the same sign pattern holds on the second backbone (Pearson 0.96 across the 16 cells).</p>
@@ -75,8 +95,7 @@
     <p class="figcap">The 4&times;4 cross-domain matrices on both backbones (relative &Delta; over each base model). Rows are training domains, columns are benchmarks; the last column is the mean off-diagonal &Delta;. Boxed diagonal cells are in-domain fine-tuning; on both backbones the abstract-reasoning row is the only one that is positive in every column.</p>
   </div>
 </section>
-
-<section class="alt">
+<section>
   <div class="container">
     <h2>What governs generalization</h2>
     <p>Generalization is not an intrinsic property of the data. The same corpus generalizes very differently under different training configurations, along three axes.</p>
@@ -99,8 +118,7 @@
     <div class="narrow-wrap" id="ch-d"></div>
   </div>
 </section>
-
-<section>
+<section class="alt">
   <div class="container">
     <h2>ReasonGraft</h2>
     <p>The three findings specify a recipe. Because generalization survives only parameter-efficient adaptation, the two capabilities are combined in LoRA weight space rather than in data space: a single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates, &Delta;W = &lambda;&middot;&Delta;W<sub>reason</sub> + (1&minus;&lambda;)&middot;&Delta;W<sub>in-dom</sub>. One ratio, &lambda; = 0.3, works for every target domain, and the result exceeds both endpoints on all three domains at no additional training or inference cost. Dedicated LoRA-merging methods applied to the same two adapters land within noise of the plain weighted sum.</p>
@@ -117,7 +135,6 @@
     <p class="tabnote">Ratios are reasoning : in-domain. Underlined cells exceed in-domain fine-tuning; ReasonGraft (3:7) is the only row that does so in every column.</p>
   </div>
 </section>
-
 <section>
   <div class="container">
     <h2>What reasoning fine-tuning fixes</h2>
@@ -175,31 +192,7 @@
     </details>
   </div>
 </section>
-
-<section class="alt">
-  <div class="container">
-    <h2>XVReason and XVReason-Bench</h2>
-    <p>XVReason pairs a training split with a matched benchmark in each of four domains: abstract visual reasoning (VBVR-Bench task generators), low-level perception (six restoration and annotation tasks rendered as videos on COCO), embodied manipulation (DROID, RoboTwin 2.0 and RoVid-X, evaluated with RBench) and world simulation (SpatialVID-HQ, RealEstate10K and DL3DV-10K, evaluated with WorldScore-Static). All scores are on a common 0&ndash;100 scale.</p>
-    <p class="subhead">Training clips, two per domain. Each clip is an input frame plus a text instruction, and the target video is the solution.</p>
-    <div class="vgrid4">
-      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Move the agent from the purple start square to the yellow end square along the shortest path.</p></div>
-      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</p></div>
-      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Edges sharpen into black outlines while textures and colors fade; final frame binary black and white.</p></div>
-      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The person gradually turns solid magenta while the background stays unchanged.</p></div>
-      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot. (DROID)</p></div>
-      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The robot uses its right arm to hang the konjac noodles on the snack rack. (RoVid-X)</p></div>
-      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera pan left. Aerial view of luxury homes on a lush island. (RealEstate10K)</p></div>
-      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera orbit left. A modern building with coffee and pizza outlets. (DL3DV-10K)</p></div>
-    </div>
-    <details>
-      <summary>Show training samples from every source</summary>
-      <figure><img src="static/images/dataset_samples_a.png" alt="Training samples: abstract reasoning and perception"></figure>
-      <figure><img src="static/images/dataset_samples_b.png" alt="Training samples: embodied manipulation and simulation"></figure>
-    </details>
-  </div>
-</section>
-
-<section id="bibtex">
+<section class="alt" id="bibtex">
   <div class="container">
     <h2>BibTeX</h2>
     <div class="bib-wrap">
