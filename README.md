@@ -1,6 +1,4 @@
-# XVReason
-
-**Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation**
+# Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation
 
 [Project page](https://zane-zyqiu.github.io/xvreason) &middot;
 [Datasets on Hugging Face](https://huggingface.co/collections/Zane-QIU/xvreason-datasets) &middot;
