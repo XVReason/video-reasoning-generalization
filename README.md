@@ -41,8 +41,8 @@ Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K
 ## 🛠️ Release tooling and manifests
 
 Everything needed to reconstruct the XVReason training corpus and the perception benchmark
-from their upstream sources. **Most of the corpus is not distributed as video**; see
-`LICENSE_INVENTORY.md` for why, and the manifests for what to fetch.
+from their upstream sources. Owing to copyright and distribution agreements, the corpus is
+released as manifests that point to the upstream sources rather than as video.
 
 ## Layout
 
@@ -92,4 +92,4 @@ frozen list rather than something the script re-derives, so it is read back as-i
 ## License
 
 Code in `code/` is Apache-2.0. The manifests describe third-party data under mixed licenses;
-`LICENSE_INVENTORY.md` and `MODEL_CARDS.md` state the terms per subset and per adapter.
+`MODEL_CARDS.md` states the terms per adapter.
