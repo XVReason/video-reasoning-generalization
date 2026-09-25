@@ -30,6 +30,7 @@ import json
 import os
 import sys
 import tarfile
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -89,13 +90,16 @@ def fetch_shard(shard, wanted, out, shard_dir, token, retries=20):
 
     A 13 GB stream through a proxy does get cut. Every member's end offset is tracked, so a
     dropped connection resumes with an HTTP Range request at the next member header instead
-    of starting the shard over."""
+    of starting the shard over. It gives up only after `retries` consecutive failures that
+    made no progress."""
     todo = {m: v for m, v in wanted.items() if not is_done(out, *v, verify=False)}
     if not todo:
         return shard, 0, 0
     got = bad = 0
     resume_at = 0                                   # byte offset of the next unread member
-    for attempt in range(retries + 1):
+    stalls = 0                                      # consecutive failures with no progress
+    while True:
+        started_at = resume_at
         tf, handle = open_shard(shard, shard_dir, token, resume_at)
         base = resume_at                            # tarfile offsets restart at 0 on each stream
         try:
@@ -121,10 +125,12 @@ def fetch_shard(shard, wanted, out, shard_dir, token, retries=20):
                     break                           # stop reading the rest of the shard
             break                                   # reached the end (or found everything)
         except Exception as exc:              # dropped connection, truncated read, ...
-            if attempt == retries:
+            stalls = 0 if resume_at > started_at else stalls + 1
+            if stalls > retries:
                 raise
             print(f"  {shard}.tar: stream broke at {resume_at / 1e9:.2f} GB "
-                  f"({type(exc).__name__}); resuming [{attempt + 1}/{retries}]", flush=True)
+                  f"({type(exc).__name__}); resuming", flush=True)
+            time.sleep(min(60, 5 * stalls))
         finally:
             for h in (tf, handle):
                 try:
