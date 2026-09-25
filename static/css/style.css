@@ -140,3 +140,33 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .side.base .vlabel { color: #c0392b; }
 .side.ours .vlabel { color: #2e7d4f; }
 @media (max-width: 720px) { .vgrid4 { grid-template-columns: 1fr 1fr; } .pair { grid-template-columns: 1fr; } }
+
+/* supplementary additions */
+.anon { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0.4rem; }
+.toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem; font-size: 0.92rem; margin-top: 1rem; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--paper-alt); padding: 0 0.25em; border-radius: 3px; }
+.files td:first-child { white-space: nowrap; }
+.files td, .files th { text-align: left; font-size: 0.9rem; }
+.hm2 img { max-width: 100%; }
+@media (max-width: 720px) { .hm2 { flex-direction: column; } table { display: block; overflow-x: auto; } }
+
+/* visual shift pairs */
+.fig3-wrap { width: 100%; overflow: hidden; margin: 1rem 0 0.2rem; }
+.fig3 { width: 1100px; transform-origin: 0 0; font-size: 16px; line-height: normal; }
+.fig3 * { box-sizing: content-box; }
+.fig3 .abs, .fig3 .step { box-sizing: border-box; }
+.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.4rem; margin: 0.8rem 0 1.2rem; }
+.shift-item .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+.shift-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 3px; }
+.shift-item p { font-size: 0.85rem; font-weight: 600; margin: 0.3rem 0 0; text-align: center; }
+/* task-type tables */
+.class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+table.classes { font-size: 0.8rem; margin: 0.3rem 0; width: 100%; }
+table.classes th, table.classes td { padding: 0.15rem 0.4rem; text-align: left; }
+@media (max-width: 720px) { .pair-grid, .class-grid { grid-template-columns: 1fr; } }
+.shift-item video { aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 3px; }
+table.classes td:last-child { white-space: nowrap; }
+/* Figure 4 matrices */
+.hm-fig { margin: 0.2rem 0; }
+.hm-fig svg { width: 100%; height: auto; display: block; }
+.hm-fig svg text { font-family: Helvetica, Arial, sans-serif; }
