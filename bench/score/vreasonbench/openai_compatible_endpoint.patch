@@ -1,0 +1,36 @@
+--- a/vreason_bench/utils.py
++++ b/vreason_bench/utils.py
+@@ -119,10 +119,30 @@
+     ]
+ 
+ 
++def _gemini_parts_to_openai(messages: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
++    """Our gateway (OPENAI-compatible chat/completions, serving gemini-2.5-pro) does not accept
++    the Gemini `parts`/`inline_data` layout the upstream code builds, so translate it: text ->
++    {"type":"text"}, inline_data -> {"type":"image_url", data: URL}. Prompts are unchanged."""
++    out = []
++    for m in messages:
++        if "parts" not in m:
++            out.append(m); continue
++        content = []
++        for part in m["parts"]:
++            if "text" in part:
++                content.append({"type": "text", "text": part["text"]})
++            elif "inline_data" in part:
++                d = part["inline_data"]
++                content.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
++        out.append({"role": m.get("role", "user"), "content": content})
++    return out
++
++
+ def _request_vlm(messages: Sequence[Dict[str, Any]], temperature: float) -> requests.Response:
+-    """Send a request to the VLM endpoint."""
+-    payload = {"messages": list(messages), "temperature": temperature, "model": _VLM_MODEL}
+-    return requests.post(url=_VLM_URL, data=json.dumps(payload), headers=_VLM_HEADERS)
++    """Send a request to the VLM endpoint (OpenAI chat/completions format)."""
++    payload = {"messages": _gemini_parts_to_openai(messages), "temperature": temperature, "model": _VLM_MODEL}
++    headers = dict(_VLM_HEADERS); headers["Content-Type"] = "application/json"
++    return requests.post(url=_VLM_URL, data=json.dumps(payload), headers=headers, timeout=600)
+ 
+ 
+ def _parse_vlm_response(response: requests.Response) -> Tuple[str, Dict[str, Any]]:

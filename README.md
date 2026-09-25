@@ -47,12 +47,61 @@ released as manifests that point to the upstream sources rather than as video.
 ## Layout
 
 ```
+bench/                    benchmark reproduction: ID lists, prepare / generate / score (bench/README.md)
+code/data/                fetch_rovidx.py, fetch_simulation.py, rife_interpolate_dl3dv.py
 code/perception/<task>/   01_prepare_data.py, 02_generate_gt_video.py, 03_evaluate.py
 code/scripts/             build_manifests.py, build_eval_jsonl.py, run_eval.py, merge_loras.py
 data/manifests/           per-clip provenance and license, one CSV per subset (gzipped)
+data/checksums/           md5 of every clip the fetch scripts retrieve
+data/prompts/             captions for the RoVid-X selection
 data/samples/             per-sample degradation parameters, one JSONL per perception task
 data/benchmark300_inputs/ the 300-sample perception benchmark, as ids + prompts
+data/vbvr_task_types/     reasoning / instruction-following labels of the VBVR task types
 ```
+
+## Getting the training data
+
+Each domain draws on the sources below. Where a source's terms do not allow us
+to redistribute the video, the repo ships the selection and a script that fetches exactly those
+files from the upstream release, checking each against its md5.
+
+| domain | source | how to get it |
+|---|---|---|
+| Abstract reasoning | [VBVR](https://huggingface.co/datasets/Video-Reason/VBVR-Dataset) | public upstream; task-type labels in `data/vbvr_task_types/` |
+| Perception | COCO 2017 | rebuilt from your COCO download, see below |
+| Embodiment | DROID, RoboTwin 2.0 | [Zane-QIU/XVReason-Embodiment](https://huggingface.co/datasets/Zane-QIU/XVReason-Embodiment) |
+| | RoVid-X | `python code/data/fetch_rovidx.py --out ./rovidx` |
+| Simulation | SpatialVID-HQ, RealEstate10K and DL3DV-10K via RealCam-Vid | captions in [Zane-QIU/XVReason-Simulation](https://huggingface.co/datasets/Zane-QIU/XVReason-Simulation); video via `python code/data/fetch_simulation.py --out ./simulation` |
+
+**VBVR task types.** `vbvr_train_task_classes.csv` labels the 100 training task types as
+reasoning (47) or instruction-following (53). The labels follow the reorganized VBVR task
+inventory (`VBVR-Reorganized_TASK_INVENTORY.json`); its four paired `*B` variant generators are
+not separate tasks and are excluded. `vbvr_bench_task_classes.csv` labels the 100 VBVR-Bench
+task types: 44 reasoning and 56 instruction-following, which is 31 / 19 In-Domain and 13 / 37
+Out-of-Domain. The 50 In-Domain types are training tasks and carry the same label in both files.
+
+**RoVid-X.** `fetch_rovidx.py` streams the 256 upstream shards of `DAGroup-PKU/RoVid-X` and keeps
+the 100,000 selected clips as `video/<id>.mp4`, plus `prompts.jsonl` with the captions we trained
+on. The selection touches every shard, so the whole 3.3 TB is read once; only the kept clips are
+written. A dropped connection resumes at the next tar member. `--shard_dir` reads a local copy
+of the shards instead.
+
+**Simulation.** `fetch_simulation.py` reproduces our `video_path` tree from `SpatialVID/SpatialVID-HQ`
+(gated: accept its terms and export `HF_TOKEN`) and `MuteApo/RealCam-Vid`. The RealCam-Vid zips are
+read with HTTP range requests, so only the selected members are downloaded. DL3DV-10K also needs
+its signed Term of Use. DL3DV is the only source below 16 fps; interpolate it afterwards with
+`code/data/rife_interpolate_dl3dv.py --root ./simulation` (RIFE v4.26).
+
+## Benchmarks
+
+`bench/` reproduces every benchmark number in the paper on the exact item subsets we used.
+Each benchmark has an ID list in `bench/ids/`, and each goes through the same steps: prepare
+from the official download, generate with the paper's settings, then score with the official
+evaluator. It covers VBVR-Bench, VIPER, VideoThinkBench, Gen-ViRe, V-ReasonBench, RBench,
+WorldScore (with the calibrated score) and the visual-shift variants. The visual-shift inputs,
+VBVR-Bench re-rendered in Blender plus edited first frames for four benchmarks, are in
+[Zane-QIU/XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift).
+See [`bench/README.md`](bench/README.md).
 
 ## Rebuilding the perception data
 

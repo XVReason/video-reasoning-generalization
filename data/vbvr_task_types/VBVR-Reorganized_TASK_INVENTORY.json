@@ -1,0 +1,541 @@
+{
+  "Pure_Reasoning": [
+    {
+      "shard": "G-12_grid_obtaining_award",
+      "task": "G-12_grid_obtaining_award_data-generator",
+      "bytes": 5696282888
+    },
+    {
+      "shard": "G-131_select_next_figure_increasing_size_sequence",
+      "task": "G-131_select_next_figure_increasing_size_sequence_data-generator",
+      "bytes": 2615146465
+    },
+    {
+      "shard": "G-132_find_fragment_for_gap_filling",
+      "task": "G-132_find_fragment_for_gap_filling_data-generator",
+      "bytes": 1969119310
+    },
+    {
+      "shard": "G-133_select_next_figure_decreasing_size_sequence",
+      "task": "G-133_select_next_figure_decreasing_size_sequence_data-generator",
+      "bytes": 2156081516
+    },
+    {
+      "shard": "G-134_select_next_figure_large_small_alternating_sequence",
+      "task": "G-134_select_next_figure_large_small_alternating_sequence_data-generator",
+      "bytes": 2564795616
+    },
+    {
+      "shard": "G-13_grid_number_sequence",
+      "task": "G-13_grid_number_sequence_data-generator",
+      "bytes": 5963879037
+    },
+    {
+      "shard": "G-14_grid_color_sequence",
+      "task": "G-14_grid_color_sequence_data-generator",
+      "bytes": 5558489278
+    },
+    {
+      "shard": "G-15_grid_avoid_obstacles",
+      "task": "G-15_grid_avoid_obstacles_data-generator",
+      "bytes": 5192108668
+    },
+    {
+      "shard": "G-16_grid_go_through_block",
+      "task": "G-16_grid_go_through_block_data-generator",
+      "bytes": 8235029106
+    },
+    {
+      "shard": "G-17_grid_avoid_red_block",
+      "task": "G-17_grid_avoid_red_block_data-generator",
+      "bytes": 4556360032
+    },
+    {
+      "shard": "G-18_grid_shortest_path",
+      "task": "G-18_grid_shortest_path_data-generator",
+      "bytes": 4495935876
+    },
+    {
+      "shard": "G-21B_multiple_occlusions_vertical_behind",
+      "task": "G-21B_multiple_occlusions_vertical_behind_data-generator",
+      "bytes": 2005439988
+    },
+    {
+      "shard": "G-21_multiple_occlusions_vertical",
+      "task": "G-21_multiple_occlusions_vertical_data-generator",
+      "bytes": 1974880255
+    },
+    {
+      "shard": "G-31_directed_graph_navigation",
+      "task": "G-31_directed_graph_navigation_data-generator",
+      "bytes": 2288043601
+    },
+    {
+      "shard": "G-32_undirected_graph_navigation",
+      "task": "G-32_undirected_graph_navigation_data-generator",
+      "bytes": 4172533313
+    },
+    {
+      "shard": "G-35_hit_target_after_bounce",
+      "task": "G-35_hit_target_after_bounce_data-generator",
+      "bytes": 3192465849
+    },
+    {
+      "shard": "G-36B_multiple_occlusions_horizontal_behind",
+      "task": "G-36B_multiple_occlusions_horizontal_behind_data-generator",
+      "bytes": 1452540685
+    },
+    {
+      "shard": "G-36_multiple_occlusions_horizontal",
+      "task": "G-36_multiple_occlusions_horizontal_data-generator",
+      "bytes": 1322982260
+    },
+    {
+      "shard": "G-41_grid_highest_cost",
+      "task": "G-41_grid_highest_cost_data-generator",
+      "bytes": 8627785187
+    },
+    {
+      "shard": "G-43_understand_scene_structure",
+      "task": "G-43_understand_scene_structure_data-generator",
+      "bytes": 3341317151
+    },
+    {
+      "shard": "G-44_bfs",
+      "task": "G-44_bfs_data-generator",
+      "bytes": 2459458928
+    },
+    {
+      "shard": "G-45_key_door_matching",
+      "task": "G-45_key_door_matching_data-generator",
+      "bytes": 4300621338
+    },
+    {
+      "shard": "G-46_find_keys_and_open_doors",
+      "task": "G-46_find_keys_and_open_doors_data-generator",
+      "bytes": 4495562860
+    },
+    {
+      "shard": "G-48_multiple_bounces",
+      "task": "G-48_multiple_bounces_data-generator",
+      "bytes": 2944488624
+    },
+    {
+      "shard": "G-51_predict_next_color",
+      "task": "G-51_predict_next_color_data-generator",
+      "bytes": 2052472676
+    },
+    {
+      "shard": "O-10_shape_outline_fill",
+      "task": "O-10_shape_outline_fill_data-generator",
+      "bytes": 1880095900
+    },
+    {
+      "shard": "O-12_shape_color_then_scale",
+      "task": "O-12_shape_color_then_scale_data-generator",
+      "bytes": 2143960312
+    },
+    {
+      "shard": "O-13_shape_outline_then_move",
+      "task": "O-13_shape_outline_then_move_data-generator",
+      "bytes": 2584240037
+    },
+    {
+      "shard": "O-14_shape_scale_then_outline",
+      "task": "O-14_shape_scale_then_outline_data-generator",
+      "bytes": 3025727414
+    },
+    {
+      "shard": "O-15_ball_bounces_given_time",
+      "task": "O-15_ball_bounces_given_time_data-generator",
+      "bytes": 3348859173
+    },
+    {
+      "shard": "O-16_color_addition",
+      "task": "O-16_color_addition_data-generator",
+      "bytes": 4633577154
+    },
+    {
+      "shard": "O-17_color_subtraction",
+      "task": "O-17_color_subtraction_data-generator",
+      "bytes": 4413503054
+    },
+    {
+      "shard": "O-18B_glass_refraction_inverse",
+      "task": "O-18B_glass_refraction_inverse_data-generator",
+      "bytes": 3250403630
+    },
+    {
+      "shard": "O-18_glass_refraction",
+      "task": "O-18_glass_refraction_data-generator",
+      "bytes": 3289172642
+    },
+    {
+      "shard": "O-19B_mirror_reflection_inverse",
+      "task": "O-19B_mirror_reflection_inverse_data-generator",
+      "bytes": 1894466451
+    },
+    {
+      "shard": "O-19_mirror_reflection",
+      "task": "O-19_mirror_reflection_data-generator",
+      "bytes": 2022985963
+    },
+    {
+      "shard": "O-1_color_mixing",
+      "task": "O-1_color_mixing_data-generator",
+      "bytes": 1974682539
+    },
+    {
+      "shard": "O-21_construction_blueprint",
+      "task": "O-21_construction_blueprint_data-generator",
+      "bytes": 3805480693
+    },
+    {
+      "shard": "O-23_domino_chain_branch_path_prediction",
+      "task": "O-23_domino_chain_branch_path_prediction_data-generator",
+      "bytes": 3451746907
+    },
+    {
+      "shard": "O-24_domino_chain_gap_analysis",
+      "task": "O-24_domino_chain_gap_analysis_data-generator",
+      "bytes": 5668500640
+    },
+    {
+      "shard": "O-29_ballcolor",
+      "task": "O-29_ballcolor_data-generator",
+      "bytes": 4168887681
+    },
+    {
+      "shard": "O-31_ball_eating",
+      "task": "O-31_ball_eating_data-generator",
+      "bytes": 4697164319
+    },
+    {
+      "shard": "O-44_rotation_puzzle",
+      "task": "O-44_rotation_puzzle_data-generator",
+      "bytes": 3787239838
+    },
+    {
+      "shard": "O-45_sequence_completion",
+      "task": "O-45_sequence_completion_data-generator",
+      "bytes": 1772358592
+    },
+    {
+      "shard": "O-47_sliding_puzzle",
+      "task": "O-47_sliding_puzzle_data-generator",
+      "bytes": 7389743615
+    },
+    {
+      "shard": "O-52_traffic_light",
+      "task": "O-52_traffic_light_data-generator",
+      "bytes": 1193303038
+    },
+    {
+      "shard": "O-53_clock",
+      "task": "O-53_clock_data-generator",
+      "bytes": 11195943508
+    },
+    {
+      "shard": "O-75_communicating_vessels",
+      "task": "O-75_communicating_vessels_data-generator",
+      "bytes": 6054427506
+    },
+    {
+      "shard": "O-7_shape_color_change",
+      "task": "O-7_shape_color_change_data-generator",
+      "bytes": 1885258518
+    },
+    {
+      "shard": "O-87_fluid_diffusion_reasoning",
+      "task": "O-87_fluid_diffusion_reasoning_data-generator",
+      "bytes": 7172104920
+    },
+    {
+      "shard": "O-8_shape_rotation",
+      "task": "O-8_shape_rotation_data-generator",
+      "bytes": 4287986340
+    }
+  ],
+  "Instruction_Following": [
+    {
+      "shard": "G-11_handle_object_reappearance",
+      "task": "G-11_handle_object_reappearance_data-generator",
+      "bytes": 1842264275
+    },
+    {
+      "shard": "G-137_identify_figure_in_overlapping_area",
+      "task": "G-137_identify_figure_in_overlapping_area_data-generator",
+      "bytes": 1054533087
+    },
+    {
+      "shard": "G-138_spot_unique_non_repeated_color",
+      "task": "G-138_spot_unique_non_repeated_color_data-generator",
+      "bytes": 811489561
+    },
+    {
+      "shard": "G-141_identify_polygon_with_most_sides",
+      "task": "G-141_identify_polygon_with_most_sides_data-generator",
+      "bytes": 1463419588
+    },
+    {
+      "shard": "G-143_select_box_with_most_dots",
+      "task": "G-143_select_box_with_most_dots_data-generator",
+      "bytes": 2289425506
+    },
+    {
+      "shard": "G-146_circle_all_squares_from_mixed_shapes",
+      "task": "G-146_circle_all_squares_from_mixed_shapes_data-generator",
+      "bytes": 3687798401
+    },
+    {
+      "shard": "G-158_identify_all_hollow_points",
+      "task": "G-158_identify_all_hollow_points_data-generator",
+      "bytes": 4160950711
+    },
+    {
+      "shard": "G-162_locate_twelve_o_clock_arrows",
+      "task": "G-162_locate_twelve_o_clock_arrows_data-generator",
+      "bytes": 3572545988
+    },
+    {
+      "shard": "G-163_identify_one_and_nine",
+      "task": "G-163_identify_one_and_nine_data-generator",
+      "bytes": 744828329
+    },
+    {
+      "shard": "G-165_mark_tangent_point_after_motion",
+      "task": "G-165_mark_tangent_point_after_motion_data-generator",
+      "bytes": 3147176340
+    },
+    {
+      "shard": "G-166_highlight_horizontal_lines",
+      "task": "G-166_highlight_horizontal_lines_data-generator",
+      "bytes": 556293477
+    },
+    {
+      "shard": "G-194_construct_concentric_ring",
+      "task": "G-194_construct_concentric_ring_data-generator",
+      "bytes": 5951699402
+    },
+    {
+      "shard": "G-195_select_nearest_2_1_rectangle",
+      "task": "G-195_select_nearest_2_1_rectangle_data-generator",
+      "bytes": 2093795613
+    },
+    {
+      "shard": "G-198_mark_right_angled_triangles",
+      "task": "G-198_mark_right_angled_triangles_data-generator",
+      "bytes": 3142359688
+    },
+    {
+      "shard": "G-199_locate_line_intersections",
+      "task": "G-199_locate_line_intersections_data-generator",
+      "bytes": 1258493494
+    },
+    {
+      "shard": "G-19_sort_objects_by_rule",
+      "task": "G-19_sort_objects_by_rule_data-generator",
+      "bytes": 2958935972
+    },
+    {
+      "shard": "G-1_object_trajectory",
+      "task": "G-1_object_trajectory_data-generator",
+      "bytes": 1949752081
+    },
+    {
+      "shard": "G-200_circle_maximum_value",
+      "task": "G-200_circle_maximum_value_data-generator",
+      "bytes": 3036980363
+    },
+    {
+      "shard": "G-22_attention_shift_same",
+      "task": "G-22_attention_shift_same_data-generator",
+      "bytes": 1817739958
+    },
+    {
+      "shard": "G-25_seperate_object_spinning",
+      "task": "G-25_seperate_object_spinning_data-generator",
+      "bytes": 2722566073
+    },
+    {
+      "shard": "G-26_maintain_object_identity_different_objects",
+      "task": "G-26_maintain_object_identity_different_objects_data-generator",
+      "bytes": 2248662704
+    },
+    {
+      "shard": "G-27_read_the_chart_data_semantic_comprehension",
+      "task": "G-27_read_the_chart_data_semantic_comprehension_data-generator",
+      "bytes": 5250404552
+    },
+    {
+      "shard": "G-29_chart_extreme_with_data",
+      "task": "G-29_chart_extreme_with_data_data-generator",
+      "bytes": 3832010796
+    },
+    {
+      "shard": "G-2_reorder_objects",
+      "task": "G-2_reorder_objects_data-generator",
+      "bytes": 1226639846
+    },
+    {
+      "shard": "G-30_chart_extreme_without_data",
+      "task": "G-30_chart_extreme_without_data_data-generator",
+      "bytes": 2032151472
+    },
+    {
+      "shard": "G-33_visual_jenga",
+      "task": "G-33_visual_jenga_data-generator",
+      "bytes": 2411005824
+    },
+    {
+      "shard": "G-34_object_packing",
+      "task": "G-34_object_packing_data-generator",
+      "bytes": 1511285657
+    },
+    {
+      "shard": "G-37_symmetry_random",
+      "task": "G-37_symmetry_random_data-generator",
+      "bytes": 3079317580
+    },
+    {
+      "shard": "G-38_symmetry_shape",
+      "task": "G-38_symmetry_shape_data-generator",
+      "bytes": 4086471324
+    },
+    {
+      "shard": "G-39_attention_shift_different",
+      "task": "G-39_attention_shift_different_data-generator",
+      "bytes": 1760741567
+    },
+    {
+      "shard": "G-3_stable_sort",
+      "task": "G-3_stable_sort_data-generator",
+      "bytes": 4022409903
+    },
+    {
+      "shard": "G-40_combined_objects_spinning",
+      "task": "G-40_combined_objects_spinning_data-generator",
+      "bytes": 2374562654
+    },
+    {
+      "shard": "G-49_complete_missing_contour_segments",
+      "task": "G-49_complete_missing_contour_segments_data-generator",
+      "bytes": 2287398909
+    },
+    {
+      "shard": "G-4_identify_objects",
+      "task": "G-4_identify_objects_data-generator",
+      "bytes": 1902889299
+    },
+    {
+      "shard": "G-50_suppress_spurious_edges",
+      "task": "G-50_suppress_spurious_edges_data-generator",
+      "bytes": 1988982567
+    },
+    {
+      "shard": "G-5_multi_object_placement",
+      "task": "G-5_multi_object_placement_data-generator",
+      "bytes": 1394687053
+    },
+    {
+      "shard": "G-6_resize_object",
+      "task": "G-6_resize_object_data-generator",
+      "bytes": 1332955286
+    },
+    {
+      "shard": "G-7_return_to_correct_bin",
+      "task": "G-7_return_to_correct_bin_data-generator",
+      "bytes": 1996971548
+    },
+    {
+      "shard": "G-8_track_object_movement",
+      "task": "G-8_track_object_movement_data-generator",
+      "bytes": 2409269439
+    },
+    {
+      "shard": "G-9_identify_objects_in_region",
+      "task": "G-9_identify_objects_in_region_data-generator",
+      "bytes": 1149111343
+    },
+    {
+      "shard": "O-25_LEGO_construction_assembly",
+      "task": "O-25_LEGO_construction_assembly_data-generator",
+      "bytes": 3557660942
+    },
+    {
+      "shard": "O-30_bookshelf",
+      "task": "O-30_bookshelf_data-generator",
+      "bytes": 4455181375
+    },
+    {
+      "shard": "O-32_rolling_ball",
+      "task": "O-32_rolling_ball_data-generator",
+      "bytes": 2133840442
+    },
+    {
+      "shard": "O-33_counting_object",
+      "task": "O-33_counting_object_data-generator",
+      "bytes": 1978419659
+    },
+    {
+      "shard": "O-34_dot_to_dot_task",
+      "task": "O-34_dot_to_dot_task_data-generator",
+      "bytes": 5024933565
+    },
+    {
+      "shard": "O-36_grid_shift",
+      "task": "O-36_grid_shift_data-generator",
+      "bytes": 3823089570
+    },
+    {
+      "shard": "O-37_light_sequence",
+      "task": "O-37_light_sequence_data-generator",
+      "bytes": 1113672192
+    },
+    {
+      "shard": "O-38_majority_color",
+      "task": "O-38_majority_color_data-generator",
+      "bytes": 2052619403
+    },
+    {
+      "shard": "O-3_symbol_reordering",
+      "task": "O-3_symbol_reordering_data-generator",
+      "bytes": 2983505546
+    },
+    {
+      "shard": "O-4_symbol_substitution",
+      "task": "O-4_symbol_substitution_data-generator",
+      "bytes": 1774598577
+    },
+    {
+      "shard": "O-55_rotation",
+      "task": "O-55_rotation_data-generator",
+      "bytes": 4415159196
+    },
+    {
+      "shard": "O-66_animal_color_sorting",
+      "task": "O-66_animal_color_sorting_data-generator",
+      "bytes": 3392465747
+    },
+    {
+      "shard": "O-83_planar_warp_verification__chunk0",
+      "task": "O-83_planar_warp_verification_data-generator",
+      "bytes": 10197816937
+    },
+    {
+      "shard": "O-83_planar_warp_verification__chunk1",
+      "task": "O-83_planar_warp_verification_data-generator",
+      "bytes": 10237862249
+    },
+    {
+      "shard": "O-83_planar_warp_verification__chunk2",
+      "task": "O-83_planar_warp_verification_data-generator",
+      "bytes": 10222479962
+    },
+    {
+      "shard": "O-83_planar_warp_verification__chunk3",
+      "task": "O-83_planar_warp_verification_data-generator",
+      "bytes": 10226012081
+    }
+  ]
+}

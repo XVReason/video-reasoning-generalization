@@ -1,0 +1,36 @@
+diff --git a/worldscore/benchmark/helpers/evaluator.py b/worldscore/benchmark/helpers/evaluator.py
+index b9e950a..dd2fc29 100755
+--- a/worldscore/benchmark/helpers/evaluator.py
++++ b/worldscore/benchmark/helpers/evaluator.py
+@@ -1,4 +1,5 @@
+ import json
++import shutil
+ import os
+ from collections import defaultdict
+ from pathlib import Path
+@@ -40,6 +41,7 @@ def process_batch(
+     instance_batch,
+     aspect_list,
+     visual_movement,
++    clean_after=False,
+ ):
+     evaluator = Evaluator(config)
+     logger.info("Processing batch", model_name=evaluator.config["model"])
+@@ -141,7 +143,16 @@ def process_batch(
+             )
+             with open(result_path, mode="w", encoding="utf-8") as f:
+                 json.dump(instance_result_dict, f, indent=4)
+-                
++
++            # Reclaim this instance's frames the moment its scores are on disk, instead of
++            # waiting for the whole shard to finish. This loop is already per-instance, so
++            # it costs nothing -- no metric model is reloaded -- and it drops peak frame
++            # usage from "one shard per GPU" (~30 GB x 8) to "one instance per GPU" (~1 GB).
++            # Guarded by evaluation.json existing, so frames are never dropped unscored.
++            # videos/output.mp4 is deliberately untouched: it is the only replayable artifact.
++            if clean_after and result_path.exists():
++                shutil.rmtree(instance_dir / "frames", ignore_errors=True)
++
+         elif visual_movement == "dynamic":
+             visual_style, motion_type, instance, instance_dir = instance_attributes
+             

@@ -4,3 +4,4 @@ data/coco/
 outputs/
 results/
 logs/
+bench/manifests/

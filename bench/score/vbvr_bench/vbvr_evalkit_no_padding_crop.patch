@@ -1,0 +1,49 @@
+diff --git a/vbvr_bench/utils.py b/vbvr_bench/utils.py
+index 4087a60..ddcc0e4 100644
+--- a/vbvr_bench/utils.py
++++ b/vbvr_bench/utils.py
+@@ -57,37 +57,13 @@ def normalize_frame_size(frame: np.ndarray, target_frame: np.ndarray,
+     ar_src = w_src / h_src if h_src > 0 else 1
+     ar_tgt = w_tgt / h_tgt if h_tgt > 0 else 1
+     
+-    # If aspect ratios are similar (within 5%), just resize
+-    if abs(ar_src - ar_tgt) / max(ar_src, ar_tgt) < 0.05:
+-        return cv2.resize(frame, (w_tgt, h_tgt))
+-    
+-    # Try multiple background colors if not specified
+-    if background_color is None:
+-        # Try gray (128), white (255), and black (0)
+-        background_colors_to_try = [
+-            (128, 128, 128),  # Gray
+-            (255, 255, 255),  # White
+-            (0, 0, 0),        # Black
+-        ]
+-        
+-        best_cropped = frame
+-        best_crop_ratio = 1.0  # 1.0 means no cropping
+-        
+-        for bg_color in background_colors_to_try:
+-            cropped = _crop_padded_content(frame, bg_color)
+-            crop_ratio = (cropped.shape[0] * cropped.shape[1]) / (frame.shape[0] * frame.shape[1])
+-            
+-            # We want the smallest crop that still has content
+-            if 0.2 < crop_ratio < best_crop_ratio:
+-                best_cropped = cropped
+-                best_crop_ratio = crop_ratio
+-        
+-        result_frame = best_cropped
+-    else:
+-        result_frame = _crop_padded_content(frame, background_color)
+-    
+-    # Resize the cropped content to target dimensions
+-    return cv2.resize(result_frame, (w_tgt, h_tgt))
++    # Padding-crop heuristic disabled (2026-07-17): our generated videos are
++    # always full-bleed (no letterboxing), but many VBVR tasks are shapes on a
++    # uniform white/gray canvas — the detector misread real canvas margins as
++    # padding, cropped actual content, and shifted spatial coordinates vs GT.
++    # Always plain-resize to the target dimensions instead.
++    _ = ar_src, ar_tgt, background_color
++    return cv2.resize(frame, (w_tgt, h_tgt))
+ 
+ 
+ def _crop_padded_content(frame: np.ndarray, background_color: Tuple[int, int, int] = (128, 128, 128)) -> np.ndarray:
