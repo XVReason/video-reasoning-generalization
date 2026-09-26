@@ -5,7 +5,8 @@ task family, the procedural generator's task state and its valid solution are ma
 objects, environments, motion, markers and cameras in Blender. The rendered clip keeps the task
 and its answer, and its first frame is the model input. The 500 rendered clips are in
 [`Zane-QIU/XVReason-VisualShift`](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift)
-(`vbvr_bench_visual_shift/`), and they are scored by `bench/score/vbvr_bench_visual_shift/`.
+(`vbvr_bench_visual_shift/`), together with the recovered task state of each clip
+(`vbvr_bench_visual_shift/inputs/`), and they are scored by `bench/score/vbvr_bench_visual_shift/`.
 
 ## Layout
 
@@ -34,7 +35,7 @@ shared asset archive into `assets/`.
 python scripts/scenes/make_families.py --vbvr_bench data/VBVR-Bench-Data
 blender -b -t 1 --python-exit-code 1 --python scripts/scenes/render_any.py -- \
   --design G-189-S1 --family G-189 --sample 00002 \
-  --cards configs/scenes/cards.json --inputs work/selected-renders/input --assets assets \
+  --cards configs/scenes/cards.json --inputs data/XVReason-VisualShift/vbvr_bench_visual_shift/inputs --assets assets \
   --out work/scenes/G-189/00002 --size 1024 --samples 96 --device gpu
 ```
 
@@ -42,7 +43,3 @@ blender -b -t 1 --python-exit-code 1 --python scripts/scenes/render_any.py -- \
 `render_handbuilt.py`, omit `--design` and `--cards`. Encode the numbered frames with H.264,
 `yuv420p` and `+faststart` at the clip's native frame rate; clips keep the frame count and frame
 rate of their VBVR-Bench original.
-
-Each rendered clip records the SHA-256 of the source bundle it was rendered from in
-`meta/<family>.jsonl` on the Hub. GPU, driver and encoder differences can change the output bytes,
-so the recorded hashes identify the released videos rather than promise bit-identical re-renders.

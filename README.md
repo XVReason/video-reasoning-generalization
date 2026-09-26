@@ -108,6 +108,35 @@ both backbones, with the largest mean off-diagonal gain: +24.6% on Wan2.2 and +1
 Each application domain lowers at least one other domain; perception training, for example,
 lowers embodied manipulation and simulation on both backbones, by up to -37.2% on LTX-2.3.
 
+**Visual domain shifts.** The visual-shift split changes how a task looks while keeping the task and
+its answer. For the four image-only benchmarks, Nano Banana 2 edits the first frame and a VLM checks
+that the answer-bearing content survives; for VBVR-Bench, the procedural generators drive Blender
+scenes ([`code/visual_shift/blender/`](code/visual_shift/blender/README.md)).
+
+<details open>
+<summary>Edited first frames (left: original, right: edited)</summary>
+
+| | | |
+|:---:|:---:|:---:|
+| **Maze (VIPER)** | **Raven matrix (Gen-ViRe)** | **Shape reflection (VideoThinkBench)** |
+| <img src="assets/shift/edit_1_original.jpg" width="130"> <img src="assets/shift/edit_1_edited.jpg" width="130"> | <img src="assets/shift/edit_2_original.jpg" width="130"> <img src="assets/shift/edit_2_edited.jpg" width="130"> | <img src="assets/shift/edit_3_original.jpg" width="130"> <img src="assets/shift/edit_3_edited.jpg" width="130"> |
+| **Shape fitting (V-ReasonBench)** | **Chess (VIPER)** | **Object moving (VIPER)** |
+| <img src="assets/shift/edit_4_original.jpg" width="130"> <img src="assets/shift/edit_4_edited.jpg" width="130"> | <img src="assets/shift/edit_5_original.jpg" width="130"> <img src="assets/shift/edit_5_edited.jpg" width="130"> | <img src="assets/shift/edit_6_original.jpg" width="130"> <img src="assets/shift/edit_6_edited.jpg" width="130"> |
+
+</details>
+
+<details open>
+<summary>VBVR-Bench re-rendered in Blender (left: original solution video, right: Blender re-rendering)</summary>
+
+| | | |
+|:---:|:---:|:---:|
+| **Clock** | **Maze** | **Cube assembly** |
+| <img src="assets/shift/blender_1_original.gif" width="130"> <img src="assets/shift/blender_1_rerendered.gif" width="130"> | <img src="assets/shift/blender_2_original.gif" width="130"> <img src="assets/shift/blender_2_rerendered.gif" width="130"> | <img src="assets/shift/blender_3_original.gif" width="130"> <img src="assets/shift/blender_3_rerendered.gif" width="130"> |
+| **Block stacking** | **Sorting** | **Ball bouncing** |
+| <img src="assets/shift/blender_4_original.gif" width="130"> <img src="assets/shift/blender_4_rerendered.gif" width="130"> | <img src="assets/shift/blender_5_original.gif" width="130"> <img src="assets/shift/blender_5_rerendered.gif" width="130"> | <img src="assets/shift/blender_6_original.gif" width="130"> <img src="assets/shift/blender_6_rerendered.gif" width="130"> |
+
+</details>
+
 **Visual domain generalization.** On the visual-shift split, the abstract-reasoning adapter
 raises the weighted reasoning score from 20.9 to 26.7 on Wan2.2 and from 19.7 to 24.3 on LTX-2.3.
 
