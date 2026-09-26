@@ -1,0 +1,4783 @@
+{
+ "schema": "scenes-cards/v1",
+ "cards": {
+  "G-3-S1": {
+   "environment": "workshop_bench",
+   "kit": "enamel_bakeware",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-3",
+   "title": "Bakery dish sorting",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "scene": null,
+   "review_scene": "bakeware_sort",
+   "fill": 0.9
+  },
+  "G-5-S1": {
+   "environment": "workshop_bench",
+   "kit": "familiar_objects",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-5",
+   "title": "Craft-room color placement",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "craft_placement",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-8-S1": {
+   "environment": "workshop_bench",
+   "kit": "familiar_objects",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-8",
+   "title": "Craft-room object tracking",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "craft_placement",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-9-S1": {
+   "environment": "workshop_bench",
+   "kit": "soap_regions",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-9",
+   "title": "Bathroom soap shape inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "soap_regions",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-13-S1": {
+   "environment": "hospital_service_room",
+   "kit": "robots",
+   "elevation": 44,
+   "mark": "paint",
+   "family": "G-13",
+   "title": "Hospital specimen courier",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.66,
+   "element_cells": 0.62,
+   "max_span": 24.0,
+   "waypoint_style": "pad"
+  },
+  "G-15-S1": {
+   "environment": "pool_deck",
+   "kit": "robots",
+   "elevation": 44,
+   "mark": "paint",
+   "family": "G-15",
+   "title": "After-hours pool cleaner",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.7,
+   "element_cells": 0.62,
+   "max_span": 17.0,
+   "waypoint_style": "tape"
+  },
+  "G-16-S1": {
+   "environment": "warehouse_floor",
+   "kit": "robots",
+   "elevation": 44,
+   "mark": "paint",
+   "family": "G-16",
+   "title": "Warehouse barcode census",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.7,
+   "element_cells": 0.62,
+   "max_span": 17.0,
+   "waypoint_style": "tape",
+   "stop_numbers": false
+  },
+  "G-18-S1": {
+   "environment": "container_yard",
+   "kit": "plate_trolley",
+   "elevation": 64,
+   "mark": "paint",
+   "family": "G-18",
+   "title": "Shipyard plate transfer",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "route_closeup",
+   "fill": 0.88
+  },
+  "G-21-S1": {
+   "environment": "workshop_bench",
+   "kit": "theatre_curtain_ceramics",
+   "elevation": 16,
+   "mark": "paint",
+   "family": "G-21",
+   "title": "Theatre stage with slowly lowering velvet curtain",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "theatre_curtain",
+   "fill": 0.95
+  },
+  "G-25-S1": {
+   "environment": "workshop_bench",
+   "kit": "tools",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-25",
+   "title": "Tool rotation and shadow-board placement",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "spaced_tools",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-29-S1": {
+   "environment": "workshop_bench",
+   "kit": "lego_pie",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-29",
+   "title": "Physical data charts",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "physical_charts",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-31-S1": {
+   "environment": "workshop_bench",
+   "kit": "delivery_trolley",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-31",
+   "title": "Directed road network",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "marked_network",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-39-S1": {
+   "environment": "workshop_bench",
+   "kit": "handmade_soap",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-39",
+   "title": "Handmade soap inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "soap_attention",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-41-S1": {
+   "environment": "workshop_bench",
+   "kit": "number_tiles",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-41",
+   "title": "Wooden number puzzle",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "number_board",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-43-S1": {
+   "environment": "workshop_bench",
+   "kit": "interior_fixtures",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-43",
+   "title": "Furnished apartment room inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "furnished_floorplan",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-45-S1": {
+   "environment": "warehouse_floor",
+   "kit": "robots",
+   "elevation": 46,
+   "mark": "paint",
+   "family": "G-45",
+   "title": "Archive access-card courier",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-51-S1": {
+   "environment": "workshop_bench",
+   "kit": "paint_jars",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-51",
+   "title": "Paint-jar color sequence",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "paint_sequence",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-131-S1": {
+   "environment": "bakery_bench_sequence",
+   "kit": "bakeware",
+   "elevation": 66,
+   "mark": "paint",
+   "family": "G-131",
+   "title": "Bakery nesting-tin selection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.78,
+   "lens": 100,
+   "sequence_rows": {
+    "row_gap_px": 260
+   }
+  },
+  "G-134-S1": {
+   "environment": "bakery_bench_sequence",
+   "kit": "bakeware",
+   "elevation": 66,
+   "mark": "paint",
+   "family": "G-134",
+   "title": "Biscuit cutter production check",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.78,
+   "lens": 100,
+   "sequence_rows": {
+    "row_gap_px": 260
+   }
+  },
+  "G-138-S1": {
+   "environment": "climb_wall",
+   "kit": "holds",
+   "elevation": 20,
+   "mark": "paint",
+   "family": "G-138",
+   "title": "Climbing-wall hold batch",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-158-S1": {
+   "environment": "plumbing_bench",
+   "kit": "plumbing",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-158",
+   "title": "Plumbing end-fitting inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "scene": "scene_g158"
+  },
+  "G-194-S1": {
+   "environment": "tailor_table",
+   "kit": "hoops",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-194",
+   "title": "Embroidery hoop alignment jig",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "real_hoops",
+   "fill": 0.88
+  },
+  "O-10-S1": {
+   "environment": "bakery_counter",
+   "kit": "steel_cookie_cutters",
+   "elevation": 56,
+   "mark": "paint",
+   "family": "O-10",
+   "title": "Rolled steel pastry cutters on parchment",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "deep_pastry_cutters",
+   "fill": 0.94,
+   "scene": null
+  },
+  "O-12-S1": {
+   "environment": "workshop_bench",
+   "kit": "physical_analogy",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-12",
+   "title": "Fitted silicone cover sizing",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "physical_analogy",
+   "fill": 0.9,
+   "scene": null,
+   "base_color_map": {
+    "124,126,0": [
+     82.22,
+     88.69,
+     0.0
+    ],
+    "124,0,0": [
+     84.22,
+     0.0,
+     0.0
+    ],
+    "254,139,0": [
+     255.0,
+     94.38,
+     0.0
+    ],
+    "44,207,42": [
+     0.0,
+     193.45,
+     0.0
+    ],
+    "0,129,125": [
+     0.0,
+     85.27,
+     81.85
+    ],
+    "214,19,55": [
+     169.29,
+     0.0,
+     39.78
+    ],
+    "30,137,31": [
+     0.0,
+     93.56,
+     1.28
+    ]
+   }
+  },
+  "O-13-S1": {
+   "environment": "leather_craft_studio",
+   "kit": "leather_cutting_dies",
+   "elevation": 55,
+   "mark": "paint",
+   "family": "O-13",
+   "title": "Leather cutting die and patch analogy",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "leather_cutting_die_analogy",
+   "fill": 0.95,
+   "scene": null
+  },
+  "O-14-S1": {
+   "environment": "tailoring_studio",
+   "kit": "projected_fabric_templates",
+   "elevation": 59,
+   "mark": "paint",
+   "family": "O-14",
+   "title": "Projected tailoring pattern analogy",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "tailoring_pattern_projection",
+   "fill": 0.95,
+   "scene": null
+  },
+  "O-15-S1": {
+   "environment": "pool_hall",
+   "kit": "balls",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "O-15",
+   "title": "Billiards cushion drill",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "scene": "scene_o15"
+  },
+  "O-16-S1": {
+   "environment": "workshop_bench",
+   "kit": "stage_spotlights",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-16",
+   "title": "Theater additive lighting",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "stage_spotlights",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-18-S1": {
+   "environment": "office_desk",
+   "kit": "pucks",
+   "elevation": 58,
+   "mark": "paint",
+   "family": "O-18",
+   "title": "Optics worksheet: ray through glass",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.9,
+   "scene": null,
+   "layout": "paper_ray",
+   "paper_span": 8.4,
+   "label_frames": 13,
+   "angle_labels": {
+    "00000": 55,
+    "00001": 76,
+    "00002": 41,
+    "00003": 20,
+    "00004": 44
+   }
+  },
+  "O-19-S1": {
+   "environment": "workshop_bench",
+   "kit": "aquarium_optics",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-19",
+   "title": "Mirror reflection beside aquarium",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "aquarium_optics",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-21-S1": {
+   "environment": "workshop_bench",
+   "kit": "lego_puzzle",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-21",
+   "title": "LEGO puzzle on a play table",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "lego_puzzle",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-23-S1": {
+   "environment": "workshop_bench",
+   "kit": "rigid_cascade",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-23",
+   "title": "Rigid cellphone chain reaction",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "rigid_cascade",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-24-S1": {
+   "environment": "workshop_bench",
+   "kit": "rigid_cascade",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-24",
+   "title": "Ordinary domino cascade",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "rigid_cascade",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-25-S1": {
+   "environment": "workshop_bench",
+   "kit": "lego_assembly",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-25",
+   "title": "Separate LEGO brick assembly",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "lego_assembly",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-29-S1": {
+   "environment": "billiards_room",
+   "kit": "resin_billiard_balls",
+   "elevation": 59,
+   "mark": "paint",
+   "family": "O-29",
+   "title": "Red and green billiard ball grouping",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "billiard_ball_groups",
+   "fill": 0.95,
+   "scene": null
+  },
+  "O-30-S1": {
+   "environment": "workshop_bench",
+   "kit": "separate_cartons",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-30",
+   "title": "Separate archival carton insertion",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "separate_cartons",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-31-S1": {
+   "environment": "workshop_bench",
+   "kit": "putty_capture",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-31",
+   "title": "Visible putty capture and growth",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "putty_capture",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-32-S1": {
+   "environment": "workshop_bench",
+   "kit": "backyard_trajectory",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-32",
+   "title": "Backyard ball trajectory",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "backyard_trajectory",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-33-S1": {
+   "environment": "workshop_bench",
+   "kit": "counting_lights",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-33",
+   "title": "Counted showroom lights",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "counting_lights",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-34-S1": {
+   "environment": "house_backyard",
+   "kit": "numbered_rotary_sprinklers",
+   "elevation": 55,
+   "mark": "paint",
+   "family": "O-34",
+   "title": "Numbered backyard sprinkler route",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "backyard_numbered_sprinklers",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-36-S1": {
+   "environment": "workshop_bench",
+   "kit": "marked_transfer_grid",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-36",
+   "title": "Crates on marked warehouse grid",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "marked_transfer_grid",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-37-S1": {
+   "environment": "workshop_bench",
+   "kit": "real_footlights",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-37",
+   "title": "Footlight service bench",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "real_footlights",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-38-S1": {
+   "environment": "workshop_bench",
+   "kit": "wrapped_sweet_filter",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-38",
+   "title": "Wrapped sweet color selection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "wrapped_sweet_filter",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-44-S1": {
+   "environment": "workshop_bench",
+   "kit": "wood_pipe_puzzle",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-44",
+   "title": "Wooden pipe connection puzzle",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "wood_pipe_puzzle",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-45-S1": {
+   "environment": "workshop_bench",
+   "kit": "watercolor_palette",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-45",
+   "title": "Watercolor palette sequence",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "watercolor_palette",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-47-S1": {
+   "environment": "warehouse_floor",
+   "kit": "robots",
+   "elevation": 52,
+   "mark": "paint",
+   "family": "O-47",
+   "title": "Machining pallet buffer",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "O-52-S1": {
+   "environment": "street_intersection",
+   "kit": "street_traffic_signals",
+   "elevation": 24,
+   "mark": "paint",
+   "family": "O-52",
+   "title": "Street signal countdown",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "street_signal_countdown",
+   "fill": 0.95
+  },
+  "O-53-S1": {
+   "environment": "workshop_bench",
+   "kit": "real_wall_clock",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-53",
+   "title": "Wall clock hand setting",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "real_wall_clock",
+   "fill": 0.91,
+   "scene": null
+  },
+  "O-55-S1": {
+   "environment": "workshop_bench",
+   "kit": "wooden_orbit_sculpture",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-55",
+   "title": "Carpenter wooden block sculpture",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "wooden_orbit_sculpture",
+   "fill": 0.91,
+   "scene": null
+  },
+  "O-75-S1": {
+   "environment": "lab_bench",
+   "kit": "pucks",
+   "elevation": 5,
+   "mark": "laser",
+   "family": "O-75",
+   "title": "Glass manifold calibration bench",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "manometer",
+   "fill": 0.6,
+   "tube_bore": 22.0
+  },
+  "G-24-S1": {
+   "environment": "workshop_bench",
+   "kit": "tools",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-24",
+   "title": "Tool shadow-board placement",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "spaced_tools",
+   "fill": 0.9,
+   "scene": null,
+   "outline_only_destinations": true
+  },
+  "G-47-S1": {
+   "environment": "workshop_bench",
+   "kit": "tractor",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-47",
+   "title": "Cornfield harvest route",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "cornfield_vehicle",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-54-S1": {
+   "environment": "workshop_bench",
+   "kit": "buttons_thread",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-54",
+   "title": "Sewing worktable connections",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "sewing_connections",
+   "fill": 0.9,
+   "scene": null
+  },
+  "G-135-S1": {
+   "environment": "warehouse_floor",
+   "kit": "cartons",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-135",
+   "title": "Parcel-box packing rhythm",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "sample_overrides": {
+    "00002": {
+     "kit": "cartons_shaped"
+    }
+   }
+  },
+  "G-136-S1": {
+   "environment": "workshop_bench",
+   "kit": "lego",
+   "elevation": 46,
+   "mark": "paint",
+   "family": "G-136",
+   "title": "Two-gobo stage lighting check",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "overlap_loops",
+   "scatter_size": 26.0,
+   "fill": 0.9,
+   "tape_width": 24.0
+  },
+  "G-140-S1": {
+   "environment": "studio_wall",
+   "kit": "blocks",
+   "elevation": 8,
+   "mark": "paint",
+   "family": "G-140",
+   "title": "Hanging canvas: outline the top shape",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "wall_canvas",
+   "fill": 0.8,
+   "canvas_span": 6.0,
+   "canvas_centre": 7.4,
+   "stroke_px": 4.5
+  },
+  "G-147-S1": {
+   "environment": "kitchen_counter",
+   "kit": "cruets",
+   "elevation": 34,
+   "mark": "paint",
+   "family": "G-147",
+   "title": "Cutlery service-tray audit",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.88
+  },
+  "G-160-S1": {
+   "environment": "warehouse_floor",
+   "kit": "cartons",
+   "elevation": 58,
+   "mark": "paint",
+   "family": "G-160",
+   "title": "Parcel weighing station comparison",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "weighing",
+   "fill": 0.72,
+   "scale_size": 1.25,
+   "mark_grow": 1.15,
+   "answer_rings": {
+    "00000": {
+     "pts_src": [
+      [
+       482.062,
+       865.5
+      ],
+      [
+       479.756,
+       863.811
+      ],
+      [
+       477.383,
+       862.204
+      ],
+      [
+       474.954,
+       860.681
+      ],
+      [
+       472.489,
+       859.242
+      ],
+      [
+       470.726,
+       857.825
+      ],
+      [
+       469.356,
+       856.424
+      ],
+      [
+       468.186,
+       855.041
+      ],
+      [
+       467.159,
+       853.672
+      ],
+      [
+       466.257,
+       852.313
+      ],
+      [
+       465.447,
+       850.962
+      ],
+      [
+       464.709,
+       849.617
+      ],
+      [
+       464.028,
+       848.277
+      ],
+      [
+       463.401,
+       846.938
+      ],
+      [
+       462.811,
+       845.601
+      ],
+      [
+       462.257,
+       844.263
+      ],
+      [
+       461.72,
+       842.928
+      ],
+      [
+       461.199,
+       841.592
+      ],
+      [
+       460.692,
+       840.256
+      ],
+      [
+       460.174,
+       838.927
+      ],
+      [
+       459.66,
+       837.598
+      ],
+      [
+       459.132,
+       836.276
+      ],
+      [
+       458.597,
+       834.957
+      ],
+      [
+       458.048,
+       833.644
+      ],
+      [
+       457.486,
+       832.336
+      ],
+      [
+       456.908,
+       831.036
+      ],
+      [
+       456.315,
+       829.742
+      ],
+      [
+       455.714,
+       828.45
+      ],
+      [
+       455.111,
+       827.158
+      ],
+      [
+       454.517,
+       825.857
+      ],
+      [
+       453.926,
+       824.551
+      ],
+      [
+       453.346,
+       823.232
+      ],
+      [
+       452.791,
+       821.89
+      ],
+      [
+       452.261,
+       820.521
+      ],
+      [
+       451.757,
+       819.123
+      ],
+      [
+       451.273,
+       817.695
+      ],
+      [
+       450.814,
+       816.23
+      ],
+      [
+       450.388,
+       814.719
+      ],
+      [
+       449.986,
+       813.164
+      ],
+      [
+       449.613,
+       811.558
+      ],
+      [
+       449.258,
+       809.903
+      ],
+      [
+       448.928,
+       808.19
+      ],
+      [
+       448.627,
+       806.409
+      ],
+      [
+       448.332,
+       804.577
+      ],
+      [
+       448.056,
+       802.676
+      ],
+      [
+       447.785,
+       800.715
+      ],
+      [
+       447.538,
+       798.669
+      ],
+      [
+       447.281,
+       796.567
+      ],
+      [
+       447.014,
+       794.406
+      ],
+      [
+       446.735,
+       792.181
+      ],
+      [
+       446.456,
+       789.876
+      ],
+      [
+       446.177,
+       787.482
+      ],
+      [
+       445.882,
+       785.015
+      ],
+      [
+       445.514,
+       782.542
+      ],
+      [
+       444.996,
+       780.17
+      ],
+      [
+       444.35,
+       777.882
+      ],
+      [
+       443.566,
+       775.708
+      ],
+      [
+       442.653,
+       773.643
+      ],
+      [
+       441.601,
+       771.719
+      ],
+      [
+       440.433,
+       769.915
+      ],
+      [
+       439.152,
+       768.243
+      ],
+      [
+       437.748,
+       766.732
+      ],
+      [
+       436.236,
+       765.377
+      ],
+      [
+       434.63,
+       764.17
+      ],
+      [
+       432.927,
+       763.135
+      ],
+      [
+       431.133,
+       762.279
+      ],
+      [
+       429.258,
+       761.603
+      ],
+      [
+       427.303,
+       761.13
+      ],
+      [
+       425.285,
+       760.842
+      ],
+      [
+       423.274,
+       760.583
+      ],
+      [
+       421.28,
+       760.327
+      ],
+      [
+       419.302,
+       760.071
+      ],
+      [
+       417.338,
+       759.818
+      ],
+      [
+       415.388,
+       759.565
+      ],
+      [
+       413.448,
+       759.314
+      ],
+      [
+       411.52,
+       759.063
+      ],
+      [
+       409.6,
+       758.814
+      ],
+      [
+       407.687,
+       758.568
+      ],
+      [
+       405.78,
+       758.327
+      ],
+      [
+       403.878,
+       758.094
+      ],
+      [
+       401.978,
+       757.869
+      ],
+      [
+       400.081,
+       757.656
+      ],
+      [
+       398.184,
+       757.457
+      ],
+      [
+       396.289,
+       757.273
+      ],
+      [
+       394.393,
+       757.106
+      ],
+      [
+       392.496,
+       756.959
+      ],
+      [
+       390.599,
+       756.834
+      ],
+      [
+       388.7,
+       756.733
+      ],
+      [
+       386.801,
+       756.658
+      ],
+      [
+       384.901,
+       756.612
+      ],
+      [
+       383.0,
+       756.596
+      ],
+      [
+       381.099,
+       756.612
+      ],
+      [
+       379.199,
+       756.658
+      ],
+      [
+       377.3,
+       756.733
+      ],
+      [
+       375.401,
+       756.834
+      ],
+      [
+       373.504,
+       756.959
+      ],
+      [
+       371.607,
+       757.106
+      ],
+      [
+       369.711,
+       757.273
+      ],
+      [
+       367.816,
+       757.457
+      ],
+      [
+       365.919,
+       757.656
+      ],
+      [
+       364.022,
+       757.869
+      ],
+      [
+       362.122,
+       758.094
+      ],
+      [
+       360.22,
+       758.327
+      ],
+      [
+       358.313,
+       758.568
+      ],
+      [
+       356.4,
+       758.814
+      ],
+      [
+       354.48,
+       759.063
+      ],
+      [
+       352.552,
+       759.314
+      ],
+      [
+       350.612,
+       759.565
+      ],
+      [
+       348.662,
+       759.818
+      ],
+      [
+       346.698,
+       760.071
+      ],
+      [
+       344.72,
+       760.327
+      ],
+      [
+       342.726,
+       760.583
+      ],
+      [
+       340.715,
+       760.842
+      ],
+      [
+       338.686,
+       761.102
+      ],
+      [
+       336.636,
+       761.365
+      ],
+      [
+       334.564,
+       761.629
+      ],
+      [
+       332.469,
+       761.897
+      ],
+      [
+       330.349,
+       762.167
+      ],
+      [
+       328.202,
+       762.44
+      ],
+      [
+       326.026,
+       762.716
+      ],
+      [
+       323.819,
+       762.995
+      ],
+      [
+       321.579,
+       763.278
+      ],
+      [
+       319.304,
+       763.565
+      ],
+      [
+       316.991,
+       763.856
+      ],
+      [
+       314.639,
+       764.151
+      ],
+      [
+       312.245,
+       764.451
+      ],
+      [
+       309.805,
+       764.756
+      ],
+      [
+       307.318,
+       765.066
+      ],
+      [
+       304.779,
+       765.382
+      ],
+      [
+       302.187,
+       765.704
+      ],
+      [
+       299.538,
+       766.034
+      ],
+      [
+       296.844,
+       766.389
+      ],
+      [
+       294.215,
+       766.894
+      ],
+      [
+       291.695,
+       767.588
+      ],
+      [
+       289.291,
+       768.462
+      ],
+      [
+       287.011,
+       769.511
+      ],
+      [
+       284.859,
+       770.727
+      ],
+      [
+       282.845,
+       772.104
+      ],
+      [
+       280.975,
+       773.636
+      ],
+      [
+       279.256,
+       775.317
+      ],
+      [
+       277.695,
+       777.138
+      ],
+      [
+       276.299,
+       779.095
+      ],
+      [
+       275.076,
+       781.181
+      ],
+      [
+       274.034,
+       783.388
+      ],
+      [
+       273.179,
+       785.71
+      ],
+      [
+       272.52,
+       788.141
+      ],
+      [
+       272.055,
+       790.667
+      ],
+      [
+       271.731,
+       793.241
+      ],
+      [
+       271.412,
+       795.772
+      ],
+      [
+       271.098,
+       798.263
+      ],
+      [
+       270.788,
+       800.715
+      ],
+      [
+       270.483,
+       803.131
+      ],
+      [
+       270.18,
+       805.513
+      ],
+      [
+       269.882,
+       807.863
+      ],
+      [
+       269.586,
+       810.184
+      ],
+      [
+       269.294,
+       812.478
+      ],
+      [
+       269.004,
+       814.746
+      ],
+      [
+       268.716,
+       816.989
+      ],
+      [
+       268.431,
+       819.211
+      ],
+      [
+       268.148,
+       821.413
+      ],
+      [
+       267.867,
+       823.595
+      ],
+      [
+       267.588,
+       825.76
+      ],
+      [
+       267.31,
+       827.91
+      ],
+      [
+       267.034,
+       830.046
+      ],
+      [
+       266.759,
+       832.168
+      ],
+      [
+       266.484,
+       834.28
+      ],
+      [
+       266.212,
+       836.381
+      ],
+      [
+       265.942,
+       838.475
+      ],
+      [
+       265.679,
+       840.563
+      ],
+      [
+       265.423,
+       842.645
+      ],
+      [
+       265.178,
+       844.725
+      ],
+      [
+       264.944,
+       846.802
+      ],
+      [
+       264.726,
+       848.878
+      ],
+      [
+       264.524,
+       850.953
+      ],
+      [
+       264.342,
+       853.029
+      ],
+      [
+       264.181,
+       855.105
+      ],
+      [
+       264.044,
+       857.182
+      ],
+      [
+       263.934,
+       859.26
+      ],
+      [
+       263.852,
+       861.339
+      ],
+      [
+       263.801,
+       863.419
+      ],
+      [
+       263.784,
+       865.5
+      ],
+      [
+       263.801,
+       867.581
+      ],
+      [
+       263.852,
+       869.661
+      ],
+      [
+       263.934,
+       871.74
+      ],
+      [
+       264.044,
+       873.818
+      ],
+      [
+       264.181,
+       875.895
+      ],
+      [
+       264.342,
+       877.971
+      ],
+      [
+       264.524,
+       880.047
+      ],
+      [
+       264.726,
+       882.122
+      ],
+      [
+       264.944,
+       884.198
+      ],
+      [
+       265.178,
+       886.275
+      ],
+      [
+       265.423,
+       888.355
+      ],
+      [
+       265.679,
+       890.437
+      ],
+      [
+       265.942,
+       892.525
+      ],
+      [
+       266.212,
+       894.619
+      ],
+      [
+       266.484,
+       896.72
+      ],
+      [
+       266.759,
+       898.832
+      ],
+      [
+       267.034,
+       900.954
+      ],
+      [
+       267.31,
+       903.09
+      ],
+      [
+       267.588,
+       905.24
+      ],
+      [
+       267.867,
+       907.405
+      ],
+      [
+       268.148,
+       909.587
+      ],
+      [
+       268.431,
+       911.789
+      ],
+      [
+       268.716,
+       914.011
+      ],
+      [
+       269.004,
+       916.254
+      ],
+      [
+       269.294,
+       918.522
+      ],
+      [
+       269.586,
+       920.816
+      ],
+      [
+       269.882,
+       923.137
+      ],
+      [
+       270.18,
+       925.487
+      ],
+      [
+       270.483,
+       927.869
+      ],
+      [
+       270.788,
+       930.285
+      ],
+      [
+       271.098,
+       932.737
+      ],
+      [
+       271.412,
+       935.228
+      ],
+      [
+       271.731,
+       937.759
+      ],
+      [
+       272.055,
+       940.333
+      ],
+      [
+       272.52,
+       942.859
+      ],
+      [
+       273.179,
+       945.29
+      ],
+      [
+       274.034,
+       947.612
+      ],
+      [
+       275.076,
+       949.819
+      ],
+      [
+       276.299,
+       951.905
+      ],
+      [
+       277.695,
+       953.862
+      ],
+      [
+       279.256,
+       955.683
+      ],
+      [
+       280.975,
+       957.364
+      ],
+      [
+       282.845,
+       958.896
+      ],
+      [
+       284.859,
+       960.273
+      ],
+      [
+       287.011,
+       961.489
+      ],
+      [
+       289.291,
+       962.538
+      ],
+      [
+       291.695,
+       963.412
+      ],
+      [
+       294.215,
+       964.106
+      ],
+      [
+       296.844,
+       964.611
+      ],
+      [
+       299.538,
+       964.966
+      ],
+      [
+       302.187,
+       965.296
+      ],
+      [
+       304.779,
+       965.618
+      ],
+      [
+       307.318,
+       965.934
+      ],
+      [
+       309.805,
+       966.244
+      ],
+      [
+       312.245,
+       966.549
+      ],
+      [
+       314.639,
+       966.849
+      ],
+      [
+       316.991,
+       967.144
+      ],
+      [
+       319.304,
+       967.435
+      ],
+      [
+       321.579,
+       967.722
+      ],
+      [
+       323.819,
+       968.005
+      ],
+      [
+       326.026,
+       968.284
+      ],
+      [
+       328.202,
+       968.56
+      ],
+      [
+       330.349,
+       968.833
+      ],
+      [
+       332.469,
+       969.103
+      ],
+      [
+       334.564,
+       969.371
+      ],
+      [
+       336.636,
+       969.635
+      ],
+      [
+       338.686,
+       969.898
+      ],
+      [
+       340.715,
+       970.158
+      ],
+      [
+       342.726,
+       970.417
+      ],
+      [
+       344.72,
+       970.673
+      ],
+      [
+       346.698,
+       970.929
+      ],
+      [
+       348.662,
+       971.182
+      ],
+      [
+       350.612,
+       971.435
+      ],
+      [
+       352.552,
+       971.686
+      ],
+      [
+       354.48,
+       971.937
+      ],
+      [
+       356.4,
+       972.186
+      ],
+      [
+       358.313,
+       972.432
+      ],
+      [
+       360.22,
+       972.673
+      ],
+      [
+       362.122,
+       972.906
+      ],
+      [
+       364.022,
+       973.131
+      ],
+      [
+       365.919,
+       973.344
+      ],
+      [
+       367.816,
+       973.543
+      ],
+      [
+       369.711,
+       973.727
+      ],
+      [
+       371.607,
+       973.894
+      ],
+      [
+       373.504,
+       974.041
+      ],
+      [
+       375.401,
+       974.166
+      ],
+      [
+       377.3,
+       974.267
+      ],
+      [
+       379.199,
+       974.342
+      ],
+      [
+       381.099,
+       974.388
+      ],
+      [
+       383.0,
+       974.404
+      ],
+      [
+       384.901,
+       974.388
+      ],
+      [
+       386.801,
+       974.342
+      ],
+      [
+       388.7,
+       974.267
+      ],
+      [
+       390.599,
+       974.166
+      ],
+      [
+       392.496,
+       974.041
+      ],
+      [
+       394.393,
+       973.894
+      ],
+      [
+       396.289,
+       973.727
+      ],
+      [
+       398.184,
+       973.543
+      ],
+      [
+       400.081,
+       973.344
+      ],
+      [
+       401.978,
+       973.131
+      ],
+      [
+       403.878,
+       972.906
+      ],
+      [
+       405.78,
+       972.673
+      ],
+      [
+       407.687,
+       972.432
+      ],
+      [
+       409.6,
+       972.186
+      ],
+      [
+       411.52,
+       971.937
+      ],
+      [
+       413.448,
+       971.686
+      ],
+      [
+       415.388,
+       971.435
+      ],
+      [
+       417.338,
+       971.182
+      ],
+      [
+       419.302,
+       970.929
+      ],
+      [
+       421.28,
+       970.673
+      ],
+      [
+       423.274,
+       970.417
+      ],
+      [
+       425.285,
+       970.158
+      ],
+      [
+       427.314,
+       969.898
+      ],
+      [
+       429.364,
+       969.635
+      ],
+      [
+       431.436,
+       969.371
+      ],
+      [
+       433.531,
+       969.103
+      ],
+      [
+       435.651,
+       968.833
+      ],
+      [
+       437.798,
+       968.56
+      ],
+      [
+       439.974,
+       968.284
+      ],
+      [
+       442.181,
+       968.005
+      ],
+      [
+       444.421,
+       967.722
+      ],
+      [
+       446.696,
+       967.435
+      ],
+      [
+       449.009,
+       967.144
+      ],
+      [
+       451.361,
+       966.849
+      ],
+      [
+       453.755,
+       966.549
+      ],
+      [
+       456.195,
+       966.244
+      ],
+      [
+       458.682,
+       965.934
+      ],
+      [
+       461.221,
+       965.618
+      ],
+      [
+       463.813,
+       965.296
+      ],
+      [
+       466.462,
+       964.966
+      ],
+      [
+       469.156,
+       964.611
+      ],
+      [
+       471.785,
+       964.106
+      ],
+      [
+       474.305,
+       963.412
+      ],
+      [
+       476.709,
+       962.538
+      ],
+      [
+       478.989,
+       961.489
+      ],
+      [
+       481.141,
+       960.273
+      ],
+      [
+       483.155,
+       958.896
+      ],
+      [
+       485.025,
+       957.364
+      ],
+      [
+       486.744,
+       955.683
+      ],
+      [
+       488.305,
+       953.862
+      ],
+      [
+       489.701,
+       951.905
+      ],
+      [
+       490.924,
+       949.819
+      ],
+      [
+       491.966,
+       947.612
+      ],
+      [
+       492.821,
+       945.29
+      ],
+      [
+       493.48,
+       942.859
+      ],
+      [
+       493.945,
+       940.333
+      ],
+      [
+       494.269,
+       937.759
+      ],
+      [
+       494.588,
+       935.228
+      ],
+      [
+       494.902,
+       932.737
+      ],
+      [
+       495.212,
+       930.285
+      ],
+      [
+       495.517,
+       927.869
+      ],
+      [
+       495.82,
+       925.487
+      ],
+      [
+       496.118,
+       923.137
+      ],
+      [
+       496.414,
+       920.816
+      ],
+      [
+       496.706,
+       918.522
+      ],
+      [
+       496.996,
+       916.254
+      ],
+      [
+       497.284,
+       914.011
+      ],
+      [
+       497.569,
+       911.789
+      ],
+      [
+       497.852,
+       909.587
+      ],
+      [
+       498.133,
+       907.405
+      ],
+      [
+       498.412,
+       905.24
+      ],
+      [
+       498.69,
+       903.09
+      ],
+      [
+       498.966,
+       900.954
+      ],
+      [
+       499.241,
+       898.832
+      ],
+      [
+       499.516,
+       896.72
+      ],
+      [
+       499.788,
+       894.619
+      ],
+      [
+       500.058,
+       892.525
+      ],
+      [
+       500.321,
+       890.437
+      ],
+      [
+       500.285,
+       888.298
+      ],
+      [
+       499.538,
+       886.049
+      ],
+      [
+       498.481,
+       883.79
+      ],
+      [
+       497.189,
+       881.548
+      ],
+      [
+       495.727,
+       879.341
+      ],
+      [
+       494.11,
+       877.178
+      ],
+      [
+       492.354,
+       875.067
+      ],
+      [
+       490.491,
+       873.016
+      ],
+      [
+       488.521,
+       871.03
+      ],
+      [
+       486.462,
+       869.113
+      ],
+      [
+       484.298,
+       867.268
+      ]
+     ],
+     "z": 0.01759,
+     "tube_r": 0.055,
+     "answer": "91",
+     "margin_frac": 0.1,
+     "clear_floor": 0.08,
+     "clear_img": 16.0,
+     "spec_sha256": "155d29e81caea0e0314ae3927bfd582415f15f1183ff38b24202326d4e1c021e"
+    },
+    "00001": {
+     "pts_src": [
+      [
+       818.005,
+       742.5
+      ],
+      [
+       817.991,
+       740.859
+      ],
+      [
+       817.951,
+       739.219
+      ],
+      [
+       817.886,
+       737.58
+      ],
+      [
+       817.799,
+       735.941
+      ],
+      [
+       817.691,
+       734.303
+      ],
+      [
+       817.564,
+       732.666
+      ],
+      [
+       817.421,
+       731.029
+      ],
+      [
+       817.262,
+       729.393
+      ],
+      [
+       817.089,
+       727.756
+      ],
+      [
+       816.905,
+       726.118
+      ],
+      [
+       816.712,
+       724.479
+      ],
+      [
+       816.51,
+       722.836
+      ],
+      [
+       816.302,
+       721.19
+      ],
+      [
+       816.09,
+       719.539
+      ],
+      [
+       815.875,
+       717.882
+      ],
+      [
+       815.659,
+       716.217
+      ],
+      [
+       815.442,
+       714.543
+      ],
+      [
+       815.224,
+       712.86
+      ],
+      [
+       815.005,
+       711.165
+      ],
+      [
+       814.784,
+       709.457
+      ],
+      [
+       814.563,
+       707.736
+      ],
+      [
+       814.34,
+       706.0
+      ],
+      [
+       814.115,
+       704.248
+      ],
+      [
+       813.888,
+       702.479
+      ],
+      [
+       813.66,
+       700.691
+      ],
+      [
+       813.429,
+       698.883
+      ],
+      [
+       813.196,
+       697.052
+      ],
+      [
+       812.96,
+       695.199
+      ],
+      [
+       812.722,
+       693.32
+      ],
+      [
+       812.481,
+       691.415
+      ],
+      [
+       812.237,
+       689.482
+      ],
+      [
+       811.926,
+       687.558
+      ],
+      [
+       811.458,
+       685.704
+      ],
+      [
+       810.828,
+       683.934
+      ],
+      [
+       810.044,
+       682.251
+      ],
+      [
+       809.114,
+       680.661
+      ],
+      [
+       808.054,
+       679.161
+      ],
+      [
+       806.864,
+       677.759
+      ],
+      [
+       805.548,
+       676.464
+      ],
+      [
+       804.112,
+       675.278
+      ],
+      [
+       802.562,
+       674.207
+      ],
+      [
+       800.904,
+       673.256
+      ],
+      [
+       799.142,
+       672.429
+      ],
+      [
+       797.283,
+       671.732
+      ],
+      [
+       795.331,
+       671.169
+      ],
+      [
+       793.293,
+       670.745
+      ],
+      [
+       791.184,
+       670.454
+      ],
+      [
+       789.1,
+       670.199
+      ],
+      [
+       787.066,
+       669.95
+      ],
+      [
+       785.089,
+       669.697
+      ],
+      [
+       783.154,
+       669.45
+      ],
+      [
+       781.259,
+       669.211
+      ],
+      [
+       779.401,
+       668.98
+      ],
+      [
+       777.58,
+       668.753
+      ],
+      [
+       775.794,
+       668.53
+      ],
+      [
+       774.042,
+       668.31
+      ],
+      [
+       772.32,
+       668.094
+      ],
+      [
+       770.627,
+       667.881
+      ],
+      [
+       768.962,
+       667.671
+      ],
+      [
+       767.322,
+       667.464
+      ],
+      [
+       765.706,
+       667.259
+      ],
+      [
+       764.114,
+       667.057
+      ],
+      [
+       762.542,
+       666.858
+      ],
+      [
+       760.99,
+       666.66
+      ],
+      [
+       759.456,
+       666.464
+      ],
+      [
+       757.94,
+       666.271
+      ],
+      [
+       756.439,
+       666.078
+      ],
+      [
+       754.953,
+       665.888
+      ],
+      [
+       753.481,
+       665.699
+      ],
+      [
+       752.022,
+       665.511
+      ],
+      [
+       750.574,
+       665.324
+      ],
+      [
+       749.136,
+       665.138
+      ],
+      [
+       747.708,
+       664.953
+      ],
+      [
+       746.289,
+       664.769
+      ],
+      [
+       744.877,
+       664.586
+      ],
+      [
+       743.472,
+       664.403
+      ],
+      [
+       742.072,
+       664.223
+      ],
+      [
+       740.676,
+       664.047
+      ],
+      [
+       739.283,
+       663.876
+      ],
+      [
+       737.892,
+       663.712
+      ],
+      [
+       736.504,
+       663.556
+      ],
+      [
+       735.115,
+       663.41
+      ],
+      [
+       733.728,
+       663.275
+      ],
+      [
+       732.34,
+       663.153
+      ],
+      [
+       730.951,
+       663.046
+      ],
+      [
+       729.562,
+       662.954
+      ],
+      [
+       728.173,
+       662.88
+      ],
+      [
+       726.782,
+       662.825
+      ],
+      [
+       725.391,
+       662.791
+      ],
+      [
+       724.0,
+       662.78
+      ],
+      [
+       722.609,
+       662.791
+      ],
+      [
+       721.218,
+       662.825
+      ],
+      [
+       719.827,
+       662.88
+      ],
+      [
+       718.438,
+       662.954
+      ],
+      [
+       717.049,
+       663.046
+      ],
+      [
+       715.66,
+       663.153
+      ],
+      [
+       714.272,
+       663.275
+      ],
+      [
+       712.885,
+       663.41
+      ],
+      [
+       711.496,
+       663.556
+      ],
+      [
+       710.108,
+       663.712
+      ],
+      [
+       708.717,
+       663.876
+      ],
+      [
+       707.324,
+       664.047
+      ],
+      [
+       705.928,
+       664.223
+      ],
+      [
+       704.528,
+       664.403
+      ],
+      [
+       703.123,
+       664.586
+      ],
+      [
+       701.711,
+       664.769
+      ],
+      [
+       700.292,
+       664.953
+      ],
+      [
+       698.864,
+       665.138
+      ],
+      [
+       697.426,
+       665.324
+      ],
+      [
+       695.978,
+       665.511
+      ],
+      [
+       694.519,
+       665.699
+      ],
+      [
+       693.047,
+       665.888
+      ],
+      [
+       691.561,
+       666.078
+      ],
+      [
+       690.06,
+       666.271
+      ],
+      [
+       688.544,
+       666.464
+      ],
+      [
+       687.01,
+       666.66
+      ],
+      [
+       685.458,
+       666.858
+      ],
+      [
+       683.886,
+       667.057
+      ],
+      [
+       682.294,
+       667.259
+      ],
+      [
+       680.678,
+       667.464
+      ],
+      [
+       679.038,
+       667.671
+      ],
+      [
+       677.373,
+       667.881
+      ],
+      [
+       675.68,
+       668.094
+      ],
+      [
+       673.958,
+       668.31
+      ],
+      [
+       672.206,
+       668.53
+      ],
+      [
+       670.42,
+       668.753
+      ],
+      [
+       668.581,
+       668.957
+      ],
+      [
+       668.452,
+       671.402
+      ],
+      [
+       668.624,
+       674.117
+      ],
+      [
+       669.004,
+       676.959
+      ],
+      [
+       669.582,
+       679.9
+      ],
+      [
+       670.357,
+       682.924
+      ],
+      [
+       671.317,
+       686.004
+      ],
+      [
+       672.446,
+       689.115
+      ],
+      [
+       673.759,
+       692.259
+      ],
+      [
+       675.248,
+       695.421
+      ],
+      [
+       676.917,
+       698.594
+      ],
+      [
+       678.757,
+       701.763
+      ],
+      [
+       680.773,
+       704.923
+      ],
+      [
+       682.977,
+       708.078
+      ],
+      [
+       685.363,
+       711.213
+      ],
+      [
+       687.945,
+       714.331
+      ],
+      [
+       689.636,
+       716.605
+      ],
+      [
+       690.105,
+       717.874
+      ],
+      [
+       690.438,
+       719.0
+      ],
+      [
+       690.692,
+       720.034
+      ],
+      [
+       690.885,
+       720.995
+      ],
+      [
+       691.046,
+       721.908
+      ],
+      [
+       691.173,
+       722.776
+      ],
+      [
+       691.266,
+       723.601
+      ],
+      [
+       691.336,
+       724.394
+      ],
+      [
+       691.384,
+       725.158
+      ],
+      [
+       691.422,
+       725.9
+      ],
+      [
+       691.436,
+       726.617
+      ],
+      [
+       691.439,
+       727.316
+      ],
+      [
+       691.431,
+       727.999
+      ],
+      [
+       691.399,
+       728.662
+      ],
+      [
+       691.367,
+       729.316
+      ],
+      [
+       691.325,
+       729.957
+      ],
+      [
+       691.27,
+       730.587
+      ],
+      [
+       691.216,
+       731.211
+      ],
+      [
+       691.162,
+       731.83
+      ],
+      [
+       691.096,
+       732.44
+      ],
+      [
+       691.018,
+       733.043
+      ],
+      [
+       690.94,
+       733.642
+      ],
+      [
+       690.863,
+       734.238
+      ],
+      [
+       690.787,
+       734.832
+      ],
+      [
+       690.712,
+       735.424
+      ],
+      [
+       690.639,
+       736.015
+      ],
+      [
+       690.57,
+       736.605
+      ],
+      [
+       690.503,
+       737.195
+      ],
+      [
+       690.441,
+       737.784
+      ],
+      [
+       690.384,
+       738.372
+      ],
+      [
+       690.332,
+       738.961
+      ],
+      [
+       690.287,
+       739.55
+      ],
+      [
+       690.248,
+       740.14
+      ],
+      [
+       690.217,
+       740.729
+      ],
+      [
+       690.193,
+       741.319
+      ],
+      [
+       690.179,
+       741.91
+      ],
+      [
+       690.174,
+       742.5
+      ],
+      [
+       690.179,
+       743.09
+      ],
+      [
+       690.193,
+       743.681
+      ],
+      [
+       690.217,
+       744.271
+      ],
+      [
+       690.248,
+       744.86
+      ],
+      [
+       690.287,
+       745.45
+      ],
+      [
+       690.332,
+       746.039
+      ],
+      [
+       690.384,
+       746.628
+      ],
+      [
+       690.441,
+       747.216
+      ],
+      [
+       690.503,
+       747.805
+      ],
+      [
+       690.57,
+       748.395
+      ],
+      [
+       690.639,
+       748.985
+      ],
+      [
+       690.712,
+       749.576
+      ],
+      [
+       690.787,
+       750.168
+      ],
+      [
+       690.863,
+       750.762
+      ],
+      [
+       690.94,
+       751.358
+      ],
+      [
+       691.018,
+       751.957
+      ],
+      [
+       691.096,
+       752.56
+      ],
+      [
+       691.175,
+       753.166
+      ],
+      [
+       691.254,
+       753.776
+      ],
+      [
+       691.333,
+       754.39
+      ],
+      [
+       691.413,
+       755.009
+      ],
+      [
+       691.493,
+       755.634
+      ],
+      [
+       691.574,
+       756.264
+      ],
+      [
+       691.655,
+       756.901
+      ],
+      [
+       691.737,
+       757.544
+      ],
+      [
+       691.82,
+       758.195
+      ],
+      [
+       691.904,
+       758.854
+      ],
+      [
+       691.989,
+       759.52
+      ],
+      [
+       692.075,
+       760.196
+      ],
+      [
+       692.162,
+       760.882
+      ],
+      [
+       692.25,
+       761.578
+      ],
+      [
+       692.339,
+       762.284
+      ],
+      [
+       692.429,
+       763.002
+      ],
+      [
+       692.525,
+       763.73
+      ],
+      [
+       692.63,
+       764.466
+      ],
+      [
+       692.723,
+       765.224
+      ],
+      [
+       692.82,
+       765.996
+      ],
+      [
+       692.926,
+       766.778
+      ],
+      [
+       693.031,
+       767.578
+      ],
+      [
+       693.14,
+       768.395
+      ],
+      [
+       693.244,
+       769.236
+      ],
+      [
+       693.36,
+       770.089
+      ],
+      [
+       693.467,
+       770.973
+      ],
+      [
+       693.571,
+       771.885
+      ],
+      [
+       693.676,
+       772.824
+      ],
+      [
+       693.788,
+       773.785
+      ],
+      [
+       693.911,
+       774.767
+      ],
+      [
+       694.029,
+       775.786
+      ],
+      [
+       694.158,
+       776.83
+      ],
+      [
+       694.28,
+       777.919
+      ],
+      [
+       694.41,
+       779.041
+      ],
+      [
+       694.543,
+       780.204
+      ],
+      [
+       694.693,
+       781.392
+      ],
+      [
+       694.833,
+       782.644
+      ],
+      [
+       694.976,
+       783.95
+      ],
+      [
+       695.124,
+       785.311
+      ],
+      [
+       695.278,
+       786.728
+      ],
+      [
+       695.448,
+       788.193
+      ],
+      [
+       695.63,
+       789.716
+      ],
+      [
+       695.818,
+       791.313
+      ],
+      [
+       696.016,
+       792.985
+      ],
+      [
+       696.213,
+       794.76
+      ],
+      [
+       696.427,
+       796.616
+      ],
+      [
+       696.642,
+       798.591
+      ],
+      [
+       696.872,
+       800.676
+      ],
+      [
+       697.113,
+       802.888
+      ],
+      [
+       697.372,
+       805.231
+      ],
+      [
+       697.705,
+       807.583
+      ],
+      [
+       698.146,
+       809.853
+      ],
+      [
+       698.695,
+       812.026
+      ],
+      [
+       699.345,
+       814.102
+      ],
+      [
+       700.092,
+       816.08
+      ],
+      [
+       700.934,
+       817.946
+      ],
+      [
+       701.864,
+       819.699
+      ],
+      [
+       702.878,
+       821.327
+      ],
+      [
+       703.979,
+       822.802
+      ],
+      [
+       705.153,
+       824.136
+      ],
+      [
+       706.4,
+       825.301
+      ],
+      [
+       707.711,
+       826.298
+      ],
+      [
+       709.085,
+       827.085
+      ],
+      [
+       710.512,
+       827.662
+      ],
+      [
+       711.981,
+       828.017
+      ],
+      [
+       713.48,
+       828.178
+      ],
+      [
+       714.981,
+       828.31
+      ],
+      [
+       716.482,
+       828.426
+      ],
+      [
+       717.985,
+       828.525
+      ],
+      [
+       719.487,
+       828.605
+      ],
+      [
+       720.991,
+       828.664
+      ],
+      [
+       722.495,
+       828.701
+      ],
+      [
+       724.0,
+       828.713
+      ],
+      [
+       725.505,
+       828.701
+      ],
+      [
+       727.009,
+       828.664
+      ],
+      [
+       728.513,
+       828.605
+      ],
+      [
+       730.015,
+       828.525
+      ],
+      [
+       731.518,
+       828.426
+      ],
+      [
+       733.019,
+       828.31
+      ],
+      [
+       734.52,
+       828.178
+      ],
+      [
+       736.021,
+       828.032
+      ],
+      [
+       737.522,
+       827.874
+      ],
+      [
+       739.024,
+       827.705
+      ],
+      [
+       740.528,
+       827.528
+      ],
+      [
+       742.034,
+       827.343
+      ],
+      [
+       743.543,
+       827.152
+      ],
+      [
+       745.058,
+       826.957
+      ],
+      [
+       746.577,
+       826.76
+      ],
+      [
+       748.104,
+       826.562
+      ],
+      [
+       749.639,
+       826.363
+      ],
+      [
+       751.184,
+       826.163
+      ],
+      [
+       752.738,
+       825.962
+      ],
+      [
+       754.304,
+       825.76
+      ],
+      [
+       755.883,
+       825.557
+      ],
+      [
+       757.474,
+       825.352
+      ],
+      [
+       759.081,
+       825.146
+      ],
+      [
+       760.704,
+       824.938
+      ],
+      [
+       762.344,
+       824.729
+      ],
+      [
+       764.002,
+       824.517
+      ],
+      [
+       765.681,
+       824.303
+      ],
+      [
+       767.381,
+       824.087
+      ],
+      [
+       769.103,
+       823.869
+      ],
+      [
+       770.851,
+       823.648
+      ],
+      [
+       772.624,
+       823.423
+      ],
+      [
+       774.425,
+       823.196
+      ],
+      [
+       776.255,
+       822.966
+      ],
+      [
+       778.117,
+       822.732
+      ],
+      [
+       780.013,
+       822.495
+      ],
+      [
+       781.944,
+       822.253
+      ],
+      [
+       783.913,
+       822.008
+      ],
+      [
+       785.923,
+       821.758
+      ],
+      [
+       787.972,
+       821.499
+      ],
+      [
+       790.054,
+       821.22
+      ],
+      [
+       792.16,
+       820.909
+      ],
+      [
+       794.217,
+       820.484
+      ],
+      [
+       796.191,
+       819.915
+      ],
+      [
+       798.073,
+       819.205
+      ],
+      [
+       799.857,
+       818.357
+      ],
+      [
+       801.538,
+       817.377
+      ],
+      [
+       803.11,
+       816.271
+      ],
+      [
+       804.567,
+       815.043
+      ],
+      [
+       805.905,
+       813.699
+      ],
+      [
+       807.117,
+       812.244
+      ],
+      [
+       808.198,
+       810.682
+      ],
+      [
+       809.141,
+       809.02
+      ],
+      [
+       809.942,
+       807.262
+      ],
+      [
+       810.594,
+       805.414
+      ],
+      [
+       811.101,
+       803.489
+      ],
+      [
+       811.471,
+       801.5
+      ],
+      [
+       811.737,
+       799.477
+      ],
+      [
+       811.989,
+       797.482
+      ],
+      [
+       812.237,
+       795.518
+      ],
+      [
+       812.481,
+       793.585
+      ],
+      [
+       812.722,
+       791.68
+      ],
+      [
+       812.96,
+       789.801
+      ],
+      [
+       813.196,
+       787.948
+      ],
+      [
+       813.429,
+       786.117
+      ],
+      [
+       813.66,
+       784.309
+      ],
+      [
+       813.888,
+       782.521
+      ],
+      [
+       814.115,
+       780.752
+      ],
+      [
+       814.34,
+       779.0
+      ],
+      [
+       814.563,
+       777.264
+      ],
+      [
+       814.784,
+       775.543
+      ],
+      [
+       815.005,
+       773.835
+      ],
+      [
+       815.224,
+       772.14
+      ],
+      [
+       815.442,
+       770.457
+      ],
+      [
+       815.659,
+       768.783
+      ],
+      [
+       815.875,
+       767.118
+      ],
+      [
+       816.09,
+       765.461
+      ],
+      [
+       816.302,
+       763.81
+      ],
+      [
+       816.51,
+       762.164
+      ],
+      [
+       816.712,
+       760.521
+      ],
+      [
+       816.905,
+       758.882
+      ],
+      [
+       817.089,
+       757.244
+      ],
+      [
+       817.262,
+       755.607
+      ],
+      [
+       817.421,
+       753.971
+      ],
+      [
+       817.564,
+       752.334
+      ],
+      [
+       817.691,
+       750.697
+      ],
+      [
+       817.799,
+       749.059
+      ],
+      [
+       817.886,
+       747.42
+      ],
+      [
+       817.951,
+       745.781
+      ],
+      [
+       817.991,
+       744.141
+      ]
+     ],
+     "z": -0.00309,
+     "tube_r": 0.055,
+     "answer": "97",
+     "margin_frac": 0.1,
+     "clear_floor": 0.08,
+     "clear_img": 16.0,
+     "spec_sha256": "19e9935be9b57a44d6b5a4a8171db86ff163cb21c7f69c872c5d5e625162cd8d"
+    }
+   }
+  },
+  "G-161-S1": {
+   "environment": "bakery_bench",
+   "kit": "bakeware",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-161",
+   "title": "Cake-tin order sizing",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-167-S1": {
+   "environment": "workshop_bench",
+   "kit": "blocks",
+   "elevation": 42,
+   "mark": "paint",
+   "family": "G-167",
+   "title": "Ventilation baffle mounting mark",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "workpiece",
+   "stock_thickness": 16.0,
+   "fill": 0.9
+  },
+  "G-168-S1": {
+   "environment": "workshop_bench",
+   "kit": "frames",
+   "elevation": 50,
+   "mark": "paint",
+   "family": "G-168",
+   "title": "Picture-frame glazing order",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "mark_style": "expanding_ring",
+   "stroke_px": 6.0,
+   "fill": 0.82,
+   "objects_from": "initial_objects",
+   "ring_z_px": 10.0
+  },
+  "G-169-S1": {
+   "environment": "lawn_yard",
+   "kit": "signs",
+   "elevation": 55,
+   "mark": "paint",
+   "family": "G-169",
+   "title": "Foundation corner string intersection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.9,
+   "layout": "rope_lines",
+   "canvas_span": 10.0,
+   "rope_px": 6.0,
+   "mark_style": "expanding_ring",
+   "stroke_px": 7.0,
+   "objects_from": "initial_objects",
+   "ring_rgb": [
+    196,
+    14,
+    10
+   ]
+  },
+  "G-174-S1": {
+   "environment": "kitchen_counter",
+   "kit": "ceramic_prep_bowls",
+   "elevation": 58,
+   "mark": "paint",
+   "family": "G-174",
+   "title": "Ceramic prep bowls sorted on a kitchen counter",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "kitchen_bowl_sort",
+   "fill": 0.93,
+   "review_goal": "Replace the old lid scene completely; separate rigid bowls with supported pickup and placement, marked destinations, source counts, colors and final circumference order."
+  },
+  "G-189-S1": {
+   "environment": "workshop_bench",
+   "kit": "lego",
+   "elevation": 64,
+   "mark": "laser",
+   "family": "G-189",
+   "title": "LEGO assembly alignment",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "brick_alignment",
+   "fill": 0.88,
+   "review_goal": "Draw a red perpendicular line through the center of the blue brick halfway between the two parallel guides. Extend it in both directions until it meets the guides."
+  },
+  "G-193-S1": {
+   "environment": "bakery_bench",
+   "kit": "bakeware",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-193",
+   "title": "Piped confectionery medallion row",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-202-S1": {
+   "environment": "craft_workbench",
+   "kit": "braided_nylon_rope",
+   "elevation": 68,
+   "mark": "paint",
+   "family": "G-202",
+   "title": "Braided rope wave peaks on a maple workbench",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "braided_rope_peaks",
+   "fill": 0.94
+  },
+  "G-206-S1": {
+   "environment": "workshop_front",
+   "kit": "signs",
+   "elevation": 20,
+   "mark": "laser",
+   "family": "G-206",
+   "title": "Birdhouse front-profile inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "scene": "scene_g206"
+  },
+  "G-212-S1": {
+   "environment": "workshop_bench",
+   "kit": "traffic_signs",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-212",
+   "title": "Roundabout direction-sign inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "arrow_signs",
+   "fill": 0.88
+  },
+  "G-217-S1": {
+   "environment": "tailor_table",
+   "kit": "fabric",
+   "elevation": 22,
+   "mark": "paint",
+   "family": "G-217",
+   "title": "Shirt placket finishing check",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-218-S1": {
+   "environment": "bakery_bench",
+   "kit": "cheesecake",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "G-218",
+   "title": "Baked cheesecake angle marking",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "cheesecake_angle",
+   "fill": 0.88
+  },
+  "G-219-S1": {
+   "environment": "kitchen_counter",
+   "kit": "mugs",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-219",
+   "title": "Leftmost coffee mug",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "simple_mugs",
+   "fill": 0.88
+  },
+  "G-221-S1": {
+   "environment": "workshop_front",
+   "kit": "painted_canvas",
+   "elevation": 0,
+   "mark": "paint",
+   "family": "G-221",
+   "title": "Framed canvas painting inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "canvas_painting",
+   "fill": 0.86
+  },
+  "G-222-S1": {
+   "environment": "workshop_bench",
+   "kit": "balls",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-222",
+   "title": "Rubber ball contact inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "contact_balls",
+   "fill": 0.88
+  },
+  "G-223-S1": {
+   "environment": "workshop_bench",
+   "kit": "blocks",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-223",
+   "title": "Violin bow-stave workshop",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-240-S1": {
+   "environment": "art_studio",
+   "kit": "blocks",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-240",
+   "title": "Leather edge-paint finishing",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.5,
+   "layout": "canvas"
+  },
+  "G-247-S1": {
+   "environment": "workshop_bench",
+   "kit": "blackboard",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-247",
+   "title": "Chinese character chalkboard",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "chalk_characters",
+   "fill": 0.9
+  },
+  "G-248-S1": {
+   "environment": "workshop_bench",
+   "kit": "iced_cookies",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-248",
+   "title": "Iced biscuit silhouette inspection",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "exact_cookies",
+   "fill": 0.9
+  },
+  "G-250-S1": {
+   "environment": "workshop_bench",
+   "kit": "acrylic_templates",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-250",
+   "title": "Quilting template overlap",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "acrylic_intersection",
+   "fill": 0.9
+  },
+  "G-273-S1": {
+   "environment": "workshop_bench",
+   "kit": "glass_tanks",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "G-273",
+   "title": "Laboratory density test",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "source_tanks",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-2-S1": {
+   "environment": "workshop_bench",
+   "kit": "paint_mixing",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-2",
+   "title": "Artist pigment mixing",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "paint_mixing",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-5-S1": {
+   "environment": "workshop_bench",
+   "kit": "rigid_symbol_sequence",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-5",
+   "title": "Wooden toy silhouette removal",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "rigid_symbol_sequence",
+   "fill": 0.91,
+   "scene": null
+  },
+  "O-6-S1": {
+   "environment": "workshop_bench",
+   "kit": "rigid_pivot_bracket",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-6",
+   "title": "Rigid metal bracket pivot",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "rigid_pivot_bracket",
+   "fill": 0.91,
+   "scene": null
+  },
+  "O-9-S1": {
+   "environment": "bakery_photo_counter",
+   "kit": "cookie_photographs",
+   "elevation": 74,
+   "mark": "paint",
+   "family": "O-9",
+   "title": "Cookie photo sizing on a bakery tablet",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "cookie_photo_scaling",
+   "fill": 0.96
+  },
+  "O-11-S1": {
+   "environment": "artists_studio",
+   "kit": "oil_paint_canvases",
+   "elevation": 15,
+   "mark": "paint",
+   "family": "O-11",
+   "title": "Painting studio color and hanging study",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "painting_studio_analogy",
+   "fill": 0.94,
+   "scene": null
+  },
+  "O-22-S1": {
+   "environment": "workshop_bench",
+   "kit": "consistent_crane",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-22",
+   "title": "Consistent gantry pickup motion",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "scene": null,
+   "review_scene": "consistent_crane",
+   "fill": 0.9
+  },
+  "O-27-S1": {
+   "environment": "workshop_bench",
+   "kit": "air_hockey_targets",
+   "elevation": 90,
+   "mark": "paint",
+   "family": "O-27",
+   "title": "Air hockey with marked targets",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "air_hockey_targets",
+   "fill": 0.9,
+   "scene": null
+  },
+  "O-39-S1": {
+   "environment": "workshop_bench",
+   "kit": "corn_maze",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-39",
+   "title": "Corn maze walking route",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "corn_maze",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-43-S1": {
+   "environment": "workshop_bench",
+   "kit": "craft_removal",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-43",
+   "title": "Craft object removal",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "craft_removal",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-46-S1": {
+   "environment": "workshop_bench",
+   "kit": "shaped_cake_targets",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-46",
+   "title": "Separate cakes and marked destinations",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "shaped_cake_targets",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-49-S1": {
+   "environment": "workshop_bench",
+   "kit": "reversi_mirror",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-49",
+   "title": "Reversi board mirror exercise",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "reversi_mirror",
+   "fill": 0.93,
+   "scene": null
+  },
+  "O-54-S1": {
+   "environment": "workshop_bench",
+   "kit": "water_level_interlock",
+   "elevation": 60,
+   "mark": "paint",
+   "family": "O-54",
+   "title": "Water-level button interlock",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "water_level_interlock",
+   "fill": 0.91,
+   "scene": null
+  },
+  "O-56-S1": {
+   "environment": "detailed_kitchen",
+   "kit": "steel_food_moulds",
+   "elevation": 52,
+   "mark": "paint",
+   "family": "O-56",
+   "title": "Metal hardware pattern board",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "kitchen_food_mould_matrix",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-58-S1": {
+   "environment": "bakery_kitchen",
+   "kit": "iced_shortbread",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "O-58",
+   "title": "Wooden toy count-preserving removal",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "perspective_bakery_sequence",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-59-S1": {
+   "environment": "bakery_kitchen",
+   "kit": "iced_shortbread",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "O-59",
+   "title": "Shaped pastry insertion",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "perspective_bakery_sequence",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-60-S1": {
+   "environment": "bakery_kitchen",
+   "kit": "iced_shortbread",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "O-60",
+   "title": "Shaped pastry replacement",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "perspective_bakery_sequence",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-61-S1": {
+   "environment": "climbing_gym",
+   "kit": "polyurethane_climbing_holds",
+   "elevation": 12,
+   "mark": "paint",
+   "family": "O-61",
+   "title": "Painted river stone sequence",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "review_scene": "climbing_route_sequence",
+   "fill": 0.96,
+   "scene": null
+  },
+  "O-62-S1": {
+   "environment": "survey_ground",
+   "kit": "balls",
+   "elevation": 6,
+   "mark": "paint",
+   "family": "O-62",
+   "title": "Virtual cargo-hall drop trial",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "drop",
+   "fill": 0.62
+  },
+  "O-64-S1": {
+   "environment": "bakery_bench",
+   "kit": "blocks",
+   "elevation": 52,
+   "mark": "paint",
+   "family": "O-64",
+   "title": "Plush-toy face assembly",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "sorter",
+   "fill": 0.9
+  },
+  "O-65-S1": {
+   "environment": "bakery_bench",
+   "kit": "blocks",
+   "elevation": 52,
+   "mark": "paint",
+   "family": "O-65",
+   "title": "Plush animal retail sizing",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "sorter",
+   "fill": 0.9
+  },
+  "O-85-S1": {
+   "environment": "workshop_bench",
+   "kit": "blocks",
+   "elevation": 52,
+   "mark": "paint",
+   "family": "O-85",
+   "title": "Cake-decorating turntables",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "layout": "spin",
+   "fill": 0.82,
+   "plate_thickness": 0.26,
+   "plate_scale": 3.4
+  },
+  "G-8-S3": {
+   "environment": "workshop_bench",
+   "kit": "blocks",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-8",
+   "title": "",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-3-06": {
+   "environment": "garden_bench",
+   "kit": "tiles",
+   "elevation": 38,
+   "mark": "paint",
+   "family": "G-3",
+   "title": "",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ]
+  },
+  "G-15-S3": {
+   "environment": "garden_bench",
+   "kit": "robots",
+   "elevation": 44,
+   "mark": "paint",
+   "family": "G-15",
+   "title": "",
+   "samples": [
+    "00000",
+    "00001",
+    "00002",
+    "00003",
+    "00004"
+   ],
+   "fill": 0.7,
+   "element_cells": 0.62,
+   "waypoint_style": "tape"
+  }
+ }
+}

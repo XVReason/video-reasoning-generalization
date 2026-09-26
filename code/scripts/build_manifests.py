@@ -19,11 +19,9 @@ OUT = os.environ.get("MANIFEST_OUT", "./manifests")
 #   1,2 = NC        -> may be re-hosted for non-commercial use only.
 #   5   = CC BY-SA  -> re-hostable, but the SA term propagates to whatever contains it.
 #   4,7,8           -> re-hostable with attribution.
-# Release decision (2026-08-28): no COCO pixels are published at all. Users rebuild every
-# perception clip from their own COCO download plus the per-sample parameters in
-# perception/*/samples.jsonl, which is exact for 5 of 6 tasks (see RELEASE_CHECKLIST.md).
-# This column therefore records only whether a clip would ALSO be safe to mirror as video,
-# should a convenience bundle be added later.
+# No COCO pixels are published. Users rebuild every perception clip from their own COCO
+# download plus the per-sample parameters in data/samples/, which is exact for 5 of 6 tasks.
+# This column records only whether a clip would also be safe to mirror as video.
 #   3 = CC BY-NC-ND, 6 = CC BY-ND -> NoDerivatives, and our clips are derivatives.
 #   1,2 = NonCommercial. 5 = ShareAlike, which would propagate to the bundle.
 POLICY = {"1": "manifest-only", "2": "manifest-only", "3": "manifest-only",
@@ -63,9 +61,7 @@ def perception():
 
 
 def simulation():
-    """The paper's "Simulation" domain. On disk this subset is called `worldsim`;
-    the HM3D/MP3D tree also called `simulation` is NOT released (its rows were dropped
-    from the paper), so the release name is free and matching the paper is the clearer choice."""
+    """The paper's Simulation domain (stored as the `worldsim` folder of the raw corpus)."""
     out = []
     for i, vp in rows("worldsim"):
         p = vp.split("/")

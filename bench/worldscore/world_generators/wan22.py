@@ -12,12 +12,6 @@ from PIL import Image
 
 from diffsynth.pipelines.wan_video import WanVideoPipeline, ModelConfig
 
-# LM-pathway ablation (inference-side only; bench/lm_ablation.py).
-# Defaults (prompt_mode full, temb_noise 0) leave generation unchanged.
-import sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # install.py puts lm_ablation.py here
-import lm_ablation  # noqa: E402
-
 # Standard Wan negative prompt (Chinese), same as the DiffSynth official example.
 DEFAULT_NEGATIVE_PROMPT = (
     "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，"
@@ -51,9 +45,9 @@ class Wan22:
         # the denoising trajectory the LoRA acts, not how many steps are taken.
         lora_experts: str = "both",
         # Optional SECOND adapter pair, stacked on top of the first with its own alpha.
-        # Used to probe the camera-vs-content trade-off by blending a pure-worldsim and a
-        # pure-VBVR LoRA without retraining. load_lora fuses into the weights, so order does
-        # not matter and the effect is additive in the delta-W sense.
+        # With alphas lambda and 1 - lambda this is the ReasonGraft blend of an Abstract and an
+        # in-domain LoRA, without writing a merged file. load_lora fuses into the weights, so
+        # order does not matter and the effect is additive in the delta-W sense.
         lora2_high: Optional[str] = None,
         lora2_low: Optional[str] = None,
         lora2_alpha: float = 1.0,
@@ -63,8 +57,6 @@ class Wan22:
         full_high: Optional[str] = None,
         full_low: Optional[str] = None,
         negative_prompt: str = DEFAULT_NEGATIVE_PROMPT,
-        prompt_mode: str = "full",
-        temb_noise: float = 0.0,
     ):
         assert generation_type == "i2v", "Wan2.2-I2V-A14B only supports i2v"
         self.generation_type = generation_type
@@ -78,10 +70,6 @@ class Wan22:
         self.base_seed = base_seed
         self.fps = fps
         self.negative_prompt = negative_prompt
-        self.prompt_mode = prompt_mode
-        if temb_noise > 0:
-            lm_ablation.patch_wan_text_noise(temb_noise, negative_prompt)
-        print(f"[Wan22] LM ablation: prompt_mode={prompt_mode} temb_noise={temb_noise}", flush=True)
 
         if tokenizer_dir is None:
             tokenizer_dir = os.path.join(ckpt_dir, "google", "umt5-xxl")
@@ -148,8 +136,6 @@ class Wan22:
 
     def generate_video(self, prompt: str, image_path: Optional[str] = None) -> List[Image.Image]:
         img = Image.open(image_path).convert("RGB").resize((self.width, self.height))
-        lm_ablation.CURRENT_SEED = self.base_seed
-        prompt = lm_ablation.apply_prompt_mode(prompt, self.prompt_mode)
         video = self.pipe(
             prompt=prompt,
             negative_prompt=self.negative_prompt,

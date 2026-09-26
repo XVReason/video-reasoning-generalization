@@ -15,7 +15,7 @@ for the video; it may contain {model} (the run's tag) and {s} (sample index, for
 scored over several samples per item). The ID list defaults to the subset the paper was
 measured on; point --ids at your own list to run fewer items.
 
-Benches: vbvr_bench, vbvr_bench_natural, viper, videothinkbench, genvire, vreasonbench, rbench.
+Benches: vbvr_bench, vbvr_bench_visual_shift, viper, videothinkbench, genvire, vreasonbench, rbench.
 WorldScore has its own runner (bench/worldscore/).
 
 Visual shift: add --visual_shift <XVReason-VisualShift>/edited_first_frames/<bench> to swap each
@@ -53,11 +53,11 @@ def vbvr_bench(src, work):
     return items
 
 
-def vbvr_bench_natural(src, work):
-    """src: the `vbvr_bench_natural/` folder of Zane-QIU/XVReason-VisualShift.
+def vbvr_bench_visual_shift(src, work):
+    """src: the `vbvr_bench_visual_shift/` folder of Zane-QIU/XVReason-VisualShift.
 
     Each Blender clip replaces one VBVR-Bench item one-to-one; the model is conditioned on its
-    frame 0 and the natural-domain prompt. Frame 0 ships as a PNG (first_frames/) so nobody has
+    frame 0 and the Blender-scene prompt. Frame 0 ships as a PNG (first_frames/) so nobody has
     to decode the video to get the exact input."""
     items = []
     for r in csv.DictReader(open(src / "bench_index.csv")):
@@ -207,7 +207,7 @@ def rbench(src, work):
     return items
 
 
-BENCHES = {f.__name__: f for f in (vbvr_bench, vbvr_bench_natural, viper, videothinkbench,
+BENCHES = {f.__name__: f for f in (vbvr_bench, vbvr_bench_visual_shift, viper, videothinkbench,
                                    genvire, vreasonbench, rbench)}
 
 

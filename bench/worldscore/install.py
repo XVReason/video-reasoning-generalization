@@ -55,7 +55,6 @@ def main():
     # generators + drivers
     for f in ("wan22.py", "ltx23.py", "generate_shard.py"):
         shutil.copy(HERE / "world_generators" / f, ws / "world_generators" / f)
-    shutil.copy(BENCH / "lm_ablation.py", ws / "world_generators" / "lm_ablation.py")
     shutil.copy(HERE / "eval_instances.py", ws / "worldscore" / "eval_instances.py")
     ev = ws / "worldscore/benchmark/helpers/evaluator.py"
     if "clean_after" not in ev.read_text():

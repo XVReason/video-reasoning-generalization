@@ -1,22 +1,16 @@
 #!/usr/bin/env python3
-"""Merge two Wan2.2 LoRA adapters offline into a single adapter file.
+"""ReasonGraft: merge a reasoning LoRA and an in-domain LoRA into one adapter file.
 
-Wan2.2-I2V-A14B is a dual-expert MoE: every merge has to be done twice, once for the
-high_noise DiT and once for the low_noise DiT, and both halves must use identical settings
-or the two experts disagree about what the merged skill is.
+ReasonGraft is the `concat` method at scales 0.3 / 0.7 (reasoning : in-domain = 3:7):
+A = [s1*A1; s2*A2], B = [B1, B2], an exact weighted sum of the two updates at rank r1 + r2.
+`lego` and `robustmerge` are the LoRA-LEGO and RobustMerge baselines of the paper's Table 3.
 
-Why merge offline at all: the existing 3:7 "blend" is done at load time by calling
-load_lora twice with different alphas, which computes W0 + a1*B1A1 + a2*B2A2 -- i.e. exactly
-task arithmetic. LoRA-LEGO and RobustMerge cannot be expressed that way; they rebuild the A
-and B factors themselves, so they need a real merged .safetensors that is then loaded with
-alpha=1.0.
+Wan2.2-I2V-A14B has two experts: merge high_noise.safetensors and low_noise.safetensors
+separately, with the same settings. LTX-2.3 has a single adapter.safetensors.
 
-Methods
-  concat  Exact, lossless: A=[a1*A1; a2*A2], B=[B1, B2]. Reproduces the load-time blend
-          bit-for-bit at rank r1+r2. Not a research baseline -- it is the correctness
-          reference used by verify_merge.py, and the upper bound the low-rank methods
-          approximate.
-  lego / robustmerge -- see the module docstrings; implemented against their reference code.
+    python merge_loras.py --method concat --scale1 0.3 --scale2 0.7 \
+        --lora1 abstract/high_noise.safetensors --lora2 perception/high_noise.safetensors \
+        --out reasongraft/high_noise.safetensors
 """
 import argparse, json, os
 from pathlib import Path
@@ -131,10 +125,9 @@ def merge_robustmerge(A1, B1, A2, B2, s1, s2, mask_ratio=0.2, att_ratio=0.2,
     combined weighted by s and normalised by sum(s) -- this is the "complementary parameter
     adaptation" that compensates the gap between stark singular values.
 
-    Hyperparameters are the reference defaults. NOTE they were tuned for T=8 tasks; here
-    T=2, and fuse_weight is a constant 2.0 in the reference regardless of T, so the merged
-    delta is NOT automatically scale-matched to a 0.5/0.5 average. verify_merge.py reports
-    the resulting magnitude -- read it rather than assuming.
+    Hyperparameters are the reference defaults, tuned for T=8 tasks; here T=2, and
+    fuse_weight is a constant 2.0 in the reference regardless of T, so the merged delta is
+    not automatically scale-matched to a 0.5/0.5 average.
     """
     A = torch.stack([s1 * A1, s2 * A2], dim=0)              # (T, r, din)
     B = torch.stack([s1 * B1, s2 * B2], dim=0)              # (T, dout, r)
@@ -156,10 +149,8 @@ def merge_robustmerge(A1, B1, A2, B2, s1, s2, mask_ratio=0.2, att_ratio=0.2,
 
 METHODS = {"concat": merge_concat, "lego": merge_lego, "robustmerge": merge_robustmerge}
 
-# concat reproduces the load-time 0.5/0.5 blend, so it needs those scales. The two research
-# methods set their own output scale internally (LEGO via its dual reweighting, RobustMerge
-# via fuse_weight/sum(scale)), so feeding them pre-halved adapters would apply the averaging
-# twice.
+# concat takes the blend weights directly. LEGO and RobustMerge set their own output scale
+# (dual reweighting, fuse_weight / sum(scale)), so they take the adapters unscaled.
 DEFAULT_SCALES = {"concat": (0.5, 0.5), "lego": (1.0, 1.0), "robustmerge": (1.0, 1.0)}
 
 
@@ -169,12 +160,8 @@ def main():
     ap.add_argument("--lora1", required=True, help="first adapter (.safetensors)")
     ap.add_argument("--lora2", required=True)
     ap.add_argument("--out", required=True)
-    # Scales exist even for the "ratio-free" methods: two adapters summed at 1.0 each give a
-    # delta twice the magnitude of the 0.5/0.5 blend they are being compared against, which
-    # would confound the merging algorithm with a plain strength change. Default to the
-    # averaging convention (0.5/0.5) that the existing blend* configs use.
-    ap.add_argument("--scale1", type=float, default=None)
-    ap.add_argument("--scale2", type=float, default=None)
+    ap.add_argument("--scale1", type=float, default=None, help="weight of --lora1 (ReasonGraft: 0.3)")
+    ap.add_argument("--scale2", type=float, default=None, help="weight of --lora2 (ReasonGraft: 0.7)")
     ap.add_argument("--rank", type=int, default=None, help="target rank for low-rank methods")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=8, help="modules merged concurrently")

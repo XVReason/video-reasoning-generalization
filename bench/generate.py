@@ -35,8 +35,6 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import lm_ablation  # noqa: E402  (prompt-intervention ablation; off by default)
 
 WAN_NEGATIVE = (
     "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，"
@@ -71,8 +69,8 @@ BASE = {
 PRESETS = {
     ("vbvr_bench", "wan2.2"):         dict(height=480, width=832),
     ("vbvr_bench", "ltx2.3"):         dict(height=1024, width=1536, num_frames=97),
-    ("vbvr_bench_natural", "wan2.2"): dict(height=480, width=832),
-    ("vbvr_bench_natural", "ltx2.3"): dict(height=1024, width=1536, num_frames=97),
+    ("vbvr_bench_visual_shift", "wan2.2"): dict(height=480, width=832),
+    ("vbvr_bench_visual_shift", "ltx2.3"): dict(height=1024, width=1536, num_frames=97),
     ("viper", "wan2.2"):              dict(max_area=921600),
     ("viper", "ltx2.3"):              dict(max_area=921600),
     ("videothinkbench", "wan2.2"):    dict(max_area=262144),
@@ -142,8 +140,6 @@ def load_wan(args, torch):
             pipe.load_lora(pipe.dit, lora["high"], alpha=args.lora_alpha)
         if args.lora_experts in ("both", "low"):
             pipe.load_lora(pipe.dit2, lora["low"], alpha=args.lora_alpha)
-    if args.temb_noise > 0:
-        lm_ablation.patch_wan_text_noise(args.temb_noise, WAN_NEGATIVE)
     return pipe
 
 
@@ -171,8 +167,6 @@ def load_ltx(args, torch):
     lora = resolve_lora(args.lora, "ltx2.3")
     if lora:
         pipe.load_lora(pipe.dit, lora["dit"], alpha=args.lora_alpha)
-    if args.temb_noise > 0:
-        lm_ablation.patch_ltx_text_noise(args.temb_noise, LTX_NEGATIVE)
     return pipe
 
 
@@ -195,7 +189,6 @@ def main():
     ap.add_argument("--ltx_dir", default=None, help="local DiffSynth-Studio/LTX-2.3-Repackage")
     ap.add_argument("--gemma_dir", default=None, help="local google/gemma-3-12b-it-qat-q4_0-unquantized")
     ap.add_argument("--dry_run", action="store_true", help="list what would be generated and exit")
-    lm_ablation.add_cli_args(ap)
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="[%(asctime)s] %(message)s", stream=sys.stdout)
     if "_" in args.tag:
@@ -235,9 +228,7 @@ def main():
         width, height = gen_size(img, s)
         img = img.resize((width, height), resample)
         seed = s["seed"] + 1000 * k
-        lm_ablation.CURRENT_SEED = seed
-        prompt = lm_ablation.apply_prompt_mode(it["prompt"], args.prompt_mode)
-        kw = dict(prompt=prompt, seed=seed, height=height, width=width, num_frames=s["num_frames"],
+        kw = dict(prompt=it["prompt"], seed=seed, height=height, width=width, num_frames=s["num_frames"],
                   num_inference_steps=s["steps"], tiled=s["tiled"])
         if s["cfg_scale"] is not None:
             kw["cfg_scale"] = s["cfg_scale"]

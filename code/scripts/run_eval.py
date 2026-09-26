@@ -2,9 +2,7 @@
 """Run all 6 evaluators for a model's outputs and compute perception score.
 
 Usage (needs GPU for sr/lowlight/denoise):
-    python run_eval.py --model wan22_i2v
-    python run_eval.py --model wan22_ti2v
-    python run_eval.py --model cogvideox
+    python run_eval.py --model wan22_abstract
 
 Reads predictions from  eval_full/outputs/{model}/{task}/*.mp4
 Reads eval inputs from  eval_full/eval_inputs/{task}.jsonl
@@ -17,52 +15,9 @@ from pathlib import Path
 REPO      = Path(os.environ.get("PERCEPTION_REPO", Path(__file__).resolve().parent.parent))
 EVAL_DIR  = REPO / "eval_full"
 EVAL_IN   = EVAL_DIR / "eval_inputs"
-MODELS    = ["wan22_i2v", "wan22_ti2v", "cogvideox", "hunyuan", "ltx2", "cosmos25",
-             "sora2", "veo31", "kling26",
-             "wan21_i2v_baseline",
-             "wan21_i2v_lora_abstract_100",
-             "wan21_i2v_lora_abstract_500",
-             "wan21_i2v_lora_abstract_2000",
-             "ltx23_dev_baseline",
-             "ltx23_lora_perception_epoch0",
-             "ltx23_lora_vbvr_official",
-             "wan22_vbvr_official",
-             "ltx23_lora_perception_10k",
-             "ltx23_lora_perception_50k",
-             "ltx23_lora_perception_full",
-             "ltx23_lora_simulation_10k",
-             "ltx23_lora_simulation_50k",
-             "ltx23_lora_simulation_full",
-             "wan22_i2v_lora_perception_10k",
-             "wan22_i2v_lora_perception_50k",
-             "wan22_i2v_lora_perception_full",
-             "wan22_i2v_lora_simulation_10k",
-             "wan22_i2v_lora_simulation_50k",
-             "wan22_i2v_lora_simulation_full",
-             "ltx23_lora_embodied_10k",
-             "ltx23_lora_embodied_50k",
-             "wan22_i2v_lora_embodied_10k",
-             "ltx23_lora_rovidx_100k",
-             "ltx23_lora_vbvr_200k",
-             "ltx23_lora_vbvr_inst_200k",
-             "ltx23_lora_vbvr_reason_50k",
-             "ltx23_lora_vbvr_reason_200k",
-             "ltx23_lora_vbvr_reason_500k",
-             "wan22_i2v_lora_vbvr_inst_200k",
-             "wan22_i2v_lora_vbvr_200k",
-             "ltx23_lora_vbvr_50k",
-             "ltx23_lora_vbvr_500k",
-             "ltx23_lora_vbvr_inst_50k",
-             "ltx23_lora_vbvr_inst_500k",
-             "wan22_i2v_lora_vbvr_reason_200k",
-             "ltx23_lora_rovidx_50k_2",
-             "ltx23_lora_worldsim_3903",
-             "wan22_i2v_lora_rovidx_50k_2",
-             "wan22_i2v_lora_worldsim_3903"]
-# The list above is the historical record. Any directory that actually exists under
-# outputs/ is also accepted, so adding a variant no longer means editing this file.
-MODELS   += sorted({d.name for d in (EVAL_DIR / "outputs").iterdir() if d.is_dir()}
-                   - set(MODELS)) if (EVAL_DIR / "outputs").is_dir() else []
+# Every directory under outputs/ is a model: outputs/<model>/<task>/*.mp4.
+MODELS    = sorted(d.name for d in (EVAL_DIR / "outputs").iterdir()
+                   if d.is_dir()) if (EVAL_DIR / "outputs").is_dir() else []
 TASKS     = ["seg", "edge", "sr", "lowlight", "denoise", "keypoint"]
 
 # Map task → evaluator script path
@@ -76,7 +31,7 @@ def parse_args():
                    help="Run only specific tasks")
     p.add_argument("--eval_frames", type=int, default=1,
                    help="Frames scored per video, sampled from its SECOND HALF; best wins. "
-                        "1 = last frame only (historical). Scores rise monotonically with it.")
+                        "1 = last frame only, the setting of the paper. Scores rise monotonically with it.")
     p.add_argument("--results_dir", default="results",
                    help="Subdir under eval_full/ for the JSONs. Kept separate from the "
                         "historical k=1 'results/' so a re-score never overwrites it.")

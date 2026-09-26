@@ -13,12 +13,12 @@ was generated.
 | benchmark | items in the paper | ID list | official source | what we report |
 |---|---:|---|---|---|
 | VBVR-Bench | 500 (all) | `ids/vbvr_bench.csv` | [Video-Reason/VBVR-Bench-Data](https://huggingface.co/datasets/Video-Reason/VBVR-Bench-Data) | mean score: overall, In-Domain / Out-of-Domain, reasoning / instruction-following |
-| VIPER | 100 of 309 | `ids/viper.txt` | [Monosail/VIPER](https://huggingface.co/datasets/Monosail/VIPER) | POC@1, per domain |
+| VIPER | 309 (all) | `ids/viper.txt` | [Monosail/VIPER](https://huggingface.co/datasets/Monosail/VIPER) | POC@1, per domain |
 | VideoThinkBench | 500 (vision-centric minitest) | `ids/videothinkbench.txt` | [OpenMOSS-Team/VideoThinkBench](https://huggingface.co/datasets/OpenMOSS-Team/VideoThinkBench) | accuracy, Last-Frame and Major-Frame |
 | Gen-ViRe | 72 x 5 samples (all) | `ids/genvire.txt` | [ciciciciliu/Gen-Vire_ds](https://huggingface.co/datasets/ciciciciliu/Gen-Vire_ds) | six dimensions and their average |
 | V-ReasonBench | 328 (all) | `ids/vreasonbench.txt` | [yangluo7/V-ReasonBench](https://github.com/yangluo7/V-ReasonBench) | pass@1, four dimensions and their average |
 | RBench | 250 of 650 (the five task categories) | `ids/rbench.txt` | [DAGroup-PKU/RBench](https://huggingface.co/datasets/DAGroup-PKU/RBench) | mean GPT score, rescaled to 0-100 |
-| WorldScore | 1,000 (static x photorealistic) | `ids/worldscore.txt` | [Howieeeee/WorldScore](https://huggingface.co/datasets/Howieeeee/WorldScore) | seven aspects and the calibrated score |
+| WorldScore | 1,000 (static x photorealistic) | `ids/worldscore.txt` | [Howieeeee/WorldScore](https://huggingface.co/datasets/Howieeeee/WorldScore) | seven aspects and the Simulation-Calibrated score |
 | Perception | 300 | `../data/benchmark300_inputs/` | COCO 2017, rebuilt | see `../code/perception/` |
 
 The VBVR-Bench task-type labels (`class`, reasoning vs instruction-following) come from
@@ -51,7 +51,7 @@ from the Hub by repo id:
 
 ```bash
 hf download Monosail/VIPER --repo-type dataset --local-dir data/VIPER
-python bench/prepare.py viper --src data/VIPER                       # -> bench/manifests/viper.json (100 items)
+python bench/prepare.py viper --src data/VIPER                       # -> bench/manifests/viper.json (309 items)
 
 for i in $(seq 0 7); do                                             # 8 GPUs, one shard each
   CUDA_VISIBLE_DEVICES=$i python bench/generate.py --bench viper --backbone wan2.2 \
@@ -66,7 +66,8 @@ OPENAI_API_KEY=... bash bench/score/viper/eval.sh --viper_repo /path/to/VIPER \
 To run only a few items, put their IDs in a file and add `--ids my_ids.txt` to `prepare.py`.
 For a quick look, `generate.py --limit N` stops after N videos. Omit `--lora` for the base
 model; `--lora_experts high|low` loads the Wan2.2 adapter into one expert only, as in the
-expert ablation.
+denoising-stage analysis. To evaluate ReasonGraft, pass a merged adapter folder to `--lora`
+(see the top-level README).
 
 ## Generation settings
 
@@ -75,7 +76,7 @@ expert ablation.
 | | Wan2.2-I2V-A14B | LTX-2.3 |
 |---|---|---|
 | shared | 81 frames @ 16 fps, 40 steps, CFG 3.5, sigma shift 3.0, expert switch at 0.9 | 121 frames @ 24 fps, 40 steps, CFG 3.0 |
-| VBVR-Bench (+ Natural) | 832 x 480 | 1536 x 1024, 97 frames |
+| VBVR-Bench (+ visual shift) | 832 x 480 | 1536 x 1024, 97 frames |
 | VIPER | aspect-preserving, <= 921,600 px | same |
 | VideoThinkBench, V-ReasonBench | aspect-preserving, <= 262,144 px | same |
 | Gen-ViRe | aspect-preserving, <= 262,144 px, 5 samples per item | same |
@@ -150,7 +151,7 @@ for s in $DATA_PATH/WorldScore-Dataset/static/shards_xvreason/*.json; do
       --shard_json shards_xvreason/$(basename $s)
 done
 MODEL_PATH=$MODEL_PATH python bench/worldscore/scoring/raw_scores.py --models xvr_wan22_abstract --json raw.json
-python bench/worldscore/scoring/verified_score.py raw.json
+python bench/worldscore/scoring/calibrated_score.py raw.json
 ```
 
 `install.py` registers ten models: `xvr_{wan22,ltx23}_{base,abstract,perception,embodiment,simulation}`.
@@ -158,36 +159,37 @@ Wan2.2 runs at 832 x 480, 81 frames, 40 steps, CFG 3.5, sigma shift 5.0. LTX-2.3
 768 x 512, 121 frames, 30 steps, CFG 3.0. Shards are resumable, and an instance that already has
 its `evaluation.json` is skipped.
 
-`raw_scores.py` gives WorldScore's seven static aspects. `verified_score.py` computes the
-calibrated score used in the paper, in three parts:
+`raw_scores.py` gives WorldScore's seven static aspects. `calibrated_score.py` computes the
+Simulation-Calibrated score used in the paper, in three parts:
 
-- The camera-control score c is mapped through a logistic centred on the backbone's own base
+- The camera-control score c is mapped through a logistic centered on the backbone's own base
   model: A_cam = 100 / (1 + exp(-(c - T)/2.5)), with T = 32.45 for Wan2.2 and 24.58 for LTX-2.3.
 - Ability = mean(A_cam, object control, content alignment, subjective quality), and
   Consistency = mean of the three consistency aspects.
-- Verified = 0.7·Ability + 0.3·Consistency.
+- Simulation-Calibrated = 0.7·Ability + 0.3·Consistency.
 
 ## Visual shift
 
 The visual-shift inputs are in
 [Zane-QIU/XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift):
 
-- **VBVR-Bench Natural**: VBVR-Bench's 500 items re-staged in Blender. It is its own benchmark:
+- **VBVR-Bench, Blender re-rendering**: VBVR-Bench's 500 items re-rendered as 3D scenes in Blender
+  (renderer: `code/visual_shift/blender/`). It is scored as its own benchmark:
   ```bash
-  python bench/prepare.py vbvr_bench_natural --src data/XVReason-VisualShift/vbvr_bench_natural
-  python bench/generate.py --bench vbvr_bench_natural --backbone wan2.2 --tag wan22abstract \
-      --lora Zane-QIU/XVReason-Wan2.2-Abstract --out outputs/vbvr_bench_natural
-  python bench/score/vbvr_bench_natural/run.py --model_path outputs/vbvr_bench_natural \
-      --model_name wan22abstract --gt_base data/XVReason-VisualShift/vbvr_bench_natural \
-      --abstract_root data/VBVR-Bench-Data --output_dir results/vbvr_bench_natural
+  python bench/prepare.py vbvr_bench_visual_shift --src data/XVReason-VisualShift/vbvr_bench_visual_shift
+  python bench/generate.py --bench vbvr_bench_visual_shift --backbone wan2.2 --tag wan22abstract \
+      --lora Zane-QIU/XVReason-Wan2.2-Abstract --out outputs/vbvr_bench_visual_shift
+  python bench/score/vbvr_bench_visual_shift/run.py --model_path outputs/vbvr_bench_visual_shift \
+      --model_name wan22abstract --gt_base data/XVReason-VisualShift/vbvr_bench_visual_shift \
+      --abstract_root data/VBVR-Bench-Data --output_dir results/vbvr_bench_visual_shift
   ```
-  VBVR-EvalKit locates task elements by hard-coded colour, so it cannot read these scenes. The
-  natural EvalKit (`score/vbvr_bench_natural/natural_evalkit/`) keeps EvalKit's per-family
+  VBVR-EvalKit locates task elements by hard-coded color, so it cannot read these scenes. The
+  visual-shift EvalKit (`score/vbvr_bench_visual_shift/visual_shift_evalkit/`) keeps EvalKit's per-family
   criteria and weights but uses detectors that work on rendered scenes. Its design and its
   19-control validation battery (current version: 79 of 100 families VALIDATED, 21 WEAK,
-  0 BROKEN) are documented in `NATURAL_EVALKIT.md` and `validation/`.
-  `natural_evalkit_battery.py` and `natural_evalkit_crosscheck.py` re-run that validation;
-  `python -m pytest bench/score/vbvr_bench_natural/tests` runs the unit tests.
+  0 BROKEN) are documented in `VISUAL_SHIFT_EVALKIT.md` and `validation/`.
+  `visual_shift_evalkit_battery.py` and `visual_shift_evalkit_crosscheck.py` re-run that validation;
+  `python -m pytest bench/score/vbvr_bench_visual_shift/tests` runs the unit tests.
 - **Edited first frames** for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench: the same items
   and prompts with the first frame restyled. Add `--visual_shift` to `prepare.py`; the default
   ID list then becomes `ids/visual_shift/<bench>.txt`, and the manifest is written as
@@ -202,9 +204,3 @@ The visual-shift inputs are in
   photographic frame defeats, so its visual-shift videos are scored by the benchmark's own
   answer-checking VLM prompt instead: `score/videothinkbench/eval_vlm_visual_shift.py`
   (gemini-3.1-pro-preview). Scores from the two protocols are not comparable with each other.
-
-## Prompt intervention
-
-`generate.py --prompt_mode drop` generates with an empty prompt, and `--temb_noise 0.5` perturbs
-the text embedding with Gaussian noise at 0.5x its own standard deviation. Both are inference-only
-ablations of the text pathway (`lm_ablation.py`) and apply to every benchmark.

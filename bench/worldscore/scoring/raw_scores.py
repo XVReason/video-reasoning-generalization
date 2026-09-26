@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Raw WorldScore aspect scores for every model that has results on disk.
 
-Companion to reference_scores.py, which covers only the four open-source reference
-models. This one sweeps MODEL_PATH and reports raw per-aspect means for everything,
-so the LoRA variants and their backbones can be read off one table.
+Sweeps MODEL_PATH and reports raw per-aspect means for everything, so the LoRA variants and
+their backbones can be read off one table.
 
-Raw only -- no WorldScore-Verified. Verified re-centres camera_control on T_base, the
-camera_control of that backbone's own un-LoRA'd baseline, so it is defined per backbone
-group and is not comparable across the Wan / LTX / standalone rows that share this table.
-Use ws_table.py when a Verified number within one backbone is what is wanted.
+Raw only -- no Simulation-Calibrated score. The calibrated score re-centres camera_control on
+T_base, the camera_control of that backbone's own un-LoRA'd baseline, so it is defined per
+backbone group and is not comparable across the Wan / LTX / standalone rows that share this
+table. Use calibrated_score.py for the calibrated score within one backbone.
 
 Static is the plain 7-aspect mean (the official WorldScore-Static definition) over the
 static/photorealistic split (1000 instances / 1400 clips), NOT the full static split of
@@ -16,7 +15,7 @@ static/photorealistic split (1000 instances / 1400 clips), NOT the full static s
 
     python raw_scores.py                       # every model with results
     python raw_scores.py --min-instances 1000  # only complete runs (default)
-    python raw_scores.py --models Wan2.2-blend73 LTX-2
+    python raw_scores.py --models xvr_wan22_base xvr_wan22_abstract
     python raw_scores.py --csv out.csv --json out.json
 """
 import argparse
@@ -123,8 +122,8 @@ def main():
         static = f"{s['static']:6.2f}" if s["static"] is not None else "   n/a"
         print(f"| {m:24s} | {s['instances']:5d} | {cells} | {static} |")
 
-    print(f"\n# {len(results)} models, raw per-aspect means, no WorldScore-Verified "
-          f"(Verified needs a per-backbone T_base; see ws_table.py).")
+    print(f"\n# {len(results)} models, raw per-aspect means, no Simulation-Calibrated score "
+          f"(it needs a per-backbone T_base; see calibrated_score.py).")
     print("# content_alignment is defined on 700 of the 1000 instances; the other six on all 1000.")
     print("# Static = plain 7-aspect mean over static/photorealistic (1000), NOT the "
           "leaderboard's full static split (2000).")
