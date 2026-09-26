@@ -16,6 +16,8 @@ GPU / driver nondeterminism.
 
 --lora takes a Hub repo id or a local directory holding the adapter files
 (high_noise.safetensors + low_noise.safetensors for Wan2.2, adapter.safetensors for LTX-2.3).
+A repo id may name a folder of the repo: the Abstract repos keep the data-scaling checkpoints in
+10k/ 50k/ 200k/ 500k/, e.g. --lora Zane-QIU/XVReason-Wan2.2-Abstract/200k.
 --tag names the run inside the output tree wherever the benchmark's scorer reads a model name
 from it; keep it free of '_' (V-ReasonBench splits file names on '_').
 
@@ -106,8 +108,12 @@ def resolve_lora(spec, backbone):
         return None
     d = Path(spec)
     if not d.exists():
+        # "<user>/<repo>" or "<user>/<repo>/<folder>", e.g. Zane-QIU/XVReason-Wan2.2-Abstract/200k
         from huggingface_hub import snapshot_download
-        d = Path(snapshot_download(spec, allow_patterns=["*.safetensors"]))
+        parts = spec.split("/")
+        repo, sub = "/".join(parts[:2]), "/".join(parts[2:])
+        names = ["high_noise.safetensors", "low_noise.safetensors", "adapter.safetensors"]
+        d = Path(snapshot_download(repo, allow_patterns=[f"{sub}/{n}" if sub else n for n in names])) / sub
     if d.is_file():
         return {"dit": str(d)}
     if backbone == "wan2.2":
@@ -177,7 +183,7 @@ def main():
     ap.add_argument("--manifest", default=None, help="default: bench/manifests/<bench>.json")
     ap.add_argument("--out", required=True, help="output root; the benchmark's own layout goes under it")
     ap.add_argument("--tag", required=True, help="run name the scorer sees, e.g. wan22abstract (no '_')")
-    ap.add_argument("--lora", default=None, help="Hub repo id or local dir; omit for the base model")
+    ap.add_argument("--lora", default=None, help="Hub repo id (optionally /<folder>) or local dir; omit for the base model")
     ap.add_argument("--lora_alpha", type=float, default=1.0)
     ap.add_argument("--lora_experts", choices=["both", "high", "low"], default="both",
                     help="Wan2.2 only: load the LoRA into both experts or one (the expert ablation)")
