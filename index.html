@@ -4,99 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XVReason · Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation</title>
-<meta name="description" content="XVReason: abstract reasoning data is a general-purpose resource for video post-training. A controlled 4x4 cross-domain study on two video backbones, and ReasonGraft, a 3:7 LoRA blend that beats in-domain fine-tuning.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<meta name="description" content="Abstract reasoning data is a general-purpose resource for video post-training. A controlled 4x4 cross-domain study on two video backbones, and ReasonGraft, a 3:7 LoRA blend that beats in-domain fine-tuning.">
+<meta property="og:title" content="Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation">
+<meta property="og:description" content="XVReason, XVReason-Bench and ReasonGraft: abstract reasoning is the only fine-tuning domain that improves all four task domains on both backbones.">
+<meta property="og:image" content="static/figures/teaser.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1220'/><path d='M18 20l10 12-10 12M30 44h16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v=ffa3cdac">
 </head>
 <body>
 
-<header class="hero">
-  <div class="container">
-    <h1>Video Reasoning Generalizes to Perception,<br>Embodiment, and Real-World Simulation</h1>
-    <div class="venue">XVReason &middot; XVReason-Bench &middot; ReasonGraft</div>
-    
-    <!-- authors and affiliations hidden until final
-    <div class="authors">
-      <span class="author">Zongyang Qiu<sup>1,2*</sup></span>
-      <span class="author">Yijiang Li<sup>1*</sup></span>
-      <span class="author">Xingbei Chen<sup>2*</sup></span>
-      <span class="author">Qian Yu<sup>3</sup></span>
-      <span class="author">Tian Liu<sup>4</sup></span>
-      <span class="author">Nuno Vasconcelos<sup>1&dagger;</sup></span>
-    </div>
-    <div class="affiliations">
-      <sup>1</sup>UC San Diego &nbsp;&nbsp; <sup>2</sup>HKUST (Guangzhou) &nbsp;&nbsp; <sup>3</sup>The University of Sydney &nbsp;&nbsp; <sup>4</sup>UCLA
-    </div>
-    <div class="note"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
-    -->
+<!-- ============================================================ hero -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow-pill"><span class="dot"></span>XVReason &middot; XVReason-Bench &middot; ReasonGraft</div>
+    <h1>Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation</h1>
 
-    <div class="button-row">
-      <a class="btn disabled" data-soon="coming soon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity=".2"/><path d="M7 7h10v2H7zm0 4h10v2H7zm0 4h6v2H7z"/></svg>arXiv</a>
-      <a class="btn" href="https://github.com/Zane-ZYQiu/xvreason" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
-      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-datasets-6a92baa6e710781835aed649" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 4.6 3 6.5v11C3 19.4 7 21 12 21s9-1.6 9-3.5v-11C21 4.6 17 3 12 3zm0 2c4.4 0 7 1.3 7 1.5S16.4 8 12 8 5 6.7 5 6.5 7.6 5 12 5z"/></svg>Datasets</a>
-      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-models-6a92baa324390954fedde999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9v-6.6l6-3.3v6.6z"/></svg>Models</a>
-      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h7v-2z"/></svg>BibTeX</a>
+    <div class="authors">
+      <span>Zongyang Qiu<sup>1*&Dagger;</sup></span>
+      <span>Xingbei Chen<sup>1*&Dagger;</sup></span>
+      <span>Kuntal Kokate<sup>1</sup></span>
+      <span>Qian Yu<sup>5</sup></span>
+      <span>Tian Liu<sup>2</sup></span>
+      <span>Mengyue Yang<sup>3</sup></span>
+      <span>Zhenfei Yin<sup>4</sup></span>
+      <span>Philip Torr<sup>4</sup></span>
+      <span>Nuno Vasconcelos<sup>1</sup></span>
+      <span>Prithviraj Ammanabrolu<sup>1</sup></span>
+      <span>Yijiang Li<sup>1&dagger;</sup></span>
     </div>
-    <nav class="toc">
-      <a href="#data">Data</a><a href="#shift">Visual domain shifts</a><a href="#asym">Asymmetric generalization</a>
-      <a href="#vdg">Visual domain generalization</a><a href="#factors">What governs it</a>
-      <a href="#why">Why it generalizes</a><a href="#graft">ReasonGraft</a><a href="#bibtex">BibTeX</a>
-    </nav>
-    <div class="stats">
-      <div class="stat"><div class="num">4 &times; 4</div><div class="lab">training domains &times; benchmarks, on two video backbones</div></div>
-      <div class="stat"><div class="num">1 of 4</div><div class="lab">only abstract reasoning improves all four task domains on both backbones</div></div>
-      <div class="stat"><div class="num">+24.6%</div><div class="lab">mean cross-domain gain of abstract-reasoning fine-tuning on Wan2.2 (+17.0% on LTX-2.3)</div></div>
-      <div class="stat"><div class="num">3 : 7</div><div class="lab">ReasonGraft beats in-domain fine-tuning on all three application domains</div></div>
+    <div class="affils">
+      <span><sup>1</sup>University of California, San Diego</span>
+      <span><sup>2</sup>University of California, Los Angeles</span>
+      <span><sup>3</sup>University of Bristol</span>
+      <span><sup>4</sup>University of Oxford</span>
+      <span><sup>5</sup>The University of Sydney</span>
+    </div>
+    <div class="notes"><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&Dagger;</sup>Work done during an internship at UC San Diego &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+
+    <div class="buttons">
+      <a class="btn primary disabled" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        Paper <span class="soon">soon</span></a>
+      <a class="btn" href="https://github.com/Zane-ZYQiu/xvreason" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        Code</a>
+      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-models-6a92baa324390954fedde999" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
+        Models</a>
+      <a class="btn" href="https://huggingface.co/collections/Zane-QIU/xvreason-datasets-6a92baa6e710781835aed649" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        Datasets</a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        BibTeX</a>
     </div>
   </div>
 </header>
 
-<section>
-  <div class="container">
-    <figure>
-      <img src="static/figures/teaser.jpg" alt="Overview figure">
-      <figcaption>Figure 1 of the paper. <b>(a)</b> An abstract-reasoning video poses visual puzzles. Fine-tuning on such clips generalizes to three unrelated domains. <b>(b&ndash;e)</b> Reasoning fine-tuning beats the baseline on all four domains. High/Low-noise only: the Reasoning FT LoRA loaded into only the high- or low-noise expert of Wan2.2. ReasonGraft, a 3:7 weight-space blend of the reasoning and in-domain LoRAs.</figcaption>
-    </figure>
+<!-- ============================================================ nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#overview">Overview</a>
+    <a href="#data">Data</a>
+    <a href="#shift">Visual shifts</a>
+    <a href="#results">Results</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#why">Why it works</a>
+    <a href="#graft">ReasonGraft</a>
+    <a href="#bibtex">BibTeX</a>
   </div>
-</section>
+</nav>
 
-<section class="alt">
-  <div class="container">
-    <h2>Abstract</h2>
-    <p>Progress in video generation has been driven largely by visual fidelity. Currently, these models are being deployed as world models and embodied planners, where success depends on reasoning-like competences rather than on pixels. Whether such competences can be acquired by training, and whether they generalize beyond the domain they were trained on, remains unanswered. We introduce <strong>XVReason</strong> and <strong>XVReason-Bench</strong>, a video corpus that pairs training data with matched evaluation across four domains: abstract visual reasoning, low-level perception, embodied manipulation, and world simulation. On this foundation, we run a 4&times;4 cross-domain study on two video backbones. Generalization turns out to be <em>asymmetric</em>. Abstract reasoning is the only fine-tuning domain that improves all four task domains on both backbones, with gains of +42.3/+20.6/+10.7% on the three application domains of Wan2.2. This generalization ability also works in different visual domains. Follow-up experiments show that generalization varies with the adaptation regime, the data scale, the denoising stage, and the task composition, and trace the gain to three competences: instruction following, goal completion, and scene stability. An expert-loading ablation recovers most of the reasoning gain through the high-noise expert. These findings point to a recipe, <strong>ReasonGraft</strong>, which blends a reasoning LoRA with an in-domain LoRA at a 3:7 ratio in weight space. It beats in-domain fine-tuning on all three application domains. Video Reasoning is an under-used general-purpose resource for training video generation models.</p>
-  </div>
-</section>
+<main>
 
-<section id="data">
-  <div class="container">
-    <h2>XVReason and XVReason-Bench</h2>
-    <p>Each of the four domains pairs a training split with a matched evaluation. Abstract reasoning is evaluated on five benchmarks (VBVR-Bench, VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench), perception on six restoration and annotation tasks rendered as videos on COCO, embodied manipulation (DROID, RoboTwin 2.0 and RoVid-X) with RBench, and world simulation (SpatialVID-HQ, RealEstate10K and DL3DV-10K) with WorldScore-Static. All scores are on a common 0&ndash;100 scale.</p>
-    <p class="subhead">Training clips, two per domain. Each clip is an input frame plus a text instruction, and the target video is the solution.</p>
-    <div class="vgrid4">
-      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Move the agent from the purple start square to the yellow end square along the shortest path.</p></div>
-      <div class="sample"><div class="vlabel">Abstract reasoning</div><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</p></div>
-      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Edges sharpen into black outlines while textures and colors fade; final frame binary black and white.</p></div>
-      <div class="sample"><div class="vlabel">Perception</div><video src="static/videos/samples/perception_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The person gradually turns solid magenta while the background stays unchanged.</p></div>
-      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot.</p></div>
-      <div class="sample"><div class="vlabel">Embodied</div><video src="static/videos/samples/embodied_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>The robot uses its right arm to hang the konjac noodles on the snack rack.</p></div>
-      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_1.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera pan left. Aerial view of luxury homes on a lush island.</p></div>
-      <div class="sample"><div class="vlabel">Simulation</div><video src="static/videos/samples/simulation_2.mp4" autoplay loop muted playsinline preload="metadata"></video><p>Camera orbit left. A modern building with coffee and pizza outlets.</p></div>
+<!-- ============================================================ overview -->
+<section id="overview">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num">1.03<span>M</span></div><div class="lab">training clips across abstract reasoning, perception, embodiment and simulation</div></div>
+      <div class="stat"><div class="num">4<span>&times;</span>4</div><div class="lab">cross-domain matrix: every fine-tuned model on every benchmark, on two backbones</div></div>
+      <div class="stat accent"><div class="num">+24.6<span>%</span></div><div class="lab">mean cross-domain gain of reasoning fine-tuning on Wan2.2 (+17.0% on LTX-2.3)</div></div>
+      <div class="stat warm"><div class="num">3<span>:</span>7</div><div class="lab">ReasonGraft blend that beats in-domain fine-tuning on all three application domains</div></div>
     </div>
-    <details>
-      <summary>Show more training samples (Figures 7 and 8)</summary>
-      <figure><img src="static/figures/dataset_samples_a.jpg" alt="Training samples: abstract reasoning and perception"></figure>
-      <figure><img src="static/figures/dataset_samples_b.jpg" alt="Training samples: embodied manipulation and simulation"></figure>
+
+    <figure class="card figure-card reveal">
+      <img src="static/figures/teaser.jpg" alt="Abstract reasoning as video generation, and benchmark results in four domains">
+      <figcaption><b>Figure 1.</b> <b>(a)</b> An abstract-reasoning video poses visual puzzles. Fine-tuning on such clips generalizes to three unrelated domains. <b>(b&ndash;e)</b> Reasoning fine-tuning beats the baseline in all four domains. High/Low-noise only: the Reasoning FT LoRA loaded into only the high- or low-noise expert of Wan2.2. ReasonGraft: a 3:7 weight-space blend of the reasoning and in-domain LoRAs.</figcaption>
+    </figure>
+
+    <div class="abstract reveal">
+      <div class="eyebrow">Abstract</div>
+      <p>Progress in video generation has been driven largely by visual fidelity. Currently, these models are being deployed as world models and embodied planners, where success depends on reasoning-like competences rather than on pixels. Whether such competences can be acquired by training and whether they generalize beyond the domain on which they were trained remains unanswered. We introduce <strong>XVReason</strong> and <strong>XVReason-Bench</strong>, a video corpus that pairs training data with matched evaluation across four domains: abstract visual reasoning, low-level perception, embodied manipulation, and world simulation. On this foundation, we run a 4&times;4 cross-domain study on two video backbones. Generalization turns out to be <em>asymmetric</em>. Abstract reasoning is the only fine-tuning domain that improves all four task domains on both backbones, with gains of +42.3/+20.6/+10.7% on the three application domains of Wan2.2. This generalization ability also works in different visual domains. Follow-up experiments show that generalization varies with the adaptation regime, the data scale, the denoising stage, and the task composition, and trace the gain to three competences: instruction following, goal completion, and scene stability. An expert-loading ablation recovers most of the reasoning gain through the high-noise expert. These findings point to a recipe, <strong>ReasonGraft</strong>, which blends a reasoning LoRA with an in-domain LoRA at a 3:7 ratio in weight space. It beats in-domain fine-tuning on all three application domains. Video Reasoning is an under-used general-purpose resource for training video generation models.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ data -->
+<section id="data" class="soft">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">01 &middot; Data</div>
+      <h2>XVReason and XVReason-Bench</h2>
+      <p class="lead">Four domains, each with a training split and a matched evaluation. Every clip is an input frame plus a text instruction, and the target video is the solution. All scores are on a common 0&ndash;100 scale.</p>
+    </div>
+
+    <div class="tabs reveal" data-tabs>
+      <div class="seg" role="tablist">
+        <button class="on" data-tab="abstract">Abstract reasoning</button>
+        <button data-tab="perception">Perception</button>
+        <button data-tab="embodied">Embodiment</button>
+        <button data-tab="simulation">Simulation</button>
+      </div>
+
+      <div class="panel on" data-panel="abstract">
+        <div class="domain-meta">
+          <div><div class="k">Training clips</div><div class="v">500,000</div></div>
+          <div><div class="k">Avg. duration</div><div class="v">3.64 s</div></div>
+          <div><div class="k">Evaluation</div><div class="v">VBVR-Bench, VIPER, Gen-ViRe, V-ReasonBench, VideoThinkBench</div></div>
+        </div>
+        <div class="vpair">
+          <figure class="clip"><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Move the agent from the purple start square to the yellow end square along the shortest path.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="perception">
+        <div class="domain-meta">
+          <div><div class="k">Training clips</div><div class="v">177,407</div></div>
+          <div><div class="k">Avg. duration</div><div class="v">3.06 s</div></div>
+          <div><div class="k">Evaluation</div><div class="v">Six restoration and annotation tasks rendered as videos on COCO</div></div>
+        </div>
+        <div class="vpair">
+          <figure class="clip"><video src="static/videos/samples/perception_1.mp4" loop muted playsinline preload="none"></video><figcaption>Edges sharpen into black outlines while textures and colors fade; the final frame is binary black and white.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/perception_2.mp4" loop muted playsinline preload="none"></video><figcaption>The person gradually turns solid magenta while the background stays unchanged.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="embodied">
+        <div class="domain-meta">
+          <div><div class="k">Training clips</div><div class="v">288,845</div></div>
+          <div><div class="k">Avg. duration</div><div class="v">4.36 s</div></div>
+          <div><div class="k">Evaluation</div><div class="v">RBench, from DROID, RoboTwin 2.0 and RoVid-X training data</div></div>
+        </div>
+        <div class="vpair">
+          <figure class="clip"><video src="static/videos/samples/embodied_1.mp4" loop muted playsinline preload="none"></video><figcaption>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/embodied_2.mp4" loop muted playsinline preload="none"></video><figcaption>The robot uses its right arm to hang the konjac noodles on the snack rack.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="simulation">
+        <div class="domain-meta">
+          <div><div class="k">Training clips</div><div class="v">62,446</div></div>
+          <div><div class="k">Avg. duration</div><div class="v">6.40 s</div></div>
+          <div><div class="k">Evaluation</div><div class="v">WorldScore-Static, from SpatialVID-HQ, RealEstate10K and DL3DV-10K training data</div></div>
+        </div>
+        <div class="vpair">
+          <figure class="clip"><video src="static/videos/samples/simulation_1.mp4" loop muted playsinline preload="none"></video><figcaption>Camera pan left. Aerial view of luxury homes on a lush island.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/simulation_2.mp4" loop muted playsinline preload="none"></video><figcaption>Camera orbit left. A modern building with coffee and pizza outlets.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>More training samples (Figures 7 and 8 of the paper)</summary>
+      <div class="more-body two-col">
+        <img src="static/figures/dataset_samples_a.jpg" alt="Training samples: abstract reasoning and perception" loading="lazy">
+        <img src="static/figures/dataset_samples_b.jpg" alt="Training samples: embodied manipulation and simulation" loading="lazy">
+      </div>
     </details>
   </div>
 </section>
 
-<section class="alt" id="shift">
-  <div class="container">
-    <h2>Visual domain shifts</h2>
-    <p>XVReason-Bench also tests visual domain generalization: does the advantage persist when the same reasoning problem is presented in a different visual form? The edits change appearance while preserving the task constraints and the solution. For the four image-only benchmarks, Nano Banana 2 edits the first frame, and a VLM checks that the answer-bearing content is intact. For VBVR-Bench, the procedural generators are connected to Blender, which renders corresponding objects and scenes in 3D.</p>
-    <style>
+<!-- ============================================================ visual shifts -->
+<section id="shift">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">02 &middot; Visual domain shifts</div>
+      <h2>Same problem, different visual world</h2>
+      <p class="lead">Does the advantage persist when the same reasoning problem is presented in a different visual form? The edits change appearance while preserving the task constraints and the solution. For the four image-only benchmarks, Nano Banana 2 edits the first frame and a VLM checks that the answer-bearing content is intact. For VBVR-Bench, the procedural generators are connected to Blender, which renders corresponding objects and scenes in 3D.</p>
+    </div>
+
+    <figure class="card figure-card reveal">
+<style>
 .fig3{
     --ink:#1c1c1e; --sub:#555; --arrow:#6b6b6b;
     --teal:#3a8f7c; --teal-bg:#dcede7; --teal-dk:#23695a;
@@ -245,35 +338,42 @@
   </svg>
 </div>
 </div></div>
-    <p class="figcap">Figure 3 of the paper. <b>(a)</b> The re-rendering pipeline. <b>(b)</b> Original and re-rendered input images from the image-only benchmarks. <b>(c)</b> Five frames of a VBVR-Bench video and its Blender re-rendering.</p>
-    <h3>More re-rendered input images</h3>
-    <div class="pair-grid">
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/1_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/1_rerendered.jpg" alt=""></div></div><p>Maze</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/2_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/2_rerendered.jpg" alt=""></div></div><p>Raven matrix</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/3_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/3_rerendered.jpg" alt=""></div></div><p>Shape reflection</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/4_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/4_rerendered.jpg" alt=""></div></div><p>Shape fitting</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/5_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/5_rerendered.jpg" alt=""></div></div><p>Chess</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><img src="static/shift/6_original.jpg" alt=""></div><div><div class="vlabel">Re-rendered</div><img src="static/shift/6_rerendered.jpg" alt=""></div></div><p>Object moving</p></div>
+      <figcaption><b>Figure 3.</b> <b>(a)</b> The re-rendering pipeline. <b>(b)</b> Original and re-rendered input images from the image-only benchmarks. <b>(c)</b> Five frames of a VBVR-Bench video and its Blender re-rendering.</figcaption>
+    </figure>
+
+    <h3 class="sub reveal">Re-rendered input images <span class="hint">drag to compare</span></h3>
+    <div class="grid3">
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/1_original.jpg" alt="Maze, original" loading="lazy"><img class="top" src="static/shift/1_rerendered.jpg" alt="Maze, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Maze</figcaption></figure>
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/2_original.jpg" alt="Raven matrix, original" loading="lazy"><img class="top" src="static/shift/2_rerendered.jpg" alt="Raven matrix, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Raven matrix</figcaption></figure>
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/3_original.jpg" alt="Shape reflection, original" loading="lazy"><img class="top" src="static/shift/3_rerendered.jpg" alt="Shape reflection, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Shape reflection</figcaption></figure>
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/4_original.jpg" alt="Shape fitting, original" loading="lazy"><img class="top" src="static/shift/4_rerendered.jpg" alt="Shape fitting, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Shape fitting</figcaption></figure>
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/5_original.jpg" alt="Chess, original" loading="lazy"><img class="top" src="static/shift/5_rerendered.jpg" alt="Chess, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Chess</figcaption></figure>
+      <figure class="card compare reveal"><div class="cmp"><img src="static/shift/6_original.jpg" alt="Object moving, original" loading="lazy"><img class="top" src="static/shift/6_rerendered.jpg" alt="Object moving, re-rendered" loading="lazy"><div class="handle"></div><span class="tag l">Original</span><span class="tag r">Re-rendered</span></div><figcaption>Object moving</figcaption></figure>
     </div>
-    <h3>More Blender re-renderings</h3>
-    <p class="subhead">Each pair shows the original ground-truth solution video and its re-rendering; the first frame is the model input.</p>
-    <div class="pair-grid">
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/1_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/1_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Clock</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/2_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/2_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Maze</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/3_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/3_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Cube assembly</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/4_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/4_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Block stacking</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/5_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/5_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Sorting</p></div>
-<div class="shift-item"><div class="two"><div><div class="vlabel">Original</div><video src="static/blender/6_original.mp4" autoplay loop muted playsinline preload="metadata"></video></div><div><div class="vlabel">Re-rendered</div><video src="static/blender/6_rerendered.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div><p>Ball bouncing</p></div>
+
+    <h3 class="sub reveal">Blender re-renderings <span class="hint">original solution video &rarr; re-rendering; the first frame is the model input</span></h3>
+    <div class="grid2">
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/1_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/1_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Clock</figcaption></figure>
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/2_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/2_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Maze</figcaption></figure>
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/3_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/3_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Cube assembly</figcaption></figure>
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/4_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/4_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Block stacking</figcaption></figure>
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/5_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/5_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Sorting</figcaption></figure>
+      <figure class="card blend reveal"><div class="two"><div><video src="static/blender/6_original.mp4" loop muted playsinline preload="none"></video><span class="tag">Original</span></div><div><video src="static/blender/6_rerendered.mp4" loop muted playsinline preload="none"></video><span class="tag">Blender</span></div></div><figcaption>Ball bouncing</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="asym">
-  <div class="container">
-    <h2>Asymmetric generalization</h2>
-    <p>We fine-tune Wan2.2-I2V-A14B and LTX-2.3-I2V separately on each of the four domains with the same sample budget, optimizer, LoRA configuration and inference settings, and evaluate every resulting model on all four benchmarks. Only abstract-reasoning training improves all four task domains on both backbones, and it yields the largest mean off-diagonal gain: +24.6% on Wan2.2 and +17.0% on LTX-2.3. Every application-domain source, by contrast, reduces at least one other domain. Perception training lowers embodied and simulation scores on both backbones, by up to &minus;37.2% on LTX-2.3; simulation training lowers reasoning on both (&minus;11.2% and &minus;8.5%); and embodied training lowers simulation on LTX-2.3 (&minus;11.1%). Where these sources do transfer, the gains are modest: their mean off-diagonal gain is at most +9.9% on Wan2.2 and +4.1% on LTX-2.3.</p>
-    <div class="hm2">
-      <div><div class="panel-title center">(a) Wan2.2-I2V-A14B</div><div class="hm-fig"><svg id="hm-wan"></svg></div>
+<!-- ============================================================ results -->
+<section id="results" class="soft">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">03 &middot; Results</div>
+      <h2>Generalization is asymmetric</h2>
+      <p class="lead">We fine-tune Wan2.2-I2V-A14B and LTX-2.3-I2V separately on each domain with the same sample budget, optimizer, LoRA configuration and inference settings, and evaluate every model on all four benchmarks. Only abstract-reasoning training improves all four task domains on both backbones, with the largest mean off-diagonal gain: <b>+24.6%</b> on Wan2.2 and <b>+17.0%</b> on LTX-2.3.</p>
+    </div>
+
+    <div class="grid2 hm reveal">
+      <figure class="card"><div class="card-title">Wan2.2-I2V-A14B</div><div class="hm-fig"><svg id="hm-wan"></svg></div>
 <script>
 (function(){
   // ---- data: absolute scores, rows = FT domain, cols = benchmark ----
@@ -375,8 +475,8 @@
   svg.appendChild(el("text",{x:bx+bw/2, y:by+bh+36, "text-anchor":"middle","font-size":"13",
     fill:"#666"},"relative \u0394 over baseline (clipped at \u00B140%)"));
 })();
-</script></div>
-      <div><div class="panel-title center">(b) LTX-2.3-I2V</div><div class="hm-fig"><svg id="hm-ltx"></svg></div>
+</script></figure>
+      <figure class="card"><div class="card-title">LTX-2.3-I2V</div><div class="hm-fig"><svg id="hm-ltx"></svg></div>
 <script>
 (function(){
   // ---- data: absolute scores, rows = FT domain, cols = benchmark ----
@@ -478,141 +578,167 @@
   svg.appendChild(el("text",{x:bx+bw/2, y:by+bh+36, "text-anchor":"middle","font-size":"13",
     fill:"#666"},"relative \u0394 over baseline (clipped at \u00B140%)"));
 })();
-</script></div>
+</script></figure>
     </div>
-    <p class="figcap">Figure 4 of the paper. The 4&times;4 cross-domain matrices (relative &Delta; over the base model) on both backbones. The simulation column uses the calibrated score.</p>
+    <p class="caption">Relative &Delta; over the base model; the simulation column uses the calibrated score. Every application-domain source reduces at least one other domain: perception training lowers embodied and simulation scores on both backbones (by up to &minus;37.2% on LTX-2.3), simulation training lowers reasoning on both (&minus;11.2% and &minus;8.5%), and embodied training lowers simulation on LTX-2.3 (&minus;11.1%).</p>
+
+    <div class="split reveal" id="vdg">
+      <div class="split-text">
+        <div class="eyebrow">Visual domain generalization</div>
+        <h3>The gain survives a change of visual domain</h3>
+        <p>The abstract-reasoning adapter is applied without further training to the shifted inputs and compared with the base model on identical transformed inputs. It improves the weighted average on both backbones: <b>20.9 &rarr; 26.7</b> on Wan2.2 and <b>19.7 &rarr; 24.3</b> on LTX-2.3.</p>
+        <p class="small">The average weights VBVR-Bench by 0.5 and each other benchmark by 0.125. Shifted V-ReasonBench and VideoThinkBench cover subsets scored by a VLM judge, so shifted scores compare models within the shifted setting only.</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-top">
+          <div class="legend"><span class="sw base"></span>Base <span class="sw ft"></span>Reasoning FT</div>
+          <div class="seg small" data-chart-toggle>
+            <button class="on" data-set="wan">Wan2.2</button><button data-set="ltx">LTX-2.3</button>
+          </div>
+        </div>
+        <div class="bars" id="vdg-chart"></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="alt" id="vdg">
-  <div class="container">
-    <h2>Visual domain generalization</h2>
-    <p>The abstract-reasoning adapter is applied without further training to the shifted inputs and compared with the base model on identical transformed inputs. Average weights VBVR-Bench by 0.5 and each other benchmark by 0.125, as for the original benchmarks. Shifted V-ReasonBench covers six of its 13 tasks and shifted VideoThinkBench two of its four families, both scored by a VLM judge, so shifted scores compare models within the shifted setting and are not comparable to the original benchmark scores.</p>
-    <table>
-      <tr><th>Model</th><th>VBVR</th><th>VIPER</th><th>Gen-ViRe</th><th>V-Reason</th><th>VideoThink</th><th>Average</th></tr>
-      <tr><td colspan="7"><b>Wan2.2</b></td></tr>
-      <tr><td>Base</td><td>30.1</td><td>5.0</td><td>27.4</td><td>1.6</td><td>12.9</td><td>20.9</td></tr>
-      <tr><td>Reasoning FT</td><td>38.0</td><td>7.0</td><td>39.9</td><td>4.7</td><td>10.3</td><td>26.7</td></tr>
-      <tr><td colspan="7"><b>LTX-2.3</b></td></tr>
-      <tr><td>Base</td><td>28.7</td><td>2.0</td><td>27.4</td><td>1.0</td><td>12.6</td><td>19.7</td></tr>
-      <tr><td>Reasoning FT</td><td>33.0</td><td>4.0</td><td>35.7</td><td>4.7</td><td>18.1</td><td>24.3</td></tr>
-    </table>
-    <p class="tabnote">Table 2 of the paper. Models are evaluated on the same shifted inputs within each benchmark.</p>
-  </div>
-</section>
-
-<section id="factors">
-  <div class="container">
-    <h2>What governs generalization</h2>
-    <p>We characterize how strongly abstract reasoning data generalizes along four axes.</p>
-    <div class="takeaways" style="grid-template-columns:repeat(2,1fr)">
-      <div class="take"><b>Adaptation regime</b>Full fine-tuning exceeds LoRA in-domain (+72.6% vs. +64.5% on the VBVR-Bench ID split), but its gains shrink out of domain, and on embodied manipulation and simulation the sign flips. In-domain performance and cross-domain generalization dissociate.</div>
-      <div class="take"><b>Data scale</b>The reasoning score rises from 41.8 at 10K clips to 44.6 at 50K and 46.3 at 200K, but mean cross-domain transfer peaks at 50K.</div>
-      <div class="take"><b>Denoising stage</b>Loading the reasoning LoRA into the high-noise expert only recovers 92.4% of the full adapter's gain in the reasoning score; the low-noise expert alone leaves it at the base level (26.3 vs. 27.2).</div>
-      <div class="take"><b>Task composition</b>Splitting the 100 training task types into 47 reasoning and 53 instruction-following types, the instruction-following subset leads on all three application domains (perception 47.1 vs. 41.7, embodied 49.9 vs. 47.4, simulation 68.5 vs. 64.5).</div>
+<!-- ============================================================ analysis -->
+<section id="analysis">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">04 &middot; Analysis</div>
+      <h2>What governs generalization</h2>
+      <p class="lead">How strongly abstract reasoning data generalizes depends on four factors.</p>
     </div>
-    <figure>
-      <img src="static/figures/analysis_figure.png" alt="What governs generalization">
-      <figcaption>Figure 5 of the paper. <b>(a)</b> Adaptation regime: relative &Delta; over the base model after LoRA vs. full FT on XVReason (50K). <b>(b)</b> Data scale: scores after LoRA fine-tuning on 10K/50K/200K clips. <b>(c)</b> Denoising stage: the Reasoning FT LoRA loaded into only the low-noise expert, only the high-noise expert, or both experts of Wan2.2; Visual shift is the weighted score on the shifted inputs.</figcaption>
+    <div class="grid4 factors">
+      <div class="card factor reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div><h4>Adaptation regime</h4><p>Full fine-tuning beats LoRA in domain (+72.6% vs. +64.5% on the VBVR-Bench ID split), but its gains shrink out of domain and flip sign on embodiment and simulation.</p></div>
+      <div class="card factor reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div><h4>Data scale</h4><p>The reasoning score rises from 41.8 at 10K clips to 44.6 at 50K and 46.3 at 200K, but mean cross-domain transfer peaks at 50K.</p></div>
+      <div class="card factor reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 4-4 5-2"/><circle cx="4" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="20" cy="19" r="1"/></svg></div><h4>Denoising stage</h4><p>The reasoning LoRA in the high-noise expert alone recovers 92.4% of the full gain; the low-noise expert alone stays at the base level (26.3 vs. 27.2).</p></div>
+      <div class="card factor reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h4>Task composition</h4><p>Instruction following transfers more (47.1 / 49.9 / 68.5), but the pure-reasoning subset (41.7 / 47.4 / 64.5) still beats the base model on all three application domains: reasoning itself generalizes.</p></div>
+    </div>
+
+    <figure class="card figure-card reveal">
+      <img src="static/figures/analysis_figure.png" alt="What governs generalization" loading="lazy">
+      <figcaption><b>Figure 5.</b> <b>(a)</b> Adaptation regime: relative &Delta; over the base model after LoRA vs. full FT on XVReason (50K). <b>(b)</b> Data scale: scores after LoRA fine-tuning on 10K/50K/200K clips. <b>(c)</b> Denoising stage: the Reasoning FT LoRA loaded into only the low-noise expert, only the high-noise expert, or both experts of Wan2.2; Visual shift is the weighted score on the shifted inputs.</figcaption>
     </figure>
-    <details>
-      <summary>Show the task-composition figure (Figure 10)</summary>
-      <figure><img src="static/figures/composition_figure.png" alt="Reasoning vs. instruction-following subsets"></figure>
+
+    <details class="more">
+      <summary>Reasoning vs. instruction-following subsets (Figure 10 of the paper)</summary>
+      <div class="more-body"><img src="static/figures/composition_figure.png" alt="Reasoning vs. instruction-following subsets" loading="lazy"></div>
     </details>
-    <details>
-      <summary>Show the task-type classes</summary>
-      <p class="subhead">A task type is <em>instruction following</em> if its prompt fully specifies the answer the video must produce, and <em>reasoning</em> if the answer has to be inferred.</p>
-      <div class="class-grid">
-        <div><div class="panel-title">The 100 training task types (47 reasoning, 53 instruction following)</div><table class="classes"><tr><th>Task type</th><th>Class</th></tr><tr><td>object trajectory</td><td>Instruction following</td></tr><tr><td>reorder objects</td><td>Instruction following</td></tr><tr><td>stable sort</td><td>Instruction following</td></tr><tr><td>identify objects</td><td>Instruction following</td></tr><tr><td>multi object placement</td><td>Instruction following</td></tr><tr><td>resize object</td><td>Instruction following</td></tr><tr><td>return to correct bin</td><td>Instruction following</td></tr><tr><td>track object movement</td><td>Instruction following</td></tr><tr><td>identify objects in region</td><td>Instruction following</td></tr><tr><td>handle object reappearance</td><td>Instruction following</td></tr><tr><td>grid obtaining award</td><td>Reasoning</td></tr><tr><td>grid number sequence</td><td>Reasoning</td></tr><tr><td>grid color sequence</td><td>Reasoning</td></tr><tr><td>grid avoid obstacles</td><td>Reasoning</td></tr><tr><td>grid go through block</td><td>Reasoning</td></tr><tr><td>grid avoid red block</td><td>Reasoning</td></tr><tr><td>grid shortest path</td><td>Reasoning</td></tr><tr><td>sort objects by rule</td><td>Instruction following</td></tr><tr><td>multiple occlusions vertical</td><td>Reasoning</td></tr><tr><td>attention shift same</td><td>Instruction following</td></tr><tr><td>seperate object spinning</td><td>Instruction following</td></tr><tr><td>maintain object identity different objects</td><td>Instruction following</td></tr><tr><td>read the chart data semantic comprehension</td><td>Instruction following</td></tr><tr><td>chart extreme with data</td><td>Instruction following</td></tr><tr><td>chart extreme without data</td><td>Instruction following</td></tr><tr><td>directed graph navigation</td><td>Reasoning</td></tr><tr><td>undirected graph navigation</td><td>Reasoning</td></tr><tr><td>visual jenga</td><td>Instruction following</td></tr><tr><td>object packing</td><td>Instruction following</td></tr><tr><td>hit target after bounce</td><td>Reasoning</td></tr><tr><td>multiple occlusions horizontal</td><td>Reasoning</td></tr><tr><td>symmetry random</td><td>Instruction following</td></tr><tr><td>symmetry shape</td><td>Instruction following</td></tr><tr><td>attention shift different</td><td>Instruction following</td></tr><tr><td>combined objects spinning</td><td>Instruction following</td></tr><tr><td>grid highest cost</td><td>Reasoning</td></tr><tr><td>understand scene structure</td><td>Reasoning</td></tr><tr><td>bfs</td><td>Reasoning</td></tr><tr><td>key door matching</td><td>Reasoning</td></tr><tr><td>find keys and open doors</td><td>Reasoning</td></tr><tr><td>multiple bounces</td><td>Reasoning</td></tr><tr><td>complete missing contour segments</td><td>Instruction following</td></tr><tr><td>suppress spurious edges</td><td>Instruction following</td></tr><tr><td>predict next color</td><td>Reasoning</td></tr><tr><td>select next figure increasing size sequence</td><td>Reasoning</td></tr><tr><td>find fragment for gap filling</td><td>Reasoning</td></tr><tr><td>select next figure decreasing size sequence</td><td>Reasoning</td></tr><tr><td>select next figure large small alternating sequence</td><td>Reasoning</td></tr><tr><td>identify figure in overlapping area</td><td>Instruction following</td></tr><tr><td>spot unique non repeated color</td><td>Instruction following</td></tr><tr><td>identify polygon with most sides</td><td>Instruction following</td></tr><tr><td>select box with most dots</td><td>Instruction following</td></tr><tr><td>circle all squares from mixed shapes</td><td>Instruction following</td></tr><tr><td>identify all hollow points</td><td>Instruction following</td></tr><tr><td>locate twelve o clock arrows</td><td>Instruction following</td></tr><tr><td>identify one and nine</td><td>Instruction following</td></tr><tr><td>mark tangent point after motion</td><td>Instruction following</td></tr><tr><td>highlight horizontal lines</td><td>Instruction following</td></tr><tr><td>construct concentric ring</td><td>Instruction following</td></tr><tr><td>select nearest 2 1 rectangle</td><td>Instruction following</td></tr><tr><td>mark right angled triangles</td><td>Instruction following</td></tr><tr><td>locate line intersections</td><td>Instruction following</td></tr><tr><td>circle maximum value</td><td>Instruction following</td></tr><tr><td>color mixing</td><td>Reasoning</td></tr><tr><td>symbol reordering</td><td>Instruction following</td></tr><tr><td>symbol substitution</td><td>Instruction following</td></tr><tr><td>shape color change</td><td>Reasoning</td></tr><tr><td>shape rotation</td><td>Reasoning</td></tr><tr><td>shape outline fill</td><td>Reasoning</td></tr><tr><td>shape color then scale</td><td>Reasoning</td></tr><tr><td>shape outline then move</td><td>Reasoning</td></tr><tr><td>shape scale then outline</td><td>Reasoning</td></tr><tr><td>ball bounces given time</td><td>Reasoning</td></tr><tr><td>color addition</td><td>Reasoning</td></tr><tr><td>color subtraction</td><td>Reasoning</td></tr><tr><td>glass refraction</td><td>Reasoning</td></tr><tr><td>mirror reflection</td><td>Reasoning</td></tr><tr><td>construction blueprint</td><td>Reasoning</td></tr><tr><td>domino chain branch path prediction</td><td>Reasoning</td></tr><tr><td>domino chain gap analysis</td><td>Reasoning</td></tr><tr><td>LEGO construction assembly</td><td>Instruction following</td></tr><tr><td>ballcolor</td><td>Reasoning</td></tr><tr><td>bookshelf</td><td>Instruction following</td></tr><tr><td>ball eating</td><td>Reasoning</td></tr><tr><td>rolling ball</td><td>Instruction following</td></tr><tr><td>counting object</td><td>Instruction following</td></tr><tr><td>dot to dot task</td><td>Instruction following</td></tr><tr><td>grid shift</td><td>Instruction following</td></tr><tr><td>light sequence</td><td>Instruction following</td></tr><tr><td>majority color</td><td>Instruction following</td></tr><tr><td>rotation puzzle</td><td>Reasoning</td></tr><tr><td>sequence completion</td><td>Reasoning</td></tr><tr><td>sliding puzzle</td><td>Reasoning</td></tr><tr><td>traffic light</td><td>Reasoning</td></tr><tr><td>clock</td><td>Reasoning</td></tr><tr><td>rotation</td><td>Instruction following</td></tr><tr><td>animal color sorting</td><td>Instruction following</td></tr><tr><td>communicating vessels</td><td>Reasoning</td></tr><tr><td>planar warp verification</td><td>Instruction following</td></tr><tr><td>fluid diffusion reasoning</td><td>Reasoning</td></tr></table></div>
-        <div><div class="panel-title">The 100 VBVR-Bench task types (44 reasoning, 56 instruction following)</div><table class="classes"><tr><th>Task type</th><th>Split</th><th>Class</th></tr><tr><td>stable sort</td><td>ID</td><td>Instruction following</td></tr><tr><td>multi object placement</td><td>ID</td><td>Instruction following</td></tr><tr><td>track object movement</td><td>ID</td><td>Instruction following</td></tr><tr><td>identify objects in region</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid number sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid avoid obstacles</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid go through block</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid shortest path</td><td>ID</td><td>Reasoning</td></tr><tr><td>multiple occlusions vertical</td><td>ID</td><td>Reasoning</td></tr><tr><td>seperate object spinning</td><td>ID</td><td>Instruction following</td></tr><tr><td>chart extreme with data</td><td>ID</td><td>Instruction following</td></tr><tr><td>directed graph navigation</td><td>ID</td><td>Reasoning</td></tr><tr><td>attention shift different</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid highest cost</td><td>ID</td><td>Reasoning</td></tr><tr><td>understand scene structure</td><td>ID</td><td>Reasoning</td></tr><tr><td>key door matching</td><td>ID</td><td>Reasoning</td></tr><tr><td>predict next color</td><td>ID</td><td>Reasoning</td></tr><tr><td>select next figure increasing size sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>select next figure large small alternating sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>spot unique non repeated color</td><td>ID</td><td>Instruction following</td></tr><tr><td>identify all hollow points</td><td>ID</td><td>Instruction following</td></tr><tr><td>construct concentric ring</td><td>ID</td><td>Instruction following</td></tr><tr><td>shape outline fill</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape color then scale</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape outline then move</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape scale then outline</td><td>ID</td><td>Reasoning</td></tr><tr><td>ball bounces given time</td><td>ID</td><td>Reasoning</td></tr><tr><td>color addition</td><td>ID</td><td>Reasoning</td></tr><tr><td>glass refraction</td><td>ID</td><td>Reasoning</td></tr><tr><td>mirror reflection</td><td>ID</td><td>Reasoning</td></tr><tr><td>construction blueprint</td><td>ID</td><td>Reasoning</td></tr><tr><td>domino chain branch path prediction</td><td>ID</td><td>Reasoning</td></tr><tr><td>domino chain gap analysis</td><td>ID</td><td>Reasoning</td></tr><tr><td>LEGO construction assembly</td><td>ID</td><td>Instruction following</td></tr><tr><td>ballcolor</td><td>ID</td><td>Reasoning</td></tr><tr><td>bookshelf</td><td>ID</td><td>Instruction following</td></tr><tr><td>ball eating</td><td>ID</td><td>Reasoning</td></tr><tr><td>rolling ball</td><td>ID</td><td>Instruction following</td></tr><tr><td>counting object</td><td>ID</td><td>Instruction following</td></tr><tr><td>dot to dot task</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid shift</td><td>ID</td><td>Instruction following</td></tr><tr><td>light sequence</td><td>ID</td><td>Instruction following</td></tr><tr><td>majority color</td><td>ID</td><td>Instruction following</td></tr><tr><td>rotation puzzle</td><td>ID</td><td>Reasoning</td></tr><tr><td>sequence completion</td><td>ID</td><td>Reasoning</td></tr><tr><td>sliding puzzle</td><td>ID</td><td>Reasoning</td></tr><tr><td>traffic light</td><td>ID</td><td>Reasoning</td></tr><tr><td>clock</td><td>ID</td><td>Reasoning</td></tr><tr><td>rotation</td><td>ID</td><td>Instruction following</td></tr><tr><td>communicating vessels</td><td>ID</td><td>Reasoning</td></tr><tr><td>separate objects no spin</td><td>OOD</td><td>Instruction following</td></tr><tr><td>multiple keys for one door</td><td>OOD</td><td>Reasoning</td></tr><tr><td>connecting color</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select next figure small large alternating sequence</td><td>OOD</td><td>Reasoning</td></tr><tr><td>locate point in overlapping area</td><td>OOD</td><td>Instruction following</td></tr><tr><td>locate topmost unobscured figure</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify unique figure in uniform set</td><td>OOD</td><td>Instruction following</td></tr><tr><td>circle largest numerical value</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark second largest shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select longest polygon side</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify nearest to square rectangle</td><td>OOD</td><td>Instruction following</td></tr><tr><td>locate intersection of segments</td><td>OOD</td><td>Instruction following</td></tr><tr><td>arrange circles by circumference</td><td>OOD</td><td>Instruction following</td></tr><tr><td>draw midpoint perpendicular line</td><td>OOD</td><td>Instruction following</td></tr><tr><td>draw next sized shape</td><td>OOD</td><td>Reasoning</td></tr><tr><td>mark wave peaks</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify pentagons</td><td>OOD</td><td>Instruction following</td></tr><tr><td>find incorrect arrow direction</td><td>OOD</td><td>Instruction following</td></tr><tr><td>circle central dot</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify largest angle in triangle</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select leftmost shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>outline innermost square</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark tangent point of circles</td><td>OOD</td><td>Instruction following</td></tr><tr><td>highlight horizontal lines</td><td>OOD</td><td>Instruction following</td></tr><tr><td>add borders to unbordered shapes</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify chinese character</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark asymmetrical shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>color triple intersection red</td><td>OOD</td><td>Instruction following</td></tr><tr><td>high density liquid</td><td>OOD</td><td>Reasoning</td></tr><tr><td>pigment color mixing subtractive</td><td>OOD</td><td>Reasoning</td></tr><tr><td>symbol deletion</td><td>OOD</td><td>Instruction following</td></tr><tr><td>2d geometric transformation</td><td>OOD</td><td>Instruction following</td></tr><tr><td>shape scaling</td><td>OOD</td><td>Reasoning</td></tr><tr><td>shape color then move</td><td>OOD</td><td>Reasoning</td></tr><tr><td>construction stack</td><td>OOD</td><td>Reasoning</td></tr><tr><td>move 2 object to 2 target</td><td>OOD</td><td>Instruction following</td></tr><tr><td>maze</td><td>OOD</td><td>Reasoning</td></tr><tr><td>object subtraction</td><td>OOD</td><td>Reasoning</td></tr><tr><td>shape sorter</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symmetry completion</td><td>OOD</td><td>Instruction following</td></tr><tr><td>control panel</td><td>OOD</td><td>Instruction following</td></tr><tr><td>raven</td><td>OOD</td><td>Reasoning</td></tr><tr><td>symbol delete</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol insert</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol substitute</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol edit</td><td>OOD</td><td>Instruction following</td></tr><tr><td>gravity physics</td><td>OOD</td><td>Reasoning</td></tr><tr><td>animal matching</td><td>OOD</td><td>Instruction following</td></tr><tr><td>animal size sorting</td><td>OOD</td><td>Instruction following</td></tr><tr><td>2d object rotation</td><td>OOD</td><td>Reasoning</td></tr></table></div>
+    <details class="more">
+      <summary>The task-type classes</summary>
+      <div class="more-body">
+        <p class="small">A task type is <em>instruction following</em> if its prompt fully specifies the answer the video must produce, and <em>reasoning</em> if the answer has to be inferred.</p>
+        <div class="grid2 classes-grid">
+          <div><div class="card-title">The 100 training task types <span>47 reasoning &middot; 53 instruction following</span></div><table class="classes"><tr><th>Task type</th><th>Class</th></tr><tr><td>object trajectory</td><td>Instruction following</td></tr><tr><td>reorder objects</td><td>Instruction following</td></tr><tr><td>stable sort</td><td>Instruction following</td></tr><tr><td>identify objects</td><td>Instruction following</td></tr><tr><td>multi object placement</td><td>Instruction following</td></tr><tr><td>resize object</td><td>Instruction following</td></tr><tr><td>return to correct bin</td><td>Instruction following</td></tr><tr><td>track object movement</td><td>Instruction following</td></tr><tr><td>identify objects in region</td><td>Instruction following</td></tr><tr><td>handle object reappearance</td><td>Instruction following</td></tr><tr><td>grid obtaining award</td><td>Reasoning</td></tr><tr><td>grid number sequence</td><td>Reasoning</td></tr><tr><td>grid color sequence</td><td>Reasoning</td></tr><tr><td>grid avoid obstacles</td><td>Reasoning</td></tr><tr><td>grid go through block</td><td>Reasoning</td></tr><tr><td>grid avoid red block</td><td>Reasoning</td></tr><tr><td>grid shortest path</td><td>Reasoning</td></tr><tr><td>sort objects by rule</td><td>Instruction following</td></tr><tr><td>multiple occlusions vertical</td><td>Reasoning</td></tr><tr><td>attention shift same</td><td>Instruction following</td></tr><tr><td>seperate object spinning</td><td>Instruction following</td></tr><tr><td>maintain object identity different objects</td><td>Instruction following</td></tr><tr><td>read the chart data semantic comprehension</td><td>Instruction following</td></tr><tr><td>chart extreme with data</td><td>Instruction following</td></tr><tr><td>chart extreme without data</td><td>Instruction following</td></tr><tr><td>directed graph navigation</td><td>Reasoning</td></tr><tr><td>undirected graph navigation</td><td>Reasoning</td></tr><tr><td>visual jenga</td><td>Instruction following</td></tr><tr><td>object packing</td><td>Instruction following</td></tr><tr><td>hit target after bounce</td><td>Reasoning</td></tr><tr><td>multiple occlusions horizontal</td><td>Reasoning</td></tr><tr><td>symmetry random</td><td>Instruction following</td></tr><tr><td>symmetry shape</td><td>Instruction following</td></tr><tr><td>attention shift different</td><td>Instruction following</td></tr><tr><td>combined objects spinning</td><td>Instruction following</td></tr><tr><td>grid highest cost</td><td>Reasoning</td></tr><tr><td>understand scene structure</td><td>Reasoning</td></tr><tr><td>bfs</td><td>Reasoning</td></tr><tr><td>key door matching</td><td>Reasoning</td></tr><tr><td>find keys and open doors</td><td>Reasoning</td></tr><tr><td>multiple bounces</td><td>Reasoning</td></tr><tr><td>complete missing contour segments</td><td>Instruction following</td></tr><tr><td>suppress spurious edges</td><td>Instruction following</td></tr><tr><td>predict next color</td><td>Reasoning</td></tr><tr><td>select next figure increasing size sequence</td><td>Reasoning</td></tr><tr><td>find fragment for gap filling</td><td>Reasoning</td></tr><tr><td>select next figure decreasing size sequence</td><td>Reasoning</td></tr><tr><td>select next figure large small alternating sequence</td><td>Reasoning</td></tr><tr><td>identify figure in overlapping area</td><td>Instruction following</td></tr><tr><td>spot unique non repeated color</td><td>Instruction following</td></tr><tr><td>identify polygon with most sides</td><td>Instruction following</td></tr><tr><td>select box with most dots</td><td>Instruction following</td></tr><tr><td>circle all squares from mixed shapes</td><td>Instruction following</td></tr><tr><td>identify all hollow points</td><td>Instruction following</td></tr><tr><td>locate twelve o clock arrows</td><td>Instruction following</td></tr><tr><td>identify one and nine</td><td>Instruction following</td></tr><tr><td>mark tangent point after motion</td><td>Instruction following</td></tr><tr><td>highlight horizontal lines</td><td>Instruction following</td></tr><tr><td>construct concentric ring</td><td>Instruction following</td></tr><tr><td>select nearest 2 1 rectangle</td><td>Instruction following</td></tr><tr><td>mark right angled triangles</td><td>Instruction following</td></tr><tr><td>locate line intersections</td><td>Instruction following</td></tr><tr><td>circle maximum value</td><td>Instruction following</td></tr><tr><td>color mixing</td><td>Reasoning</td></tr><tr><td>symbol reordering</td><td>Instruction following</td></tr><tr><td>symbol substitution</td><td>Instruction following</td></tr><tr><td>shape color change</td><td>Reasoning</td></tr><tr><td>shape rotation</td><td>Reasoning</td></tr><tr><td>shape outline fill</td><td>Reasoning</td></tr><tr><td>shape color then scale</td><td>Reasoning</td></tr><tr><td>shape outline then move</td><td>Reasoning</td></tr><tr><td>shape scale then outline</td><td>Reasoning</td></tr><tr><td>ball bounces given time</td><td>Reasoning</td></tr><tr><td>color addition</td><td>Reasoning</td></tr><tr><td>color subtraction</td><td>Reasoning</td></tr><tr><td>glass refraction</td><td>Reasoning</td></tr><tr><td>mirror reflection</td><td>Reasoning</td></tr><tr><td>construction blueprint</td><td>Reasoning</td></tr><tr><td>domino chain branch path prediction</td><td>Reasoning</td></tr><tr><td>domino chain gap analysis</td><td>Reasoning</td></tr><tr><td>LEGO construction assembly</td><td>Instruction following</td></tr><tr><td>ballcolor</td><td>Reasoning</td></tr><tr><td>bookshelf</td><td>Instruction following</td></tr><tr><td>ball eating</td><td>Reasoning</td></tr><tr><td>rolling ball</td><td>Instruction following</td></tr><tr><td>counting object</td><td>Instruction following</td></tr><tr><td>dot to dot task</td><td>Instruction following</td></tr><tr><td>grid shift</td><td>Instruction following</td></tr><tr><td>light sequence</td><td>Instruction following</td></tr><tr><td>majority color</td><td>Instruction following</td></tr><tr><td>rotation puzzle</td><td>Reasoning</td></tr><tr><td>sequence completion</td><td>Reasoning</td></tr><tr><td>sliding puzzle</td><td>Reasoning</td></tr><tr><td>traffic light</td><td>Reasoning</td></tr><tr><td>clock</td><td>Reasoning</td></tr><tr><td>rotation</td><td>Instruction following</td></tr><tr><td>animal color sorting</td><td>Instruction following</td></tr><tr><td>communicating vessels</td><td>Reasoning</td></tr><tr><td>planar warp verification</td><td>Instruction following</td></tr><tr><td>fluid diffusion reasoning</td><td>Reasoning</td></tr></table></div>
+          <div><div class="card-title">The 100 VBVR-Bench task types <span>44 reasoning &middot; 56 instruction following</span></div><table class="classes"><tr><th>Task type</th><th>Split</th><th>Class</th></tr><tr><td>stable sort</td><td>ID</td><td>Instruction following</td></tr><tr><td>multi object placement</td><td>ID</td><td>Instruction following</td></tr><tr><td>track object movement</td><td>ID</td><td>Instruction following</td></tr><tr><td>identify objects in region</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid number sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid avoid obstacles</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid go through block</td><td>ID</td><td>Reasoning</td></tr><tr><td>grid shortest path</td><td>ID</td><td>Reasoning</td></tr><tr><td>multiple occlusions vertical</td><td>ID</td><td>Reasoning</td></tr><tr><td>seperate object spinning</td><td>ID</td><td>Instruction following</td></tr><tr><td>chart extreme with data</td><td>ID</td><td>Instruction following</td></tr><tr><td>directed graph navigation</td><td>ID</td><td>Reasoning</td></tr><tr><td>attention shift different</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid highest cost</td><td>ID</td><td>Reasoning</td></tr><tr><td>understand scene structure</td><td>ID</td><td>Reasoning</td></tr><tr><td>key door matching</td><td>ID</td><td>Reasoning</td></tr><tr><td>predict next color</td><td>ID</td><td>Reasoning</td></tr><tr><td>select next figure increasing size sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>select next figure large small alternating sequence</td><td>ID</td><td>Reasoning</td></tr><tr><td>spot unique non repeated color</td><td>ID</td><td>Instruction following</td></tr><tr><td>identify all hollow points</td><td>ID</td><td>Instruction following</td></tr><tr><td>construct concentric ring</td><td>ID</td><td>Instruction following</td></tr><tr><td>shape outline fill</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape color then scale</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape outline then move</td><td>ID</td><td>Reasoning</td></tr><tr><td>shape scale then outline</td><td>ID</td><td>Reasoning</td></tr><tr><td>ball bounces given time</td><td>ID</td><td>Reasoning</td></tr><tr><td>color addition</td><td>ID</td><td>Reasoning</td></tr><tr><td>glass refraction</td><td>ID</td><td>Reasoning</td></tr><tr><td>mirror reflection</td><td>ID</td><td>Reasoning</td></tr><tr><td>construction blueprint</td><td>ID</td><td>Reasoning</td></tr><tr><td>domino chain branch path prediction</td><td>ID</td><td>Reasoning</td></tr><tr><td>domino chain gap analysis</td><td>ID</td><td>Reasoning</td></tr><tr><td>LEGO construction assembly</td><td>ID</td><td>Instruction following</td></tr><tr><td>ballcolor</td><td>ID</td><td>Reasoning</td></tr><tr><td>bookshelf</td><td>ID</td><td>Instruction following</td></tr><tr><td>ball eating</td><td>ID</td><td>Reasoning</td></tr><tr><td>rolling ball</td><td>ID</td><td>Instruction following</td></tr><tr><td>counting object</td><td>ID</td><td>Instruction following</td></tr><tr><td>dot to dot task</td><td>ID</td><td>Instruction following</td></tr><tr><td>grid shift</td><td>ID</td><td>Instruction following</td></tr><tr><td>light sequence</td><td>ID</td><td>Instruction following</td></tr><tr><td>majority color</td><td>ID</td><td>Instruction following</td></tr><tr><td>rotation puzzle</td><td>ID</td><td>Reasoning</td></tr><tr><td>sequence completion</td><td>ID</td><td>Reasoning</td></tr><tr><td>sliding puzzle</td><td>ID</td><td>Reasoning</td></tr><tr><td>traffic light</td><td>ID</td><td>Reasoning</td></tr><tr><td>clock</td><td>ID</td><td>Reasoning</td></tr><tr><td>rotation</td><td>ID</td><td>Instruction following</td></tr><tr><td>communicating vessels</td><td>ID</td><td>Reasoning</td></tr><tr><td>separate objects no spin</td><td>OOD</td><td>Instruction following</td></tr><tr><td>multiple keys for one door</td><td>OOD</td><td>Reasoning</td></tr><tr><td>connecting color</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select next figure small large alternating sequence</td><td>OOD</td><td>Reasoning</td></tr><tr><td>locate point in overlapping area</td><td>OOD</td><td>Instruction following</td></tr><tr><td>locate topmost unobscured figure</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify unique figure in uniform set</td><td>OOD</td><td>Instruction following</td></tr><tr><td>circle largest numerical value</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark second largest shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select longest polygon side</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify nearest to square rectangle</td><td>OOD</td><td>Instruction following</td></tr><tr><td>locate intersection of segments</td><td>OOD</td><td>Instruction following</td></tr><tr><td>arrange circles by circumference</td><td>OOD</td><td>Instruction following</td></tr><tr><td>draw midpoint perpendicular line</td><td>OOD</td><td>Instruction following</td></tr><tr><td>draw next sized shape</td><td>OOD</td><td>Reasoning</td></tr><tr><td>mark wave peaks</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify pentagons</td><td>OOD</td><td>Instruction following</td></tr><tr><td>find incorrect arrow direction</td><td>OOD</td><td>Instruction following</td></tr><tr><td>circle central dot</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify largest angle in triangle</td><td>OOD</td><td>Instruction following</td></tr><tr><td>select leftmost shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>outline innermost square</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark tangent point of circles</td><td>OOD</td><td>Instruction following</td></tr><tr><td>highlight horizontal lines</td><td>OOD</td><td>Instruction following</td></tr><tr><td>add borders to unbordered shapes</td><td>OOD</td><td>Instruction following</td></tr><tr><td>identify chinese character</td><td>OOD</td><td>Instruction following</td></tr><tr><td>mark asymmetrical shape</td><td>OOD</td><td>Instruction following</td></tr><tr><td>color triple intersection red</td><td>OOD</td><td>Instruction following</td></tr><tr><td>high density liquid</td><td>OOD</td><td>Reasoning</td></tr><tr><td>pigment color mixing subtractive</td><td>OOD</td><td>Reasoning</td></tr><tr><td>symbol deletion</td><td>OOD</td><td>Instruction following</td></tr><tr><td>2d geometric transformation</td><td>OOD</td><td>Instruction following</td></tr><tr><td>shape scaling</td><td>OOD</td><td>Reasoning</td></tr><tr><td>shape color then move</td><td>OOD</td><td>Reasoning</td></tr><tr><td>construction stack</td><td>OOD</td><td>Reasoning</td></tr><tr><td>move 2 object to 2 target</td><td>OOD</td><td>Instruction following</td></tr><tr><td>maze</td><td>OOD</td><td>Reasoning</td></tr><tr><td>object subtraction</td><td>OOD</td><td>Reasoning</td></tr><tr><td>shape sorter</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symmetry completion</td><td>OOD</td><td>Instruction following</td></tr><tr><td>control panel</td><td>OOD</td><td>Instruction following</td></tr><tr><td>raven</td><td>OOD</td><td>Reasoning</td></tr><tr><td>symbol delete</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol insert</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol substitute</td><td>OOD</td><td>Instruction following</td></tr><tr><td>symbol edit</td><td>OOD</td><td>Instruction following</td></tr><tr><td>gravity physics</td><td>OOD</td><td>Reasoning</td></tr><tr><td>animal matching</td><td>OOD</td><td>Instruction following</td></tr><tr><td>animal size sorting</td><td>OOD</td><td>Instruction following</td></tr><tr><td>2d object rotation</td><td>OOD</td><td>Reasoning</td></tr></table></div>
+        </div>
       </div>
     </details>
   </div>
 </section>
 
-<section class="alt" id="why">
-  <div class="container">
-    <h2>Why video reasoning can generalize</h2>
-    <p>Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K abstract-reasoning clips only. No perception, robot, or simulation data was used. The reasoning-tuned model differs from the base model along three competences: <b>instruction following</b> (executing the operation the prompt states), <b>goal completion</b> (carrying the action through to the specified target state), and <b>scene stability</b> (keeping content off the task target fixed). General generation quality is unaffected: on VBench, the mean of nine I2V quality dimensions moves by at most 0.2 points on either backbone.</p>
-    <div class="cases">
-      <div class="case">
-        <div class="case-head"><span class="chip">Perception</span> <b>Edge detection.</b> <i>&ldquo;Edges and boundaries gradually sharpen into black outlines while all textures and colors fade away; final frame strictly binary black and white.&rdquo;</i></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_edge_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_edge_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+<!-- ============================================================ why -->
+<section id="why" class="soft">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">05 &middot; Why it works</div>
+      <h2>Why video reasoning can generalize</h2>
+      <p class="lead">Base model vs. the same backbone (Wan2.2-I2V-A14B) after LoRA fine-tuning on 50K abstract-reasoning clips only; no perception, robot, or simulation data was used. The reasoning-tuned model differs along three competences, while general generation quality is unaffected (the VBench mean moves by at most 0.2 points).</p>
+    </div>
+    <div class="competences reveal">
+      <div><b>Instruction following</b><span>executing the operation the prompt states</span></div>
+      <div><b>Goal completion</b><span>carrying the action through to the target state</span></div>
+      <div><b>Scene stability</b><span>keeping content off the task target fixed</span></div>
+    </div>
+
+    <div class="grid2 cases">
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Perception</span><h4>Edge detection</h4><p>&ldquo;Edges and boundaries gradually sharpen into black outlines while all textures and colors fade away; final frame strictly binary black and white.&rdquo;</p></div>
+        <div class="vs"><figure><video src="static/videos/cases/perception_edge_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/perception_edge_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
-      <div class="case">
-        <div class="case-head"><span class="chip">Perception</span> <b>Instance segmentation.</b> <i>&ldquo;The person gradually turns solid magenta while the background stays unchanged.&rdquo;</i></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/perception_seg_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/perception_seg_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Perception</span><h4>Instance segmentation</h4><p>&ldquo;The person gradually turns solid magenta while the background stays unchanged.&rdquo;</p></div>
+        <div class="vs"><figure><video src="static/videos/cases/perception_seg_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/perception_seg_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
-      <div class="case">
-        <div class="case-head"><span class="chip">Embodied</span> <b>Press the button to turn the lamp off.</b> <i>&ldquo;The robotic gripper presses the button on the blue desk lamp to turn it off.&rdquo;</i></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_lamp_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_lamp_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Embodiment</span><h4>Press the button to turn the lamp off</h4><p>&ldquo;The robotic gripper presses the button on the blue desk lamp to turn it off.&rdquo;</p></div>
+        <div class="vs"><figure><video src="static/videos/cases/embodied_lamp_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/embodied_lamp_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
-      <div class="case">
-        <div class="case-head"><span class="chip">Embodied</span> <b>Place the cup on the saucer.</b> <i>&ldquo;The robotic gripper picks up the cup and places it on the saucer.&rdquo;</i></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/embodied_cup_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/embodied_cup_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Embodiment</span><h4>Place the cup on the saucer</h4><p>&ldquo;The robotic gripper picks up the cup and places it on the saucer.&rdquo;</p></div>
+        <div class="vs"><figure><video src="static/videos/cases/embodied_cup_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/embodied_cup_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
-      <div class="case">
-        <div class="case-head"><span class="chip">Simulation</span> <b>Modern kitchen.</b> <i>&ldquo;The Modern Kitchen: a minimalist dining table and chairs, sleek cabinetry in the background.&rdquo;</i> <span class="cam">Camera: move left</span></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_kitchen_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_kitchen_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Simulation</span><h4>Modern kitchen</h4><p>&ldquo;The Modern Kitchen: a minimalist dining table and chairs, sleek cabinetry in the background.&rdquo; <span class="cam">camera: move left</span></p></div>
+        <div class="vs"><figure><video src="static/videos/cases/simulation_kitchen_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/simulation_kitchen_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
-      <div class="case">
-        <div class="case-head"><span class="chip">Simulation</span> <b>Hot-air balloon festival.</b> <i>&ldquo;Hot-air balloons ascend gracefully above the rocky landscape at sunrise.&rdquo;</i> <span class="cam">Camera: move left</span></div>
-        <div class="pair">
-          <div class="side base"><div class="vlabel">Base</div><video src="static/videos/cases/simulation_balloons_base.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-          <div class="side ours"><div class="vlabel">Reasoning FT</div><video src="static/videos/cases/simulation_balloons_reason.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-        </div>
+      <div class="card case reveal">
+        <div class="case-head"><span class="chip">Simulation</span><h4>Hot-air balloon festival</h4><p>&ldquo;Hot-air balloons ascend gracefully above the rocky landscape at sunrise.&rdquo; <span class="cam">camera: move left</span></p></div>
+        <div class="vs"><figure><video src="static/videos/cases/simulation_balloons_base.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Base</figcaption></figure><figure class="ours"><video src="static/videos/cases/simulation_balloons_reason.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Reasoning FT</figcaption></figure></div>
       </div>
     </div>
-    <details>
-      <summary>Show the annotated case figures (Figures 6 and 13)</summary>
-      <figure><img src="static/figures/cases_main.jpg" alt="Qualitative cases, main text"></figure>
-      <figure><img src="static/figures/cases_appendix.jpg" alt="Qualitative cases, appendix"></figure>
+
+    <details class="more">
+      <summary>Annotated case figures (Figures 6 and 13 of the paper)</summary>
+      <div class="more-body">
+        <img src="static/figures/cases_main.jpg" alt="Qualitative cases, main text" loading="lazy">
+        <img src="static/figures/cases_appendix.jpg" alt="Qualitative cases, appendix" loading="lazy" class="narrow">
+      </div>
     </details>
   </div>
 </section>
 
+<!-- ============================================================ reasongraft -->
 <section id="graft">
-  <div class="container">
-    <h2>ReasonGraft</h2>
-    <p>A single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates, &Delta;W = &lambda;&middot;&Delta;W<sub>reason</sub> + (1&minus;&lambda;)&middot;&Delta;W<sub>in-dom</sub>. One ratio, &lambda; = 0.3 (3:7), is at or near the maximum in every column, and at that ratio ReasonGraft exceeds both endpoints on all three domains. Dedicated LoRA-merging methods applied to the same two adapters match the plain weighted sum to within one point, and mixing the two corpora 3:7 into a single LoRA under the same budget does not recover the gain.</p>
-    <table>
-      <tr><th>Model (Wan2.2)</th><th>Perception</th><th>Embodied</th><th>Simulation</th></tr>
-      <tr><td>Reasoning FT</td><td>46.2</td><td><u>49.1</u></td><td>68.6</td></tr>
-      <tr><td>In-domain FT</td><td>78.7</td><td>48.8</td><td>69.4</td></tr>
-      <tr><td>ReasonGraft (7:3)</td><td>72.9</td><td>48.7</td><td><u>69.7</u></td></tr>
-      <tr><td>ReasonGraft (5:5)</td><td>77.5</td><td><u>52.1</u></td><td><u>70.0</u></td></tr>
-      <tr class="ours"><td>ReasonGraft (3:7)</td><td><u>78.9</u></td><td><u>52.3</u></td><td><u>69.7</u></td></tr>
-      <tr><td>LoRA-LEGO</td><td>78.4</td><td><u>52.7</u></td><td><u>70.1</u></td></tr>
-      <tr><td>RobustMerge</td><td>78.5</td><td><u>51.3</u></td><td><u>70.4</u></td></tr>
-      <tr><td>Mixed-data FT (3:7)</td><td>78.3</td><td>40.9</td><td><u>69.5</u></td></tr>
-    </table>
-    <p class="tabnote">Table 3 of the paper. Ratios are reasoning : in-domain; simulation uses the calibrated score. Underlined cells exceed in-domain fine-tuning.</p>
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">06 &middot; Recipe</div>
+      <h2>ReasonGraft</h2>
+      <p class="lead">A single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates. One ratio, 3:7, is at or near the best in every domain, and at that ratio ReasonGraft exceeds both endpoints on all three application domains, with no additional training.</p>
+    </div>
+
+    <div class="formula reveal">
+      &Delta;W = &lambda;&thinsp;&middot;&thinsp;&Delta;W<sub>reason</sub> + (1&minus;&lambda;)&thinsp;&middot;&thinsp;&Delta;W<sub>in-domain</sub>
+      <small>&lambda; = 0.3, i.e. reasoning : in-domain = 3 : 7</small>
+    </div>
+
+    <div class="card table-card reveal">
+      <table class="results" id="graft-table">
+        <thead><tr><th>Model (Wan2.2)</th><th>Perception</th><th>Embodiment</th><th>Simulation</th></tr></thead>
+        <tbody>
+          <tr><td>Reasoning FT</td><td>46.2</td><td class="up">49.1</td><td>68.6</td></tr>
+          <tr class="ref"><td>In-domain FT</td><td>78.7</td><td>48.8</td><td>69.4</td></tr>
+          <tr class="group"><td colspan="4">Weight-space blends (reasoning : in-domain)</td></tr>
+          <tr><td>ReasonGraft 7:3</td><td>72.9</td><td>48.7</td><td class="up">69.7</td></tr>
+          <tr><td>ReasonGraft 5:5</td><td>77.5</td><td class="up">52.1</td><td class="up">70.0</td></tr>
+          <tr class="ours"><td>ReasonGraft 3:7</td><td class="up">78.9</td><td class="up">52.3</td><td class="up">69.7</td></tr>
+          <tr class="group"><td colspan="4">Alternatives on the same two adapters or corpora</td></tr>
+          <tr><td>LoRA-LEGO</td><td>78.4</td><td class="up">52.7</td><td class="up">70.1</td></tr>
+          <tr><td>RobustMerge</td><td>78.5</td><td class="up">51.3</td><td class="up">70.4</td></tr>
+          <tr><td>Mixed-data FT 3:7</td><td>78.3</td><td>40.9</td><td class="up">69.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Table 3 of the paper. Simulation uses the calibrated score; <span class="up-key">highlighted</span> cells exceed in-domain fine-tuning. Dedicated LoRA-merging methods match the plain weighted sum to within one point, and mixing the two corpora 3:7 into a single LoRA under the same budget does not recover the gain.</p>
   </div>
 </section>
 
-<section class="alt" id="bibtex">
-  <div class="container">
-    <h2>BibTeX</h2>
-    <div class="bib-wrap">
-      <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
+<!-- ============================================================ bibtex -->
+<section id="bibtex" class="soft">
+  <div class="wrap narrow">
+    <div class="head reveal">
+      <div class="eyebrow">Citation</div>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib reveal">
+      <button class="copy" type="button" data-copy="#bib">Copy</button>
 <pre id="bib">@article{qiu2026xvreason,
   title   = {Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation},
-  author  = {Qiu, Zongyang and Li, Yijiang and Chen, Xingbei and Yu, Qian and Liu, Tian and Vasconcelos, Nuno},
+  author  = {Qiu, Zongyang and Chen, Xingbei and Kokate, Kuntal and Yu, Qian and Liu, Tian and
+             Yang, Mengyue and Yin, Zhenfei and Torr, Philip and Vasconcelos, Nuno and
+             Ammanabrolu, Prithviraj and Li, Yijiang},
   journal = {arXiv preprint},
   year    = {2026}
 }</pre>
@@ -620,26 +746,15 @@
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="container">
-    &copy; 2026 XVReason authors.
-    <!-- contact hidden until final: <a href="mailto:zqiuap@connect.hkust-gz.edu.cn">zqiuap@connect.hkust-gz.edu.cn</a> -->
+  <div class="wrap foot">
+    <span>&copy; 2026 XVReason authors</span>
+    <span><a href="https://github.com/Zane-ZYQiu/xvreason" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/collections/Zane-QIU/xvreason-models-6a92baa324390954fedde999" target="_blank" rel="noopener">Hugging Face</a> &middot; <a href="#top">Back to top</a></span>
   </div>
 </footer>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  // Figure 3 is a fixed 1100x412 layout; scale it to the column width
-  var wrap = document.querySelector(".fig3-wrap"), fig = document.querySelector(".fig3");
-  function fit() { var k = Math.min(1, wrap.clientWidth / 1100); fig.style.transform = "scale(" + k + ")"; wrap.style.height = (412 * k) + "px"; }
-  if (wrap) { fit(); window.addEventListener("resize", fit); }
-  var vids = document.querySelectorAll("video[autoplay]");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      if (e.isIntersecting) { e.target.play().catch(function(){}); } else { e.target.pause(); } }); }, { rootMargin: "200px" });
-    vids.forEach(function (v) { io.observe(v); });
-  }
-});
-</script>
+<script src="static/js/main.js?v=ffa3cdac"></script>
 </body>
 </html>
