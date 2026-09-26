@@ -120,8 +120,6 @@ scenes ([`code/visual_shift/blender/`](code/visual_shift/blender/README.md)).
 |:---:|:---:|:---:|
 | **Maze (VIPER)** | **Raven matrix (Gen-ViRe)** | **Shape reflection (VideoThinkBench)** |
 | <img src="assets/shift/edit_1_original.jpg" width="130"> <img src="assets/shift/edit_1_edited.jpg" width="130"> | <img src="assets/shift/edit_2_original.jpg" width="130"> <img src="assets/shift/edit_2_edited.jpg" width="130"> | <img src="assets/shift/edit_3_original.jpg" width="130"> <img src="assets/shift/edit_3_edited.jpg" width="130"> |
-| **Shape fitting (V-ReasonBench)** | **Chess (VIPER)** | **Object moving (VIPER)** |
-| <img src="assets/shift/edit_4_original.jpg" width="130"> <img src="assets/shift/edit_4_edited.jpg" width="130"> | <img src="assets/shift/edit_5_original.jpg" width="130"> <img src="assets/shift/edit_5_edited.jpg" width="130"> | <img src="assets/shift/edit_6_original.jpg" width="130"> <img src="assets/shift/edit_6_edited.jpg" width="130"> |
 
 </details>
 
@@ -132,8 +130,6 @@ scenes ([`code/visual_shift/blender/`](code/visual_shift/blender/README.md)).
 |:---:|:---:|:---:|
 | **Clock** | **Maze** | **Cube assembly** |
 | <img src="assets/shift/blender_1_original.gif" width="130"> <img src="assets/shift/blender_1_rerendered.gif" width="130"> | <img src="assets/shift/blender_2_original.gif" width="130"> <img src="assets/shift/blender_2_rerendered.gif" width="130"> | <img src="assets/shift/blender_3_original.gif" width="130"> <img src="assets/shift/blender_3_rerendered.gif" width="130"> |
-| **Block stacking** | **Sorting** | **Ball bouncing** |
-| <img src="assets/shift/blender_4_original.gif" width="130"> <img src="assets/shift/blender_4_rerendered.gif" width="130"> | <img src="assets/shift/blender_5_original.gif" width="130"> <img src="assets/shift/blender_5_rerendered.gif" width="130"> | <img src="assets/shift/blender_6_original.gif" width="130"> <img src="assets/shift/blender_6_rerendered.gif" width="130"> |
 
 </details>
 
