@@ -230,7 +230,7 @@ data/vbvr_task_types/     reasoning / instruction-following labels of the VBVR t
 
 ## License
 
-Code is released under Apache-2.0. The adapters are for research use: their training data includes
+Code is released under the [Apache-2.0 license](LICENSE). The adapters are for research use: their training data includes
 NonCommercial-licensed material (COCO images, SpatialVID-HQ clips), and we do not grant commercial
 rights over what that data contributed. The Wan2.2 adapters follow the base model's Apache-2.0
 license; the LTX-2.3 adapters are Derivative Works under the LTX-2 Community License, which each
