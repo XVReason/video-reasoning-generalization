@@ -132,14 +132,15 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .subhead { margin-top: 0.4rem; }
 .vgrid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 0.9rem; margin: 0.8rem 0 1.2rem; }
 .sample p, .side p { font-size: 0.86rem; line-height: 1.35; margin: 0.4rem 0 0; color: var(--ink-soft); }
-.cases { display: flex; flex-direction: column; gap: 1.4rem; margin: 1rem 0 0.6rem; }
-.case-head { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.2rem; margin: 1rem 0 0.6rem; }
+.case { display: flex; flex-direction: column; }
+.case-head { flex-grow: 1; font-size: 0.88rem; line-height: 1.4; margin-bottom: 0.5rem; }
 .case-head .chip { display: inline-block; background: #1c1c1e; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; margin-right: 0.3rem; vertical-align: 1px; }
 .case-head .cam { color: var(--ink-soft); font-size: 0.85rem; margin-left: 0.4rem; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .side.base .vlabel { color: #c0392b; }
 .side.ours .vlabel { color: #2e7d4f; }
-@media (max-width: 720px) { .vgrid4 { grid-template-columns: 1fr 1fr; } .pair { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .vgrid4 { grid-template-columns: 1fr 1fr; } .cases { grid-template-columns: 1fr; } }
 
 /* supplementary additions */
 .anon { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0.4rem; }
