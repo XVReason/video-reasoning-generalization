@@ -9,10 +9,10 @@ judging the same thing. The script writes, per family, both profiles and their
 rank agreement.
 
 Example:
-    uv run python scripts/eval/natural_evalkit_crosscheck.py \\
-        --evalkit /path/to/VBVR-EvalKit --abstract-root outputs/bench500/vbvr-bench \\
-        --natural-rows outputs/natural-eval/battery-v1/battery_rows.jsonl \\
-        --out outputs/natural-eval/crosscheck --workers 8
+    python natural_evalkit_crosscheck.py \\
+        --evalkit /path/to/VBVR-EvalKit --abstract-root data/VBVR-Bench-Data \\
+        --natural-rows results/battery-v1/battery_rows.jsonl \\
+        --out results/crosscheck --workers 8
 """
 
 from __future__ import annotations

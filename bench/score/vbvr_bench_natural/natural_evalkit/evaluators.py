@@ -23,7 +23,9 @@ from .specs import FAMILY_SPECS, family_weights
 from .video import MAX_FRAMES, load_image, read_frames, resample_indices
 
 _REFERENCE_CACHE: "OrderedDict[str, Reference]" = OrderedDict()
-_REFERENCE_CACHE_SIZE = 64
+_REFERENCE_CACHE_SIZE = 8
+"""Items are scored one after another (battery controls, runner videos), so a few suffice;
+each reference holds ~20 MB, and 64 of them per worker would not fit a 22-worker Job."""
 
 
 def cached_reference(
@@ -38,6 +40,13 @@ def cached_reference(
         if len(_REFERENCE_CACHE) > _REFERENCE_CACHE_SIZE:
             _REFERENCE_CACHE.popitem(last=False)
     return ref
+
+
+def prime_reference(gt_video_path: str, dynamic: Optional[bool], ref: Reference) -> None:
+    """Put an already-built reference in the cache (the battery builds one per item)."""
+    _REFERENCE_CACHE[f"{gt_video_path}|{dynamic}"] = ref
+    while len(_REFERENCE_CACHE) > _REFERENCE_CACHE_SIZE:
+        _REFERENCE_CACHE.popitem(last=False)
 
 
 def clear_reference_cache() -> None:

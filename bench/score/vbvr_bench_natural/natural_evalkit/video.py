@@ -65,11 +65,19 @@ def to_work(frame: np.ndarray, size: int = WORK_SIZE) -> np.ndarray:
     return cv2.resize(frame, (size, size), interpolation=interp)
 
 
-def to_lab(frame_bgr: np.ndarray, blur: int = 3) -> np.ndarray:
+LAB_BLUR = 7
+"""Gaussian pre-smoothing kernel (working pixels) applied before Lab conversion. Measured
+on 28 families (``natural_evalkit_smoothing_probe.py``): 3 -> 7 raised the
+families whose blur/noise/exposure/re-encode nuisances stay within 0.10 from 10 to 21,
+with every half-width-displacement and gross-negative margin unchanged."""
+
+
+def to_lab(frame_bgr: np.ndarray, blur: int = LAB_BLUR) -> np.ndarray:
     """Convert a BGR uint8 frame to a float32 Lab image on OpenCV's 0-255 scale.
 
-    A light blur removes codec ringing and Cycles sampling noise before any
-    per-pixel difference is taken.
+    A Gaussian blur (:data:`LAB_BLUR`) removes codec ringing, Cycles sampling noise and
+    the sub-pixel softness a generator adds before any per-pixel difference is taken;
+    the ground truth and the candidate go through the same smoothing.
     """
     if blur and blur > 1:
         frame_bgr = cv2.GaussianBlur(frame_bgr, (blur, blur), 0)
@@ -77,37 +85,64 @@ def to_lab(frame_bgr: np.ndarray, blur: int = 3) -> np.ndarray:
     return lab
 
 
+MIN_MAD = 4.0
+"""Below this spread (OpenCV Lab units) a channel's MAD is quantisation, not contrast, and
+only an offset is fitted. Low-chroma scenes have a/b MADs of 0-2; a gain fitted from their
+ratio sat on the 0.8/1.25 clip and recoloured every saturated pixel of the frame (the GT
+scored against itself then showed change outside the task zone: O-55 identity 0.31)."""
+
+
+def _static_selection(shape: tuple, mask: Optional[np.ndarray]) -> np.ndarray:
+    if mask is not None and mask.sum() > 64:
+        return mask[::2, ::2]
+    return np.ones(shape[:2], dtype=bool)[::2, ::2]
+
+
+def channel_stats(lab: np.ndarray, mask: Optional[np.ndarray] = None) -> np.ndarray:
+    """Per-channel ``(median, MAD)`` of a Lab frame where ``mask`` holds (shape ``(3, 2)``)."""
+    sel = _static_selection(lab.shape, mask)
+    out = np.zeros((3, 2), dtype=np.float32)
+    for c in range(3):
+        vals = lab[::2, ::2, c][sel]
+        med = float(np.median(vals))
+        out[c] = (med, float(np.median(np.abs(vals - med))))
+    return out
+
+
 def align_luminance(
-    lab: np.ndarray, ref: np.ndarray, mask: Optional[np.ndarray] = None
+    lab: np.ndarray,
+    ref: Optional[np.ndarray] = None,
+    mask: Optional[np.ndarray] = None,
+    ref_stats: Optional[np.ndarray] = None,
 ) -> np.ndarray:
-    """Match each Lab channel's median and spread to a reference frame.
+    """Match each Lab channel's median (and, where it is measurable, spread) to a reference.
 
     Generated videos drift in exposure and colour rendering. A robust per-channel
     affine map (median / MAD, gain clipped to 0.8-1.25) fitted where the task is
     known to leave the frame alone (``mask``) removes that nuisance, so a
     brightness or saturation change is not mistaken for a task change. This is
     the "relative, calibrated colour" rule: nothing absolute, everything against
-    the item's own render. An already-aligned frame is returned untouched.
+    the item's own render. The reference must be the ground-truth frame at the
+    same point in time (``ref``, or its :func:`channel_stats` as ``ref_stats``):
+    a scene whose lighting legitimately changes would otherwise be re-lit toward
+    its first frame. A channel whose spread is under :data:`MIN_MAD` gets an
+    offset only. An already-aligned frame is returned untouched.
     """
+    if ref_stats is None:
+        if ref is None:
+            raise ValueError("align_luminance needs ref or ref_stats")
+        ref_stats = channel_stats(ref, mask)
+    src_stats = channel_stats(lab, mask)
     out = lab.copy()
-    if mask is not None and mask.sum() > 64:
-        sel = mask
-    else:
-        sel = np.ones(lab.shape[:2], dtype=bool)
-    sel = sel[::2, ::2]
     for c in range(3):
-        src = lab[..., c]
-        dst = ref[..., c]
-        s_vals = src[::2, ::2][sel]
-        d_vals = dst[::2, ::2][sel]
-        s_med = float(np.median(s_vals))
-        d_med = float(np.median(d_vals))
-        s_mad = float(np.median(np.abs(s_vals - s_med))) + 1e-3
-        d_mad = float(np.median(np.abs(d_vals - d_med))) + 1e-3
-        gain = float(np.clip(d_mad / s_mad, 0.8, 1.25))
+        s_med, s_mad = float(src_stats[c, 0]), float(src_stats[c, 1])
+        d_med, d_mad = float(ref_stats[c, 0]), float(ref_stats[c, 1])
+        gain = 1.0
+        if s_mad >= MIN_MAD and d_mad >= MIN_MAD:
+            gain = float(np.clip(d_mad / s_mad, 0.8, 1.25))
         if abs(gain - 1.0) < 0.02 and abs(d_med - s_med) < 0.5:
             continue
-        out[..., c] = (src - s_med) * gain + d_med
+        out[..., c] = (lab[..., c] - s_med) * gain + d_med
     return out
 
 

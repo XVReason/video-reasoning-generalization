@@ -31,6 +31,7 @@ import cv2
 import numpy as np
 
 from .controls import (
+    CAMERA_NUISANCES,
     CONTROL_ORDER,
     NUISANCES,
     PROCESS_NEGATIVES,
@@ -38,7 +39,7 @@ from .controls import (
     make_controls,
 )
 from .dataset import NaturalBench, NaturalItem
-from .evaluators import evaluator_kind, get_evaluator
+from .evaluators import evaluator_kind, get_evaluator, prime_reference
 from .measures import Reference, build_reference, progress_in
 from .specs import family_weights, split_of
 from .video import align_luminance, read_frames, to_lab, to_work
@@ -115,17 +116,32 @@ def _sibling(
         last = _last_frame(other.video_path)
         if last is None:
             continue
-        lab = align_luminance(to_lab(to_work(last)), ref.first_lab, ref.static_mask)
-        arrival = progress_in(lab, ref.first_lab, ref.last_lab, ref.arrival_zone)
+        lab = to_lab(to_work(last))
+        if ref.static_stats is not None:
+            lab = align_luminance(lab, mask=ref.static_mask, ref_stats=ref.static_stats[-1])
+        else:
+            lab = align_luminance(lab, ref.last_lab, ref.static_mask)
+        arrival = progress_in(
+            lab, ref.first_lab, ref.last_lab, ref.arrival_zone, weight=ref.gt_change
+        )
         if arrival < best_arrival:
             best, best_arrival = other, arrival
     return best, best_arrival
 
 
 def battery_for_item(
-    bench_args: Dict[str, str], family: str, sample: str, seed: int = 20260924
+    bench_args: Dict[str, str],
+    family: str,
+    sample: str,
+    seed: int = 20260924,
+    extra: Sequence[str] = (),
+    only: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, object]]:
-    """Score every control of one item. Runs in a worker process."""
+    """Score every control of one item. Runs in a worker process.
+
+    ``extra`` and ``only`` are passed to :func:`make_controls` (optional control
+    groups, and a name filter for a partial battery).
+    """
     cv2.setNumThreads(1)  # one OpenCV thread per worker: eight workers already fill the cores
     bench = NaturalBench(**bench_args)
     item = bench.get(family, sample)
@@ -141,15 +157,19 @@ def battery_for_item(
             }
         ]
     ref = build_reference(gt, dynamic=item.is_dynamic())
-    sibling, sibling_arrival = _sibling(bench, item, ref)
+    needs_sibling = only is None or any(str(c).startswith("wrong_") for c in only)
+    sibling, sibling_arrival = _sibling(bench, item, ref) if needs_sibling else (None, 2.0)
     other = read_frames(sibling.video_path) if sibling else None
-    controls = make_controls(gt, ref, other, seed=seed)
+    controls = make_controls(gt, ref, other, seed=seed, extra=extra, only=only)
     for ctl in controls:
         if ctl.name.startswith("wrong_"):
             ctl.params["sibling_arrival"] = float(sibling_arrival)
             ctl.params["valid"] = bool(sibling_arrival < DEGENERATE_SIBLING)
     evaluator = get_evaluator(family)
     info = item.eval_info()
+    # the evaluator would otherwise build the same reference a second time
+    dyn = info.get("dynamic")
+    prime_reference(str(info["gt_video_path"]), None if dyn is None else bool(dyn), ref)
     rows: List[Dict[str, object]] = []
     for ctl in controls:
         result = evaluator.score_frames(ctl.frames, gt, info)
@@ -191,6 +211,8 @@ def run_battery(
     workers: int = 4,
     out_path: Optional[str] = None,
     seed: int = 20260924,
+    extra: Sequence[str] = (),
+    only: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, object]]:
     """Run the battery over the selected items and return all rows (also written as JSONL)."""
     items = bench.items(families)
@@ -218,7 +240,9 @@ def run_battery(
     try:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             futures = {
-                pool.submit(battery_for_item, bench_args, it.family, it.sample, seed): it
+                pool.submit(
+                    battery_for_item, bench_args, it.family, it.sample, seed, tuple(extra), only
+                ): it
                 for it in todo
             }
             for n, fut in enumerate(as_completed(futures), 1):
@@ -267,6 +291,9 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
     by_fam: Dict[str, Dict[str, List[float]]] = {}
     errors: Dict[str, int] = {}
     degenerate: Dict[str, int] = {}
+    invalid_shift: Dict[str, int] = {}
+    invalid_nuisance: Dict[str, int] = {}
+    partial_gt: Dict[str, Dict[str, List[float]]] = {}
     unmeasurable: Dict[str, set] = {}
     zone_fracs: Dict[str, List[float]] = {}
     meta: Dict[str, Dict[str, object]] = {}
@@ -284,7 +311,19 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
         if str(row["control"]).startswith("wrong_") and params.get("valid") is False:
             degenerate[fam] = degenerate.get(fam, 0) + 1
             continue
+        if str(row["control"]).startswith("shifted_") and params.get("valid") is False:
+            # the displacement could not move the answer off itself inside the frame
+            invalid_shift[fam] = invalid_shift.get(fam, 0) + 1
+            continue
+        if str(row["control"]) in NUISANCES and params.get("valid") is False:
+            # the edit itself erased the answer (answer_retained < RETAINED_MIN)
+            invalid_nuisance[fam] = invalid_nuisance.get(fam, 0) + 1
+            continue
         by_fam.setdefault(fam, {}).setdefault(str(row["control"]), []).append(float(row["score"]))
+        if str(row["control"]).startswith("partial_") and "gt_progress" in params:
+            partial_gt.setdefault(fam, {}).setdefault(str(row["control"]), []).append(
+                float(params["gt_progress"])
+            )
         if row["control"] == "identity" and row.get("zone_frac") is not None:
             zone_fracs.setdefault(fam, []).append(float(row["zone_frac"]))
         meta.setdefault(
@@ -302,6 +341,7 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
         means = {c: float(np.mean(v)) for c, v in ctl_scores.items()}
         ceiling = means.get("identity", 0.0)
         nuis = {c: means[c] for c in NUISANCES if c in means}
+        cam = {c: means[c] for c in CAMERA_NUISANCES if c in means}
         # when the answer's footprint covers most of the frame, a displaced patch cannot
         # leave it, so the displacement controls do not apply to that family
         zone_frac = float(np.mean(zone_fracs.get(fam, [0.0])))
@@ -314,6 +354,14 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
         area = auroc(pos_scores, neg_scores)
         shifted_two = means.get("shifted_two") if shift_applies else None
         shifted_half = subtle.get("shifted_half")
+        gtp = {c: float(np.mean(v)) for c, v in partial_gt.get(fam, {}).items()}
+        partial_applies = not (
+            len(gtp) == 3
+            and (
+                gtp["partial_25"] > gtp["partial_50"] + PARTIAL_TOL
+                or gtp["partial_50"] > gtp["partial_75"] + PARTIAL_TOL
+            )
+        )
         w_process = w["process"]
         proc_neg = {c: means[c] for c in PROCESS_NEGATIVES if c in means}
         # a shuffled clip often still ends on the answer (the change happens early and
@@ -331,17 +379,20 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
             "gross_negatives": bool(gross)
             and max(gross.values()) <= ceiling - GROSS_LOSS * w_final,
             # a half-width displacement must register, and less than a two-width one
+            # (not applicable when no valid displacement could be built for the family)
             "subtle_negative": (
                 not shift_applies
+                or (shifted_half is None and shifted_two is None)
                 or (
                     shifted_half is not None
-                    and shifted_two is not None
                     and shifted_half <= ceiling - SUBTLE_MIN_DROP
-                    and shifted_half >= shifted_two - 0.02
+                    and (shifted_two is None or shifted_half >= shifted_two - 0.02)
                 )
             ),
             "process_negative": process_ok,
-            "partial_monotone": (
+            # (not applicable when the GT's own progress at the three cuts is not in order)
+            "partial_monotone": not partial_applies
+            or (
                 all(c in means for c in ("partial_25", "partial_50", "partial_75"))
                 and means["partial_25"] <= means["partial_50"] + PARTIAL_TOL
                 and means["partial_50"] <= means["partial_75"] + PARTIAL_TOL
@@ -364,7 +415,9 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
             "weights": w,
             "n_items": len(ctl_scores.get("identity", [])),
             "ceiling": ceiling,
-            "means": {c: means[c] for c in CONTROL_ORDER if c in means},
+            "means": {c: means[c] for c in [*CONTROL_ORDER, *CAMERA_NUISANCES] if c in means},
+            "camera_min": min(cam.values()) if cam else None,
+            "camera_worst": min(cam, key=cam.get) if cam else None,
             "nuisance_min": min(nuis.values()) if nuis else None,
             "gross_max": max(gross.values()) if gross else None,
             "gross_max_control": worst_gross,
@@ -378,13 +431,17 @@ def summarise(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
             "verdict": verdict,
             "errors": errors.get(fam, 0),
             "degenerate_wrong_instance_rows": degenerate.get(fam, 0),
+            "invalid_shift_rows": invalid_shift.get(fam, 0),
+            "invalid_nuisance_rows": invalid_nuisance.get(fam, 0),
+            "partial_controls_apply": partial_applies,
+            "gt_progress_at_partial_cuts": gtp,
             "unmeasurable_samples": sorted(unmeasurable.get(fam, set())),
         }
     verdict_counts: Dict[str, int] = {}
     for f in families.values():
         verdict_counts[str(f["verdict"])] = verdict_counts.get(str(f["verdict"]), 0) + 1
     control_means: Dict[str, float] = {}
-    for c in CONTROL_ORDER:
+    for c in [*CONTROL_ORDER, *CAMERA_NUISANCES]:
         vals = [f["means"][c] for f in families.values() if c in f["means"]]
         if vals:
             control_means[c] = float(np.mean(vals))
@@ -424,6 +481,8 @@ def write_report(summary: Dict[str, object], path: str) -> None:
         "reversed",
         "frozen",
     ]
+    cm = summary["control_means_over_families"]
+    cols += [c for c in CAMERA_NUISANCES if c in cm]
     short = {
         "identity": "id",
         "reencode": "jpg",
@@ -444,6 +503,10 @@ def write_report(summary: Dict[str, object], path: str) -> None:
         "shuffled": "shuf",
         "reversed": "rev",
         "frozen": "froz",
+        "camera_drift": "drift",
+        "camera_zoom": "zoom",
+        "camera_shake": "shake",
+        "flicker": "flick",
     }
     lines = ["# Natural EvalKit validation battery", ""]
     lines.append(
@@ -456,7 +519,6 @@ def write_report(summary: Dict[str, object], path: str) -> None:
     lines.append("")
     lines.append("| " + " | ".join(short[c] for c in cols) + " |")
     lines.append("|" + "---|" * len(cols))
-    cm = summary["control_means_over_families"]
     lines.append("| " + " | ".join(f"{cm.get(c, float('nan')):.2f}" for c in cols) + " |")
     lines.append("")
     lines.append(

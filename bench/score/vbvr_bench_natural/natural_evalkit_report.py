@@ -1,9 +1,9 @@
 """Condense the battery and cross-check summaries into the tables used in the write-up.
 
 Example:
-    uv run python scripts/eval/natural_evalkit_report.py \\
-        --battery outputs/natural-eval/battery-v1/battery_summary.json \\
-        --crosscheck outputs/natural-eval/crosscheck-v1/crosscheck_summary.json
+    python natural_evalkit_report.py \\
+        --battery results/battery-v1/battery_summary.json \\
+        --crosscheck results/crosscheck-v1/crosscheck_summary.json
 """
 
 from __future__ import annotations

@@ -1,11 +1,10 @@
 """Run the natural EvalKit validation battery and write its report.
 
 Example:
-    uv run python scripts/eval/natural_evalkit_battery.py \\
-        --bench outputs/natural-eval/hf-8fe736e \\
-        --state-root outputs/selected-renders-20260921/input \\
-        --abstract-root outputs/bench500/vbvr-bench \\
-        --out outputs/natural-eval/battery --workers 8
+    python natural_evalkit_battery.py \\
+        --bench data/XVReason-VisualShift/vbvr_bench_natural \\
+        --abstract-root data/VBVR-Bench-Data \\
+        --out results/battery --workers 8
 """
 
 from __future__ import annotations
@@ -36,6 +35,8 @@ def main() -> None:
     ap.add_argument("--samples", nargs="*", default=None)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20260924)
+    ap.add_argument("--extra", nargs="*", default=[], help="optional control groups (camera)")
+    ap.add_argument("--only", nargs="*", default=None, help="score only these controls")
     ap.add_argument(
         "--summary-only", action="store_true", help="only re-summarise an existing rows file"
     )
@@ -54,6 +55,8 @@ def main() -> None:
             workers=args.workers,
             out_path=rows_path,
             seed=args.seed,
+            extra=args.extra,
+            only=args.only,
         )
     summary = summarise(rows)
     with open(os.path.join(args.out, "battery_summary.json"), "w", encoding="utf-8") as fh:

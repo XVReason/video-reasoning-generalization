@@ -184,8 +184,10 @@ The visual-shift inputs are in
   VBVR-EvalKit locates task elements by hard-coded colour, so it cannot read these scenes. The
   natural EvalKit (`score/vbvr_bench_natural/natural_evalkit/`) keeps EvalKit's per-family
   criteria and weights but uses detectors that work on rendered scenes. Its design and its
-  19-control validation battery are documented in `NATURAL_EVALKIT.md` and `validation/`.
-  `natural_evalkit_battery.py` and `natural_evalkit_crosscheck.py` re-run that validation.
+  19-control validation battery (current version: 79 of 100 families VALIDATED, 21 WEAK,
+  0 BROKEN) are documented in `NATURAL_EVALKIT.md` and `validation/`.
+  `natural_evalkit_battery.py` and `natural_evalkit_crosscheck.py` re-run that validation;
+  `python -m pytest bench/score/vbvr_bench_natural/tests` runs the unit tests.
 - **Edited first frames** for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench: the same items
   and prompts with the first frame restyled. Add `--visual_shift` to `prepare.py`; the default
   ID list then becomes `ids/visual_shift/<bench>.txt`, and the manifest is written as
