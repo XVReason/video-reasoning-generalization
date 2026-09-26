@@ -37,9 +37,8 @@ def _load(metadata_path: Path) -> List[Dict]:
 def _type_dirs(root: Path) -> List[Path]:
     """Subdirectories of a family root, or nothing if the family is absent.
 
-    A VIPE data root mirrors only the families whose judge can read a photorealistic frame
-    (see vipe/items2.py), so mazes/ and arcagi/ simply do not exist there -- iterating them
-    unconditionally raised FileNotFoundError and took the whole loader down.
+    A visual-shift data root holds only the families whose judge can read a photorealistic
+    frame, so mazes/ and arcagi/ may be absent.
     """
     if not root.is_dir():
         return []

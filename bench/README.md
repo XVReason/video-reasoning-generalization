@@ -203,4 +203,4 @@ The visual-shift inputs are in
   VideoThinkBench's rule-based evaluators look for red marks and pixel matches, which a
   photographic frame defeats, so its visual-shift videos are scored by the benchmark's own
   answer-checking VLM prompt instead: `score/videothinkbench/eval_vlm_visual_shift.py`
-  (gemini-3.1-pro-preview). Scores from the two protocols are not comparable with each other.
+  (gemini-3.8-flash). Scores from the two protocols are not comparable with each other.

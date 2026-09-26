@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--data_root", default=str(HERE / "data"))
     ap.add_argument("--variant", required=True)
     ap.add_argument("--results_dir", default=str(HERE / "results_vlm"))
-    ap.add_argument("--model", default="gemini-3.1-pro-preview")
+    ap.add_argument("--model", default="gemini-3.8-flash")
     ap.add_argument("--families", default="eyeballing,visual_puzzle")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--frames_dir", default="")

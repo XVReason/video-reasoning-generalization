@@ -1,40 +1,34 @@
-"""Shared gateway helpers for the VIPE pipeline.
+"""VLM client for the visual-shift VideoThinkBench judge.
 
-Two backends, chosen by VIPE_BACKEND:
+Two backends, chosen by VISUAL_SHIFT_BACKEND:
 
-  openai           -- any OpenAI-compatible chat/completions endpoint: VIPE_BASE_URL and
-                      OPENAI_API_KEY. The VIPER / Gen-ViRe edits were written through one.
-  google (default for Gemini models) -- Google AI Studio's native generativeLanguage endpoint, keys from
-                      GEMINI_API_KEYS (comma-separated). Added for the V-ReasonBench /
-                      VideoThinkBench round, where the prompt writer and verifier moved from
-                      gpt-5.6-luna to gemini-3.8-flash.
+  openai           -- any OpenAI-compatible chat/completions endpoint: VISUAL_SHIFT_BASE_URL and
+                      OPENAI_API_KEY.
+  google (default for Gemini models) -- Google AI Studio's native generativeLanguage endpoint,
+                      keys from GEMINI_API_KEYS (comma-separated).
 
-Both expose the same three functions, and `chat` returns the same OpenAI-shaped dict either
-way, so make_prompts.py / apply_edits.py / verify.py / rescue.py are backend-agnostic. No key
-ever appears in argv or in this file.
-
-The google backend round-robins the key pool per call, and on a retry it deliberately moves to
-the NEXT key: gemini-3.8-flash answers 503 "experiencing high demand" on some keys while
-serving others in the same second, so rotating is the fix, not waiting.
+Both return the same OpenAI-shaped dict from `chat`. No key ever appears in argv or in this file.
+The google backend round-robins the key pool per call and moves to the next key on a retry,
+since a 503 "high demand" answer is often specific to one key.
 """
 import base64, itertools, json, mimetypes, os, re, threading, time
 import requests
 
 # The backend follows the model name: Gemini models go to Google's own API, everything else to
 # the OpenAI-compatible endpoint.
-_MODEL_HINT = (os.environ.get("VIPE_MODEL") or os.environ.get("VLM_MODEL") or "").lower()
+_MODEL_HINT = (os.environ.get("VISUAL_SHIFT_MODEL") or os.environ.get("VLM_MODEL") or "").lower()
 BACKEND = os.environ.get(
-    "VIPE_BACKEND",
+    "VISUAL_SHIFT_BACKEND",
     "google" if (_MODEL_HINT.startswith(("gemini", "nano-banana")) or not _MODEL_HINT) else "openai",
 ).lower()
-TIMEOUT = int(os.environ.get("VIPE_TIMEOUT", "300"))
-RETRIES = int(os.environ.get("VIPE_RETRIES", "10"))
+TIMEOUT = int(os.environ.get("VISUAL_SHIFT_TIMEOUT", "300"))
+RETRIES = int(os.environ.get("VISUAL_SHIFT_RETRIES", "10"))
 
 # --- OpenAI-compatible endpoint --------------------------------------------------------
-BASE = os.environ.get("VIPE_BASE_URL", "https://api.openai.com/v1")
+BASE = os.environ.get("VISUAL_SHIFT_BASE_URL", "https://api.openai.com/v1")
 
 # --- google native -------------------------------------------------------------------
-GBASE = os.environ.get("VIPE_GOOGLE_BASE",
+GBASE = os.environ.get("VISUAL_SHIFT_GOOGLE_BASE",
                        "https://generativelanguage.googleapis.com/v1beta")
 _GKEYS = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",") if k.strip()]
 # A single GOOGLE_API_KEY is enough on its own; the multi-key pool
