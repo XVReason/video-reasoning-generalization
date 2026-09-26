@@ -154,7 +154,8 @@ h3.sub .hint { font: 500 13.5px/1.4 var(--sans); color: var(--muted); letter-spa
 .domain-meta > div { background: #fff; padding: 14px 18px; }
 .domain-meta .k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .domain-meta .v { font: 600 16px/1.4 var(--display); color: var(--ink); margin-top: 4px; }
-.vpair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vtrio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.vtrio .clip figcaption { font-size: 13.5px; }
 .clip { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .clip video { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #eef1f5; }
 .clip figcaption { padding: 14px 18px 16px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
@@ -306,7 +307,7 @@ footer a { color: var(--ink-2); }
   .hero { padding: 64px 0 52px; }
   .authors { font-size: 15px; gap: 4px 14px; }
   .affils { font-size: 13px; }
-  .grid2, .grid3, .vpair, .more-body.two-col, .competences { grid-template-columns: 1fr; }
+  .grid2, .grid3, .vtrio, .more-body.two-col, .competences { grid-template-columns: 1fr; }
   .stats { gap: 12px; }
   .stat { padding: 18px 16px; }
   .stat .num { font-size: 30px; }

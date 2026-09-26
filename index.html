@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XVReason · Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation</title>
+<title>Video Reasoning Generalizes</title>
 <meta name="description" content="Abstract reasoning data is a general-purpose resource for video post-training. A controlled 4x4 cross-domain study on two video backbones, and ReasonGraft, a 3:7 LoRA blend that beats in-domain fine-tuning.">
 <meta property="og:title" content="Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation">
 <meta property="og:description" content="XVReason, XVReason-Bench and ReasonGraft: abstract reasoning is the only fine-tuning domain that improves all four task domains on both backbones.">
 <meta property="og:image" content="static/figures/teaser.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1220'/><path d='M18 20l10 12-10 12M30 44h16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=ffa3cdac">
+<link rel="stylesheet" href="static/css/style.css?v=be0cfa8e">
 </head>
 <body>
 
@@ -126,9 +126,10 @@
           <div><div class="k">Avg. duration</div><div class="v">3.64 s</div></div>
           <div><div class="k">Evaluation</div><div class="v">VBVR-Bench, VIPER, Gen-ViRe, V-ReasonBench, VideoThinkBench</div></div>
         </div>
-        <div class="vpair">
+        <div class="vtrio">
           <figure class="clip"><video src="static/videos/samples/abstract_1.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Move the agent from the purple start square to the yellow end square along the shortest path.</figcaption></figure>
           <figure class="clip"><video src="static/videos/samples/abstract_2.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Simulate the ball bouncing 4 times off the boundary walls with elastic collisions.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/abstract_3.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>Given the mirror reflectivity = 0.43, predict how light reflects when it encounters the mirror. Extend the reflected ray to the image boundary.</figcaption></figure>
         </div>
       </div>
 
@@ -138,9 +139,10 @@
           <div><div class="k">Avg. duration</div><div class="v">3.06 s</div></div>
           <div><div class="k">Evaluation</div><div class="v">Six restoration and annotation tasks rendered as videos on COCO</div></div>
         </div>
-        <div class="vpair">
+        <div class="vtrio">
           <figure class="clip"><video src="static/videos/samples/perception_1.mp4" loop muted playsinline preload="none"></video><figcaption>Edges sharpen into black outlines while textures and colors fade; the final frame is binary black and white.</figcaption></figure>
           <figure class="clip"><video src="static/videos/samples/perception_2.mp4" loop muted playsinline preload="none"></video><figcaption>The person gradually turns solid magenta while the background stays unchanged.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/perception_3.mp4" loop muted playsinline preload="none"></video><figcaption>Gradually enhance the resolution, removing pixelation and revealing fine details; content and colors stay the same.</figcaption></figure>
         </div>
       </div>
 
@@ -150,9 +152,10 @@
           <div><div class="k">Avg. duration</div><div class="v">4.36 s</div></div>
           <div><div class="k">Evaluation</div><div class="v">RBench, from DROID, RoboTwin 2.0 and RoVid-X training data</div></div>
         </div>
-        <div class="vpair">
+        <div class="vtrio">
           <figure class="clip"><video src="static/videos/samples/embodied_1.mp4" loop muted playsinline preload="none"></video><figcaption>A robotic arm picks a metal cylinder from a conveyor belt, rotates it 90 degrees, and places it in a slot.</figcaption></figure>
           <figure class="clip"><video src="static/videos/samples/embodied_2.mp4" loop muted playsinline preload="none"></video><figcaption>The robot uses its right arm to hang the konjac noodles on the snack rack.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/embodied_3.mp4" loop muted playsinline preload="none"></video><figcaption>A robotic arm picks up a blue object from a wooden counter, moves it to a yellow object, and places it into a box labeled &ldquo;AUTOLAB&rdquo;.</figcaption></figure>
         </div>
       </div>
 
@@ -162,20 +165,14 @@
           <div><div class="k">Avg. duration</div><div class="v">6.40 s</div></div>
           <div><div class="k">Evaluation</div><div class="v">WorldScore-Static, from SpatialVID-HQ, RealEstate10K and DL3DV-10K training data</div></div>
         </div>
-        <div class="vpair">
+        <div class="vtrio">
           <figure class="clip"><video src="static/videos/samples/simulation_1.mp4" loop muted playsinline preload="none"></video><figcaption>Camera pan left. Aerial view of luxury homes on a lush island.</figcaption></figure>
           <figure class="clip"><video src="static/videos/samples/simulation_2.mp4" loop muted playsinline preload="none"></video><figcaption>Camera orbit left. A modern building with coffee and pizza outlets.</figcaption></figure>
+          <figure class="clip"><video src="static/videos/samples/simulation_3.mp4" loop muted playsinline preload="none"></video><figcaption>Camera tilt down. A sleek, modern bedroom with a white headboard, gray bedding, and dark paneled walls.</figcaption></figure>
         </div>
       </div>
     </div>
 
-    <details class="more">
-      <summary>More training samples (Figures 7 and 8 of the paper)</summary>
-      <div class="more-body two-col">
-        <img src="static/figures/dataset_samples_a.jpg" alt="Training samples: abstract reasoning and perception" loading="lazy">
-        <img src="static/figures/dataset_samples_b.jpg" alt="Training samples: embodied manipulation and simulation" loading="lazy">
-      </div>
-    </details>
   </div>
 </section>
 
@@ -623,10 +620,6 @@
     </figure>
 
     <details class="more">
-      <summary>Reasoning vs. instruction-following subsets (Figure 10 of the paper)</summary>
-      <div class="more-body"><img src="static/figures/composition_figure.png" alt="Reasoning vs. instruction-following subsets" loading="lazy"></div>
-    </details>
-    <details class="more">
       <summary>The task-type classes</summary>
       <div class="more-body">
         <p class="small">A task type is <em>instruction following</em> if its prompt fully specifies the answer the video must produce, and <em>reasoning</em> if the answer has to be inferred.</p>
@@ -680,13 +673,6 @@
       </div>
     </div>
 
-    <details class="more">
-      <summary>Annotated case figures (Figures 6 and 13 of the paper)</summary>
-      <div class="more-body">
-        <img src="static/figures/cases_main.jpg" alt="Qualitative cases, main text" loading="lazy">
-        <img src="static/figures/cases_appendix.jpg" alt="Qualitative cases, appendix" loading="lazy" class="narrow">
-      </div>
-    </details>
   </div>
 </section>
 
@@ -755,6 +741,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=ffa3cdac"></script>
+<script src="static/js/main.js?v=be0cfa8e"></script>
 </body>
 </html>
