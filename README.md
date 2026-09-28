@@ -242,8 +242,8 @@ model card carries forward. The manifests describe third-party data under the li
 @article{qiu2026xvreason,
   title   = {Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation},
   author  = {Qiu, Zongyang and Chen, Xingbei and Kokate, Kuntal and Yu, Qian and Liu, Tian and
-             Yang, Mengyue and Yin, Zhenfei and Torr, Philip and Vasconcelos, Nuno and
-             Ammanabrolu, Prithviraj and Li, Yijiang},
+             Yang, Mengyue and Yin, Zhenfei and Vasconcelos, Nuno and Ammanabrolu, Prithviraj and
+             Li, Yijiang},
   journal = {arXiv preprint},
   year    = {2026}
 }
