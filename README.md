@@ -27,7 +27,7 @@ and beats in-domain fine-tuning on all three application domains, with no extra 
 - [Training data](#training-data)
 - [XVReason-Bench](#xvreason-bench)
 - [Repository layout](#repository-layout)
-- [License](#license) and [citation](#citation)
+- [License](#license)<!-- and [citation](#citation) -->
 
 ## What is released
 
@@ -236,6 +236,7 @@ rights over what that data contributed. The Wan2.2 adapters follow the base mode
 license; the LTX-2.3 adapters are Derivative Works under the LTX-2 Community License, which each
 model card carries forward. The manifests describe third-party data under the licenses they list.
 
+<!-- Citation hidden for now
 ## Citation
 
 ```bibtex
@@ -248,3 +249,4 @@ model card carries forward. The manifests describe third-party data under the li
   year    = {2026}
 }
 ```
+-->
