@@ -6,49 +6,35 @@ VideoThinkBench (310, eyeballing and visual puzzles). The released images are in
 [`Zane-QIU/XVReason-VisualShift`](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift)
 (`edited_first_frames/`).
 
-| Stage | Script | |
-|---|---|---|
-| 1 | `make_prompts.py` | a VLM writes an image-specific edit instruction (few-shot: `samples.py`, `regimes.py`) |
-| 2 | `apply_edits.py` | Nano Banana 2 applies it |
-| 3 | `verify.py` | a VLM checks that the answer-bearing content survives and re-edits on failure; geometric-construction items also need an aligned ink-mask IoU of at least 0.30 (`qc_geometry.py`) |
-| 4 | `rescue.py` | retries the remaining failures with other editors and phrasings |
-| 5 | `export.py` | writes `index.csv` and the images in the Hub layout; items that never pass keep the original image |
+Each first frame is moved into a genuinely real-world scene while the task and its answer stay the
+same: a ball sketch over three bins becomes steel chutes and metal bins in a factory, tic-tac-toe
+becomes cinnamon sticks and cookies on a floured board, a maze becomes a garden hedge maze.
 
-The released images are the output of stages 6-8 below, applied to the output of stages 1-5.
+| Step | Script | |
+|---|---|---|
+| 1 | `edit.py` | per item: a VLM (gemini-3.8-flash) decides whether the item should be edited at all, brainstorms real-world scenes and writes the edit; Nano Banana (gemini-3.1-flash-image-preview) applies it to the original frame; a second VLM pass accepts the result only if the task logic is intact and the image is a convincing real-world scene (domain shift >= 4/5), otherwise its feedback goes back to the writer (up to three attempts) |
+| 2 | `export.py` | writes `index.csv` and the images in the Hub layout |
+
+An item is not edited, and keeps the benchmark's own first frame (`source = original` in `index.csv`),
+when the image is made only of digits or text (math, code, sudoku, multiple-choice pages), is already
+a photograph, or when no edit passed verification. Position-critical items -- VideoThinkBench
+geometric constructions and colour puzzles, where the exact positions or hues are the answer -- are
+also checked on a 50/50 overlay of the original and the edit, and their candidate letters must stay
+legible.
 
 `items.py` reads the items from `bench/manifests/<bench>.json` and keeps those in
-`bench/ids/visual_shift/<bench>.txt`. VIPER and Gen-ViRe use a free regime, in which the scene may be
-re-imagined as long as the task is unchanged; V-ReasonBench and VideoThinkBench use per-task regimes
-(`regimes.py`) that preserve printed pages, scenes, geometric constructions or color puzzles.
-
-## Re-imagining (stages 6-8, current release)
-
-Stages 1-5 tended to restyle the abstract render -- new colours, a new material, a photo of the same
-diagram -- rather than move it into a real-world scene. The released images therefore went through a
-second pass:
-
-| Stage | Script | |
-|---|---|---|
-| 6 | `audit.py` | a VLM compares each original with its edit and grades the domain shift (1-5) and whether the logic survived; it also decides whether the item should be edited at all |
-| 7 | `reimagine.py` | for every editable item below 4/5: a VLM brainstorms real-world scenes and writes the edit, Nano Banana applies it, a verifier accepts it only at domain shift >= 4/5 with the logic intact (up to three attempts; position-critical items are also checked on an overlay, and candidate letters must stay legible) |
-| 8 | `assemble.py` | writes the release: the re-imagined edit, the previous edit where the audit already rated it a real-world scene, or the benchmark's original first frame (`source = original`) for digits/text-only images, photographs and failed re-edits |
-
-```bash
-export GEMINI_API_KEYS=key1,key2
-bash code/visual_shift/edit_first_frames/run_reimagine.sh viper \
-    data/XVReason-VisualShift-local/edited_first_frames/viper    # -> data/XVReason-VisualShift-new/...
-```
+`bench/ids/visual_shift/<bench>.txt`, with a per-task rule (`free`, `scene`, `construction`,
+`colorpuzzle`, `page`) that tells the writer what must not move.
 
 ## Running
 
 ```bash
 python bench/prepare.py viper --src data/VIPER             # -> bench/manifests/viper.json
-export GEMINI_API_KEYS=key1,key2                           # Gemini models (Google AI Studio)
-export VISUAL_SHIFT_BASE_URL=... OPENAI_API_KEY=...        # other models, any OpenAI-compatible endpoint
+export GEMINI_API_KEYS=key1,key2                           # Google AI Studio
 bash code/visual_shift/edit_first_frames/run.sh viper      # -> data/XVReason-VisualShift-local/edited_first_frames/viper
 python bench/prepare.py viper --src data/VIPER --visual_shift data/XVReason-VisualShift-local/edited_first_frames/viper
 ```
 
-The regime few-shot images come from the benchmark downloads: set `VREASONBENCH_DIR` and
-`VIDEOTHINKBENCH_DIR` to the `--src` folders you passed to `prepare.py`. Every stage resumes from
-its own output, so a run can be restarted at any point.
+Optionally pass reference images of edits you like with `VISUAL_SHIFT_REFS=a.png,b.png`; they are
+shown to the writer next to the descriptions in `edit.py`. Every step resumes from its own output, so
+a run can be restarted at any point.

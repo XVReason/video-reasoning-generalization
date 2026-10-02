@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 7: re-imagine the items the audit (audit.py) found were never really domain-shifted.
+"""Edit the first frames of the visual-shift split: move each problem into a real-world scene.
 
 Per item, all through Google's API:
   1. writer   gemini-3.8-flash  -> {"decision": "EDIT" | "NO_EDIT", concept, edit_prompt, must_preserve}
@@ -11,11 +11,10 @@ Per item, all through Google's API:
               stay legible. Accept = logic intact and domain shift >= 4; otherwise the verifier's feedback
               goes back to the writer (up to --tries attempts).
 
-Items: everything audit.py marked editable with domain_shift < 4 or broken logic. Writes
-<work>/reimagine/<id>.png (accepted) or <id>.rejected.png and <work>/reimagine.jsonl. Resumable.
+Writes <work>/edits/<id>.png (accepted) or <id>.rejected.png and <work>/edits.jsonl. Resumable.
 Optional reference images of approved edits: VISUAL_SHIFT_REFS=path1,path2,...
 
-    python reimagine.py --bench viper --work code/visual_shift/edit_first_frames/work/viper
+    python edit.py --bench viper --work code/visual_shift/edit_first_frames/work/viper
 """
 import argparse, json, os, re, sys, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +33,7 @@ A video model will be asked to solve the SAME task starting from your edited fra
 the problem into a genuinely natural, real-world visual domain -- imaginative, vivid, photographic --
 while the task logic and its answer stay EXACTLY the same.
 
-What the project lead wants (reference images of approved edits may be attached):
+What a good edit looks like (reference images of approved edits may be attached):
 - a grey sketch of two tilted lines over three bins with a ball becomes steel chutes in an industrial
   factory with rusty metal bins; other good variants: a billiard table with cues as ramps and pockets as
   bins, a zen garden with bamboo stems and stone basins, a garage Rube-Goldberg rig;
@@ -46,7 +45,7 @@ What the project lead wants (reference images of approved edits may be attached)
 The OBJECTS change identity (a dot becomes a ball, a line becomes a rail, a square becomes a crate) and
 the WHOLE frame becomes a real place with real materials, lighting and context.
 
-NOT acceptable (this is what an earlier round did and the lead rejected it):
+NOT acceptable:
 - recolouring, new textures, gradients or a background tint on the same flat diagram;
 - the same shapes re-rendered in a new material on a plain studio background (acrylic cubes on white);
 - a photo of the unchanged drawing printed on paper or drawn on a whiteboard.
@@ -58,8 +57,8 @@ answer (no arrows, paths, highlights, captions). Keep the camera framing compati
 (top-down puzzles stay top-down). Every digit, letter or symbol the task needs stays legible with the
 same value.
 
-Be bold. An earlier round's default move -- "the same layout as a wooden / ceramic / acrylic board-game
-version on a table" -- is only a fallback. First brainstorm three very different real-world scenes in which
+Be bold. The easy move -- "the same layout as a wooden / ceramic / acrylic board-game version on a table" -- is
+only a fallback. First brainstorm three very different real-world scenes in which
 the task's objects naturally exist (a factory, a harbour, a kitchen, a forest, a stadium, an arcade, a
 garden, a laboratory, a street...), then pick the one that is the most imaginative AND still keeps the logic
 exactly; write the edit for that one.
@@ -132,7 +131,7 @@ def write_prompt(model, it, feedback=None):
         content.append({"type": "image_url", "image_url": {"url": b64_image(r)}})
     content += [
         {"type": "text", "text": f"\nREGIME RULE: {CONTRACT[it['regime']]}\n\nTASK: {it['task']}\n"
-                                 f"TASK PROMPT: {it['prompt']}\nAN AUDITOR'S IDEA (optional): {it.get('hint', '')}\n\n"
+                                 f"TASK PROMPT: {it['prompt']}\n\n"
                                  "ORIGINAL FIRST FRAME:"},
         {"type": "image_url", "image_url": {"url": b64_image(it["orig"])}},
     ]
@@ -165,26 +164,15 @@ def verify(model, it, edited, must, tmpdir):
     return d
 
 
-def load(bench, work):
-    items = {it["id"]: it for it in load_items(bench)}
-    out, seen = [], set()
-    for l in open(os.path.join(work, "audit.jsonl")):
-        a = json.loads(l)
-        if a["id"] in seen or not a["editable"] or (a["domain_shift"] >= 4 and a["logic_ok"]):
-            continue
-        seen.add(a["id"])
-        it = items[a["id"]]
-        out.append({"id": a["id"], "orig": it["image"], "prompt": it["prompt"], "task": it["task"],
-                    "regime": it["regime"] if it["regime"] in CONTRACT else "free",
-                    "hint": a.get("redo_concept", ""), "old_edit": a["edited"],
-                    "audit_shift": a["domain_shift"]})
-    return out
+def load(bench):
+    return [dict(it, orig=it["image"], regime=it["regime"] if it["regime"] in CONTRACT else "free", hint="")
+            for it in load_items(bench)]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bench", required=True)
-    ap.add_argument("--work", required=True, help="working dir of audit.py")
+    ap.add_argument("--work", required=True, help="working dir; edits/ and edits.jsonl go here")
     ap.add_argument("--writer", default="gemini-3.8-flash")
     ap.add_argument("--editor", default="gemini-3.1-flash-image-preview")
     ap.add_argument("--verifier", default="gemini-3.8-flash")
@@ -192,13 +180,13 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    outdir = os.path.join(a.work, "reimagine")
+    outdir = os.path.join(a.work, "edits")
     os.makedirs(outdir, exist_ok=True)
-    log = os.path.join(a.work, "reimagine.jsonl")
+    log = os.path.join(a.work, "edits.jsonl")
     done = set()
     if os.path.exists(log):
         done = {r["id"] for r in map(json.loads, filter(str.strip, open(log))) if r["status"] != "error"}
-    items = load(a.bench, a.work)
+    items = load(a.bench)
     if a.only:
         keep = set(a.only.split(","))
         items = [i for i in items if i["id"] in keep]
@@ -208,8 +196,7 @@ def main():
 
     def work(it):
         safe = it["id"].replace("/", "__")
-        rec = {"id": it["id"], "task": it["task"], "regime": it["regime"], "orig": it["orig"],
-               "old_edit": it["old_edit"], "audit_shift": it["audit_shift"], "attempts": []}
+        rec = {"id": it["id"], "task": it["task"], "regime": it["regime"], "orig": it["orig"], "attempts": []}
         fb, best = None, None
         if it["regime"] == "page" or it["task"].split("/")[-1].split("_")[0] in TEXT_TASKS:
             rec.update(status="no_edit", reason="digits/text only")

@@ -6,8 +6,8 @@ REPO = Path(__file__).resolve().parents[3]
 MANIFESTS = Path(os.environ.get("XVR_MANIFESTS", REPO / "bench" / "manifests"))
 IDS = REPO / "bench" / "ids" / "visual_shift"
 
-# V-ReasonBench task and VideoThinkBench family -> edit regime (see regimes.py); VIPER and Gen-ViRe
-# items use the free regime with the few-shot samples of samples.py.
+# V-ReasonBench task and VideoThinkBench family -> the rule edit.py gives the writer (CONTRACT there);
+# VIPER and Gen-ViRe items use the free rule.
 VREASON_REGIME = {"math": "page", "sudoku": "page", "code": "page",
                   "shape_fit": "scene", "color_connect": "scene", "temperature": "scene"}
 VIDEOTHINK_REGIME = {"eyeballing": "construction", "visual_puzzle": "colorpuzzle"}
