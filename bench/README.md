@@ -191,7 +191,11 @@ The visual-shift inputs are in
   `visual_shift_evalkit_battery.py` and `visual_shift_evalkit_crosscheck.py` re-run that validation;
   `python -m pytest bench/score/vbvr_bench_visual_shift/tests` runs the unit tests.
 - **Edited first frames** for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench: the same items
-  and prompts with the first frame restyled. Add `--visual_shift` to `prepare.py`; the default
+  and prompts with the first frame re-imagined as a real-world scene (a ball sketch becomes chutes and
+  bins in a factory, tic-tac-toe becomes cinnamon sticks and cookies on a floured board). Where an edit
+  is not meaningful -- images made only of digits or text, images that are already photographs, edits
+  that failed verification -- the benchmark's own first frame is used unchanged; `index.csv` marks
+  these `source = original`. Add `--visual_shift` to `prepare.py`; the default
   ID list then becomes `ids/visual_shift/<bench>.txt`, and the manifest is written as
   `<bench>_visual_shift.json`:
   ```bash

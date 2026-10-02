@@ -11,7 +11,7 @@
 # and rubrics are the official ones, unmodified.
 #
 # Items are scored from the per-task_type files prepare.py wrote (bench/manifests/viper/ by
-# default, or bench/manifests/viper_visual_shift/), so only the prepared subset is judged.
+# default, or bench/manifests/viper_visual_shift/), so only the prepared items are judged.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MANIFEST_DIR="${HERE}/../../manifests/viper"

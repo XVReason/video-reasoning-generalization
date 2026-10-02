@@ -37,7 +37,7 @@ and beats in-domain fine-tuning on all three application domains, with no extra 
 | **ReasonGraft** | Weight-space merge of a reasoning and an in-domain LoRA | [`code/scripts/merge_loras.py`](code/scripts/merge_loras.py) |
 | **Training data** | Per domain: redistributable video, or a manifest plus a fetch or rebuild script | [Training data](#training-data) |
 | **XVReason-Bench** | The perception benchmark, item lists for every benchmark, and the scoring code | [`bench/`](bench/README.md) |
-| **Visual-shift split** | 884 edited first frames (VIPER, Gen-ViRe, V-ReasonBench, VideoThinkBench) and 500 Blender re-renderings of VBVR-Bench | [🤗 XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift), [`code/visual_shift/`](code/visual_shift/) |
+| **Visual-shift split** | 884 first frames for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench (363 re-imagined as real-world scenes, the rest kept original where an edit is not meaningful) and 500 Blender re-renderings of VBVR-Bench | [🤗 XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift), [`code/visual_shift/`](code/visual_shift/) |
 | **Task types** | Reasoning / instruction-following label of each VBVR task type | [`data/vbvr_task_types/`](data/vbvr_task_types/) |
 
 The eight adapters, loaded by Hub repo id:

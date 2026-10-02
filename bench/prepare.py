@@ -258,7 +258,7 @@ def main():
     dst.write_text(json.dumps(sel, ensure_ascii=False, indent=1))
     print(f"{args.bench}: {len(sel)} of {len(items)} items -> {dst}")
 
-    if extra:                                   # VIPER's per-task_type files, subset only
+    if extra:                                   # VIPER's per-task_type files, selected items only
         keep = set(ids)
         sub = out_dir / name
         sub.mkdir(exist_ok=True)
