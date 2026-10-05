@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=be0cfa8e">
+<link rel="stylesheet" href="static/css/style.css?v=39ac44cd">
 </head>
 <body>
 
@@ -187,7 +187,7 @@
     <div class="head reveal">
       <div class="eyebrow">02 &middot; Visual domain shifts</div>
       <h2>Same problem, different visual world</h2>
-      <p class="lead">Does the advantage persist when the same reasoning problem is presented in a different visual form? The edits change appearance while preserving the task constraints and the solution. For the four image-only benchmarks, Nano Banana 2 edits the first frame and a VLM checks that the answer-bearing content is intact. For VBVR-Bench, the procedural generators are connected to Blender, which renders corresponding objects and scenes in 3D.</p>
+      <p class="lead">Does the advantage persist when the same reasoning problem is presented in a different visual form? The edits change appearance while preserving the task constraints and the solution. For the four image-only benchmarks, the first frame is moved into a real-world scene: a VLM writes the edit, Nano Banana 2 applies it, and a second VLM accepts it only if the task logic is intact and the image is a convincing real-world scene. Only accepted edits are evaluated. For VBVR-Bench, the procedural generators are connected to Blender, which renders corresponding objects and scenes in 3D for all 500 items.</p>
     </div>
 
     <figure class="card figure-card reveal">
@@ -588,8 +588,8 @@
       <div class="split-text">
         <div class="eyebrow">Visual domain generalization</div>
         <h3>The gain survives a change of visual domain</h3>
-        <p>The abstract-reasoning adapter is applied without further training to the shifted inputs and compared with the base model on identical transformed inputs. It improves the weighted average on both backbones: <b>20.9 &rarr; 26.7</b> on Wan2.2 and <b>19.7 &rarr; 24.3</b> on LTX-2.3.</p>
-        <p class="small">The average weights VBVR-Bench by 0.5 and each other benchmark by 0.125. Shifted V-ReasonBench and VideoThinkBench cover subsets scored by a VLM judge, so shifted scores compare models within the shifted setting only.</p>
+        <p>The abstract-reasoning adapter is applied without further training to the shifted inputs and compared with the base model on identical transformed inputs. It improves the weighted average on both backbones: <b>22.6 &rarr; 30.3</b> on Wan2.2 and <b>19.6 &rarr; 23.6</b> on LTX-2.3.</p>
+        <p class="small">The average weights VBVR-Bench by 0.5 and each other benchmark by 0.125. The shifted split keeps only the accepted edits, and shifted V-ReasonBench and VideoThinkBench are scored by a VLM judge, so shifted scores compare models within the shifted setting only.</p>
       </div>
       <div class="card chart-card">
         <div class="chart-top">
@@ -748,6 +748,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=be0cfa8e"></script>
+<script src="static/js/main.js?v=39ac44cd"></script>
 </body>
 </html>
