@@ -114,6 +114,8 @@ h3.sub .hint { font: 500 13.5px/1.4 var(--sans); color: var(--muted); letter-spa
 
 /* ------------------------------------------------------------ cards and grids */
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.promo { margin: -40px 0 56px; padding: 0; overflow: hidden; }
+.promo video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
 .figure-card { margin: 0 0 8px; padding: 28px; }
 .figure-card > img { width: 100%; height: auto; }
 .figure-card figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
