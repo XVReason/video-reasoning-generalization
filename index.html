@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=a2410b73">
+<link rel="stylesheet" href="static/css/style.css?v=2048320e">
 </head>
 <body>
 
@@ -586,7 +586,7 @@
     </div>
     <p class="caption">Relative &Delta; over the base model; the simulation column uses the calibrated score. Every application-domain source reduces at least one other domain: perception training lowers embodied and simulation scores on both backbones (by up to &minus;37.2% on LTX-2.3), simulation training lowers reasoning on both (&minus;11.2% and &minus;8.5%), and embodied training lowers simulation on LTX-2.3 (&minus;11.1%).</p>
 
-    <div class="split reveal" id="vdg">
+    <div class="split stack reveal" id="vdg">
       <div class="split-text">
         <div class="eyebrow">Visual domain generalization</div>
         <h3>The gain survives a change of visual domain</h3>
@@ -595,12 +595,15 @@
       </div>
       <div class="card chart-card">
         <div class="chart-top">
-          <div class="legend"><span class="sw base"></span>Base <span class="sw ft"></span>Reasoning FT</div>
-          <div class="seg small" data-chart-toggle>
+          <div class="legend" data-legend="vdg-orig"></div>
+          <div class="seg small" data-for="vdg-orig vdg-shift" data-key="bb">
             <button class="on" data-set="wan">Wan2.2</button><button data-set="ltx">LTX-2.3</button>
           </div>
         </div>
-        <div class="bars" id="vdg-chart"></div>
+        <div class="pair">
+          <div class="pane"><div class="pane-title">Original inputs <span class="gain" data-gain="vdg-orig"></span></div><div class="bars" id="vdg-orig"></div></div>
+          <div class="pane"><div class="pane-title">Shifted inputs <span class="gain" data-gain="vdg-shift"></span></div><div class="bars" id="vdg-shift"></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -626,6 +629,15 @@
       <figcaption><b>Figure 5.</b> <b>(a)</b> Adaptation regime: relative &Delta; over the base model after LoRA vs. full FT on XVReason (50K). <b>(b)</b> Data scale: scores after LoRA fine-tuning on 10K/50K/200K clips. <b>(c)</b> Denoising stage: the Reasoning FT LoRA loaded into only the low-noise expert, only the high-noise expert, or both experts of Wan2.2; Visual shift is the weighted score on the shifted inputs.</figcaption>
     </figure>
 
+    <div class="subhead reveal">
+      <div class="eyebrow">Task composition</div>
+      <h3>Reasoning itself generalizes</h3>
+    </div>
+    <figure class="card figure-card reveal">
+      <img src="static/figures/composition_figure.png" alt="Reasoning vs. instruction-following subsets" loading="lazy">
+      <figcaption><b>Figure 7.</b> Reasoning vs. instruction-following VBVR subsets on Wan2.2.</figcaption>
+    </figure>
+
     <details class="more">
       <summary>The task-type classes</summary>
       <div class="more-body">
@@ -636,6 +648,38 @@
         </div>
       </div>
     </details>
+
+    <div class="split reveal">
+      <div class="split-text">
+        <div class="eyebrow">Beyond VBVR</div>
+        <h3>Not tied to VBVR or to its prompts</h3>
+        <p>Revised prompts, mixed sources, or no VBVR at all: the transfer holds.</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-top">
+          <div class="legend" data-legend="beyond-chart"></div>
+          <div class="seg small" data-for="beyond-chart" data-key="bb">
+            <button class="on" data-set="wan">Wan2.2</button><button data-set="ltx">LTX-2.3</button>
+          </div>
+        </div>
+        <div class="bars" id="beyond-chart"></div>
+      </div>
+    </div>
+
+    <div class="split flip reveal">
+      <div class="split-text">
+        <div class="eyebrow">Text encoder</div>
+        <h3>The gain comes mainly from the DiT</h3>
+        <p>Training the UMT5 text encoder alongside the DiT adds little.</p>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-top">
+          <div class="legend" data-legend="lm-chart"></div>
+          <span class="chart-note">Wan2.2</span>
+        </div>
+        <div class="bars" id="lm-chart"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -689,7 +733,7 @@
     <div class="head reveal">
       <div class="eyebrow">06 &middot; Recipe</div>
       <h2>ReasonGraft</h2>
-      <p class="lead">A single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates. One ratio, 3:7, is at or near the best in every domain, and at that ratio ReasonGraft exceeds both endpoints on all three application domains, with no additional training.</p>
+      <p class="lead">A single reasoning LoRA, trained once, is grafted onto each in-domain LoRA as a convex combination of the expanded updates. The ratio is selected on held-out validation splits, swept on both backbones: 3:7 is at or near the best in every domain, and at that ratio ReasonGraft exceeds both endpoints on all three application domains, with no additional training.</p>
     </div>
 
     <div class="formula reveal">
@@ -697,20 +741,44 @@
       <small>&lambda; = 0.3, i.e. reasoning : in-domain = 3 : 7</small>
     </div>
 
+    <div class="card sweep-card reveal">
+      <div class="chart-top">
+        <div class="card-title">Ratio selection on held-out validation splits <span>reasoning : in-domain</span></div>
+        <div class="legend"><span class="sw" style="background:var(--accent)"></span>Wan2.2 <span class="sw" style="background:var(--warm)"></span>LTX-2.3</div>
+      </div>
+      <div class="sweep" id="graft-sweep"></div>
+    </div>
+
+    <div class="graft-tabs reveal">
+      <div class="seg small" data-for="graft-table" data-key="bb">
+        <button class="on" data-set="wan">Wan2.2</button><button data-set="ltx">LTX-2.3</button>
+      </div>
+    </div>
     <div class="card table-card reveal">
       <table class="results" id="graft-table">
-        <thead><tr><th>Model (Wan2.2)</th><th>Perception</th><th>Embodiment</th><th>Simulation</th></tr></thead>
-        <tbody>
+        <thead><tr><th>Model</th><th>Perception</th><th>Embodiment</th><th>Simulation</th></tr></thead>
+        <tbody data-set="wan">
           <tr><td>Reasoning FT</td><td>46.2</td><td class="up">49.1</td><td>68.6</td></tr>
           <tr class="ref"><td>In-domain FT</td><td>78.7</td><td>48.8</td><td>69.4</td></tr>
           <tr class="group"><td colspan="4">Weight-space blends (reasoning : in-domain)</td></tr>
           <tr><td>ReasonGraft 7:3</td><td>72.9</td><td>48.7</td><td class="up">69.7</td></tr>
           <tr><td>ReasonGraft 5:5</td><td>77.5</td><td class="up">52.1</td><td class="up">70.0</td></tr>
           <tr class="ours"><td>ReasonGraft 3:7</td><td class="up">78.9</td><td class="up">52.3</td><td class="up">69.7</td></tr>
+          <tr class="group"><td colspan="4">One merged model for all three domains</td></tr>
+          <tr><td>Linear merge</td><td>76.8</td><td class="up">49.0</td><td class="up">71.1</td></tr>
+          <tr><td>RobustMerge</td><td>76.0</td><td class="up">49.7</td><td class="up">71.3</td></tr>
           <tr class="group"><td colspan="4">Alternatives on the same two adapters or corpora</td></tr>
           <tr><td>LoRA-LEGO</td><td>78.4</td><td class="up">52.7</td><td class="up">70.1</td></tr>
           <tr><td>RobustMerge</td><td>78.5</td><td class="up">51.3</td><td class="up">70.4</td></tr>
           <tr><td>Mixed-data FT 3:7</td><td>78.3</td><td>40.9</td><td class="up">69.5</td></tr>
+        </tbody>
+        <tbody data-set="ltx" hidden>
+          <tr><td>Reasoning FT</td><td>36.5</td><td>39.3</td><td>66.0</td></tr>
+          <tr class="ref"><td>In-domain FT</td><td>68.7</td><td>40.9</td><td>70.4</td></tr>
+          <tr class="group"><td colspan="4">Weight-space blends (reasoning : in-domain)</td></tr>
+          <tr><td>ReasonGraft 7:3</td><td>50.7</td><td class="up">44.3</td><td>69.0</td></tr>
+          <tr><td>ReasonGraft 5:5</td><td>58.0</td><td class="up">42.6</td><td>69.8</td></tr>
+          <tr class="ours"><td>ReasonGraft 3:7</td><td class="up">69.1</td><td class="up">48.8</td><td class="up">70.5</td></tr>
         </tbody>
       </table>
     </div>
@@ -750,6 +818,6 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=a2410b73"></script>
+<script src="static/js/main.js?v=2048320e"></script>
 </body>
 </html>

@@ -89,51 +89,156 @@
     c.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") c.style.setProperty("--pos", "50%"); });
   });
 
-  /* ---------- visual domain generalization chart */
+  /* ---------- grouped bar charts (numbers from the paper and rebuttal); toggles pick the data set */
+  var C = { base: "#c9d1dc", c1: "#0a5bd3", c2: "#86aaea", c3: "#3a8f7c", c4: "#e0801d" };
+  /* visual shift: original and shifted inputs of the same items, drawn side by side on one scale */
   var VDG = {
-    labels: ["VBVR-Bench", "VIPER", "Gen-ViRe", "V-Reason", "VideoThink", "Average"],
-    wan: { base: [30.1, 4.3, 28.4, 14.3, 13.6, 22.6], ft: [38.0, 10.6, 38.1, 26.4, 15.4, 30.3] },
-    ltx: { base: [28.7, 0.0, 24.2, 0.0, 17.9, 19.6], ft: [33.0, 2.1, 33.4, 0.0, 21.0, 23.6] },
-    max: 45
+    "wan.orig": [[37.1, 2.1, 30.1, 0.0, 9.9, 23.8], [61.8, 8.5, 45.9, 28.6, 12.3, 42.8]],
+    "wan.shift": [[30.1, 4.3, 28.4, 14.3, 13.6, 22.6], [38.0, 10.6, 38.1, 26.4, 15.4, 30.3]],
+    "ltx.orig": [[35.1, 0.0, 28.6, 0.0, 15.4, 23.1], [53.0, 2.1, 39.7, 14.3, 21.0, 36.2]],
+    "ltx.shift": [[28.7, 0.0, 24.2, 0.0, 17.9, 19.6], [33.0, 2.1, 33.4, 0.0, 21.0, 23.6]]
   };
-  var chart = $("#vdg-chart");
-  if (chart) {
-    var html = "", lab = "";
-    VDG.labels.forEach(function (l, i) {
-      var avg = i === VDG.labels.length - 1 ? " avg" : "";
-      html += '<div class="grp' + avg + '"><div class="bar base"><span></span></div><div class="bar ft"><span></span></div></div>';
-      lab += '<div class="' + avg.trim() + '">' + l + "</div>";
-    });
-    chart.innerHTML = html;
+  function vdg(input) {
+    return {
+      max: 65, avgLast: true, state: { bb: "wan" },
+      groups: ["VBVR-Bench", "VIPER", "Gen-ViRe", "V-Reason", "VideoThink", "Average"],
+      data: function (st) {
+        var D = VDG[st.bb + "." + input];
+        return [{ name: "Base", color: C.base, v: D[0] }, { name: "Reasoning FT", color: C.c1, v: D[1] }];
+      }
+    };
+  }
+  var CHARTS = {
+    "vdg-orig": vdg("orig"),
+    "vdg-shift": vdg("shift"),
+    "beyond-chart": {
+      max: 75, avgLast: true, state: { bb: "wan" },
+      groups: ["Perception", "Embodiment", "Simulation", "Average"],
+      data: function (st) {
+        if (st.bb === "ltx") return [
+          { name: "Base", color: C.base, v: [28.8, 35.2, 58.7, 40.9] },
+          { name: "VBVR", color: C.c1, v: [36.5, 39.3, 66.0, 47.3] },
+          { name: "VBVR, revised prompts", color: C.c2, v: [39.8, 36.2, 65.7, 47.2] }
+        ];
+        return [
+          { name: "Base", color: C.base, v: [32.5, 40.7, 62.0, 45.1] },
+          { name: "VBVR", color: C.c1, v: [46.2, 49.1, 68.6, 54.6] },
+          { name: "VBVR, revised prompts", color: C.c2, v: [46.4, 51.1, 68.7, 55.4] },
+          { name: "VBVR + 5 sources", color: C.c3, v: [42.5, 51.4, 66.0, 53.3] },
+          { name: "Non-VBVR only", color: C.c4, v: [38.5, 49.2, 64.4, 50.7] }
+        ];
+      }
+    },
+    "lm-chart": {
+      max: 75, state: {},
+      groups: ["Reasoning", "Perception", "Embodiment", "Simulation"],
+      data: function () {
+        return [
+          { name: "Base", color: C.base, v: [27.2, 32.5, 40.7, 62.0] },
+          { name: "DiT only", color: C.c1, v: [43.2, 42.0, 48.9, 68.0] },
+          { name: "DiT + UMT5", color: C.c2, v: [43.9, 44.4, 49.8, 65.5] },
+          { name: "UMT5 only", color: C.c3, v: [37.2, 42.2, 53.7, 62.5] }
+        ];
+      }
+    }
+  };
+
+  Object.keys(CHARTS).forEach(function (id) {
+    var el = document.getElementById(id), cfg = CHARTS[id];
+    if (!el) return;
+    var n = cfg.groups.length, shown = false;
+    el.style.gridTemplateColumns = "repeat(" + n + ", 1fr)";
     var labels = document.createElement("div");
     labels.className = "bar-labels";
-    labels.innerHTML = lab;
-    chart.parentNode.appendChild(labels);
+    labels.style.gridTemplateColumns = el.style.gridTemplateColumns;
+    labels.innerHTML = cfg.groups.map(function (g, i) {
+      return '<div class="' + (cfg.avgLast && i === n - 1 ? "avg" : "") + '">' + g + "</div>";
+    }).join("");
+    el.parentNode.appendChild(labels);
+    var legend = document.querySelector('[data-legend="' + id + '"]');
 
-    var shown = false, current = "wan";
-    function draw(set) {
-      current = set;
-      $$(".grp", chart).forEach(function (g, i) {
-        [["base", VDG[set].base[i]], ["ft", VDG[set].ft[i]]].forEach(function (pair) {
-          var b = $(".bar." + pair[0], g);
-          b.style.height = shown ? (100 * pair[1] / VDG.max) + "%" : "0";
-          $("span", b).textContent = pair[1].toFixed(1);
+    function draw() {
+      var series = cfg.data(cfg.state);
+      el.classList.toggle("dense", series.length > 3);
+      el.innerHTML = cfg.groups.map(function (g, i) {
+        return '<div class="grp' + (cfg.avgLast && i === n - 1 ? " avg" : "") + '">' + series.map(function (s) {
+          return '<div class="bar" style="background:' + s.color + '" data-h="' + (100 * s.v[i] / cfg.max) +
+            '"><span>' + s.v[i].toFixed(1) + "</span></div>";
+        }).join("") + "</div>";
+      }).join("");
+      if (legend) legend.innerHTML = series.map(function (s) {
+        return '<span class="li"><span class="sw" style="background:' + s.color + '"></span>' + s.name + "</span>";
+      }).join("");
+      var gain = document.querySelector('[data-gain="' + id + '"]');
+      if (gain) gain.textContent = "avg. +" + (series[1].v[n - 1] - series[0].v[n - 1]).toFixed(1);
+    }
+    function grow() { $$(".bar", el).forEach(function (b) { b.style.height = b.getAttribute("data-h") + "%"; }); }
+    draw();
+    cfg.redraw = function () {
+      draw();
+      if (shown) requestAnimationFrame(function () { requestAnimationFrame(grow); });
+    };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { shown = true; grow(); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(el);
+    } else { shown = true; grow(); }
+  });
+
+  /* ---------- toggles: charts redraw, the ReasonGraft table swaps its body */
+  $$("[data-for]").forEach(function (seg) {
+    var ids = seg.getAttribute("data-for").split(" "), key = seg.getAttribute("data-key");
+    $$("button", seg).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("button", seg).forEach(function (x) { x.classList.toggle("on", x === b); });
+        var set = b.getAttribute("data-set");
+        ids.forEach(function (id) {
+          if (CHARTS[id]) { CHARTS[id].state[key] = set; CHARTS[id].redraw(); return; }
+          $$("#" + id + " tbody").forEach(function (tb) { tb.hidden = tb.getAttribute("data-set") !== set; });
         });
       });
-    }
-    draw("wan");
-    var cio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { shown = true; draw(current); cio.disconnect(); }
-    }, { threshold: 0.3 }) : null;
-    if (cio) { cio.observe(chart); } else { shown = true; draw("wan"); }
-
-    $$("[data-chart-toggle] button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        $$("[data-chart-toggle] button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        shown = true;
-        draw(b.getAttribute("data-set"));
-      });
     });
+  });
+
+  /* ---------- ReasonGraft validation sweep: one small line chart per domain */
+  var sweep = $("#graft-sweep");
+  if (sweep) {
+    var RATIOS = ["1:9", "3:7", "5:5", "7:3", "9:1"];
+    var SW = [
+      { name: "Perception", wan: [77.3, 77.6, 76.7, 69.7, 51.1], ltx: [67.2, 63.8, 55.3, 46.8, 38.8] },
+      { name: "Embodiment", wan: [74.5, 77.1, 75.6, 77.0, 76.8], ltx: [68.4, 70.5, 69.6, 68.0, 61.4] },
+      { name: "Simulation", wan: [66.4, 67.6, 66.9, 64.7, 62.4], ltx: [66.6, 66.5, 65.6, 59.1, 57.9] }
+    ];
+    var W = 300, H = 210, L = 34, R = 14, T = 16, B = 30;
+    sweep.innerHTML = SW.map(function (d) {
+      var all = d.wan.concat(d.ltx);
+      var lo = Math.floor(Math.min.apply(null, all) / 5) * 5, hi = Math.ceil(Math.max.apply(null, all) / 5) * 5;
+      var step = hi - lo > 20 ? 10 : 5;
+      lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+      var x = function (i) { return L + i * (W - L - R) / 4; };
+      var y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo); };
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + d.name + ' validation sweep">';
+      s += '<rect x="' + (x(1) - 22) + '" y="' + (T - 8) + '" width="44" height="' + (H - T - B + 16) + '" rx="9" fill="var(--warm-soft)"/>';
+      for (var t = lo; t <= hi; t += step) {
+        s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--line)"/>';
+        s += '<text x="' + (L - 7) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="tick">' + t + "</text>";
+      }
+      RATIOS.forEach(function (r, i) {
+        s += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" class="tick' + (i === 1 ? " on" : "") + '">' + r + "</text>";
+      });
+      [["ltx", "var(--warm)"], ["wan", "var(--accent)"]].forEach(function (p) {
+        var v = d[p[0]];
+        s += '<polyline fill="none" stroke="' + p[1] + '" stroke-width="2.4" stroke-linejoin="round" points="' +
+          v.map(function (u, i) { return x(i) + "," + y(u); }).join(" ") + '"/>';
+        v.forEach(function (u, i) {
+          s += '<circle cx="' + x(i) + '" cy="' + y(u) + '" r="' + (i === 1 ? 4.8 : 3.2) + '" fill="' + (i === 1 ? p[1] : "#fff") +
+            '" stroke="' + p[1] + '" stroke-width="2"><title>' + RATIOS[i] + ": " + u.toFixed(1) + "</title></circle>";
+        });
+        s += '<text x="' + x(1) + '" y="' + (y(v[1]) + (p[0] === "wan" ? -10 : 20)) + '" text-anchor="middle" class="val" fill="' + p[1] + '">' + v[1].toFixed(1) + "</text>";
+      });
+      return "<figure><figcaption>" + d.name + "</figcaption>" + s + "</svg></figure>";
+    }).join("");
   }
 
   /* ---------- copy BibTeX */
