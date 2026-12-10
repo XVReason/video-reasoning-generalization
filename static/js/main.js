@@ -89,7 +89,7 @@
     c.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") c.style.setProperty("--pos", "50%"); });
   });
 
-  /* ---------- grouped bar charts (numbers from the paper and rebuttal); toggles pick the data set */
+  /* ---------- grouped bar charts (numbers from the paper); toggles pick the data set */
   var C = { base: "#c9d1dc", c1: "#0a5bd3", c2: "#86aaea", c3: "#3a8f7c", c4: "#e0801d" };
   /* visual shift: original and shifted inputs of the same items, drawn side by side on one scale */
   var VDG = {
