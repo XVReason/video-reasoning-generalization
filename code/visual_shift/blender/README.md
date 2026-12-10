@@ -4,7 +4,7 @@ These scene builders produce the visual-shift version of VBVR-Bench (paper Secti
 task family, the procedural generator's task state and its valid solution are mapped to real
 objects, environments, motion, markers and cameras in Blender. The rendered clip keeps the task
 and its answer, and its first frame is the model input. The 500 rendered clips are in
-[`Zane-QIU/XVReason-VisualShift`](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift)
+[`xvreason/VisualShift`](https://huggingface.co/datasets/xvreason/VisualShift)
 (`vbvr_bench_visual_shift/`), together with the recovered task state of each clip
 (`vbvr_bench_visual_shift/inputs/`), and they are scored by `bench/score/vbvr_bench_visual_shift/`.
 

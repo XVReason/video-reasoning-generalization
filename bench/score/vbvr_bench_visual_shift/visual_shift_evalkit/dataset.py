@@ -1,4 +1,4 @@
-"""Load VBVR-Bench Blender (``vbvr_bench_visual_shift/`` of Zane-QIU/XVReason-VisualShift) as evaluation items.
+"""Load VBVR-Bench Blender (``vbvr_bench_visual_shift/`` of xvreason/VisualShift) as evaluation items.
 
 The Hub snapshot carries, per clip, the Blender video, the Blender prompt, the
 camera block and the SHA of the abstract source clip. The recovered abstract

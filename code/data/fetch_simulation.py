@@ -3,7 +3,7 @@
 
 Every row of data/manifests/simulation_manifest.csv.gz names its upstream file, and the
 output tree reproduces our `video_path` exactly, so the captions in
-Zane-QIU/XVReason-Simulation/prompts.jsonl line up without any remapping:
+xvreason/Simulation/prompts.jsonl line up without any remapping:
 
   source          clips   upstream file                                   member
   spatialvid-hq   33,058  SpatialVID/SpatialVID-HQ  videos/<group>.tar.gz  <uuid>.mp4
@@ -50,7 +50,7 @@ CHECKSUMS = os.path.join(REPO, "data/checksums/simulation_md5.csv.gz")
 HUB = "https://huggingface.co/datasets/{repo}/resolve/main/{path}"
 SPATIALVID_REPO = "SpatialVID/SpatialVID-HQ"
 REALCAM_REPO = "MuteApo/RealCam-Vid"
-PROMPTS_REPO = "Zane-QIU/XVReason-Simulation"
+PROMPTS_REPO = "xvreason/Simulation"
 SOURCES = ("spatialvid-hq", "realestate10k", "dl3dv-10k")
 
 

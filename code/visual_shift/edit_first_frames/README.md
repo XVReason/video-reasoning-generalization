@@ -3,7 +3,7 @@
 This pipeline produces the edited first frames of the visual-shift split (paper Section 2.2 and
 Appendix F) for VIPER (309 items), Gen-ViRe (72), V-ReasonBench (193, six VLM-scored tasks) and
 VideoThinkBench (310, eyeballing and visual puzzles). The released images are in
-[`Zane-QIU/XVReason-VisualShift`](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift)
+[`xvreason/VisualShift`](https://huggingface.co/datasets/xvreason/VisualShift)
 (`edited_first_frames/`).
 
 Each first frame is moved into a genuinely real-world scene while the task and its answer stay the

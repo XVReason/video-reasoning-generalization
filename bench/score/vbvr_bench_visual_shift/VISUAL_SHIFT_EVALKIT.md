@@ -64,7 +64,7 @@ The authors' VBVR-EvalKit scores a generated bench video with one rule per famil
 (`_evaluate_task_specific`) and reports the flat per-sample mean as `mean_score`. Those
 rules find the task's elements by **hard-coded color** in 77 of 100 families and
 **diff raw pixels against the abstract GT** in 15. On VBVR-Bench visual shift (the 500 bench
-items re-staged as Blender scenes, `vbvr_bench_visual_shift/` of `Zane-QIU/XVReason-VisualShift`, prompts
+items re-staged as Blender scenes, `vbvr_bench_visual_shift/` of `xvreason/VisualShift`, prompts
 tagged `blender-prompts-v2`) neither survives: an element's color covers a median 0 %
 of its own footprint after restaging, and every pixel differs from the abstract GT. The
 EvalKit therefore scores a *correct* Blender video near zero without raising an error.
@@ -267,7 +267,7 @@ python visual_shift_evalkit_crosscheck.py --evalkit /path/to/VBVR-EvalKit \
 python -m pytest -q tests
 ```
 
-The ground truth is the `vbvr_bench_visual_shift/` folder of `Zane-QIU/XVReason-VisualShift`
+The ground truth is the `vbvr_bench_visual_shift/` folder of `xvreason/VisualShift`
 (videos ~200 MB). Run the full battery on a many-core machine (20 workers, ~35 min), not on
 a laptop. Generated videos may be any resolution and frame count; they
 are resized to the working resolution and time-normalized, as the EvalKit does.

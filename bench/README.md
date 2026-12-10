@@ -42,10 +42,10 @@ from the Hub by repo id:
 
 | | Wan2.2-I2V-A14B | LTX-2.3 |
 |---|---|---|
-| Abstract reasoning | `Zane-QIU/XVReason-Wan2.2-Abstract` | `Zane-QIU/XVReason-LTX2.3-Abstract` |
-| Perception | `Zane-QIU/XVReason-Wan2.2-Perception` | `Zane-QIU/XVReason-LTX2.3-Perception` |
-| Embodiment | `Zane-QIU/XVReason-Wan2.2-Embodiment` | `Zane-QIU/XVReason-LTX2.3-Embodiment` |
-| Simulation | `Zane-QIU/XVReason-Wan2.2-Simulation` | `Zane-QIU/XVReason-LTX2.3-Simulation` |
+| Abstract reasoning | `xvreason/Wan2.2-Abstract` | `xvreason/LTX2.3-Abstract` |
+| Perception | `xvreason/Wan2.2-Perception` | `xvreason/LTX2.3-Perception` |
+| Embodiment | `xvreason/Wan2.2-Embodiment` | `xvreason/LTX2.3-Embodiment` |
+| Simulation | `xvreason/Wan2.2-Simulation` | `xvreason/LTX2.3-Simulation` |
 
 ## Example: VIPER, Abstract-reasoning LoRA on Wan2.2
 
@@ -55,7 +55,7 @@ python bench/prepare.py viper --src data/VIPER                       # -> bench/
 
 for i in $(seq 0 7); do                                             # 8 GPUs, one shard each
   CUDA_VISIBLE_DEVICES=$i python bench/generate.py --bench viper --backbone wan2.2 \
-      --lora Zane-QIU/XVReason-Wan2.2-Abstract --tag wan22abstract --out outputs/viper \
+      --lora xvreason/Wan2.2-Abstract --tag wan22abstract --out outputs/viper \
       --shard $i --num_shards 8 &
 done; wait
 
@@ -171,14 +171,14 @@ Simulation-Calibrated score used in the paper, in three parts:
 ## Visual shift
 
 The visual-shift inputs are in
-[Zane-QIU/XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift):
+[xvreason/VisualShift](https://huggingface.co/datasets/xvreason/VisualShift):
 
 - **VBVR-Bench, Blender re-rendering**: VBVR-Bench's 500 items re-rendered as 3D scenes in Blender
   (renderer: `code/visual_shift/blender/`). It is scored as its own benchmark:
   ```bash
   python bench/prepare.py vbvr_bench_visual_shift --src data/XVReason-VisualShift/vbvr_bench_visual_shift
   python bench/generate.py --bench vbvr_bench_visual_shift --backbone wan2.2 --tag wan22abstract \
-      --lora Zane-QIU/XVReason-Wan2.2-Abstract --out outputs/vbvr_bench_visual_shift
+      --lora xvreason/Wan2.2-Abstract --out outputs/vbvr_bench_visual_shift
   python bench/score/vbvr_bench_visual_shift/run.py --model_path outputs/vbvr_bench_visual_shift \
       --model_name wan22abstract --gt_base data/XVReason-VisualShift/vbvr_bench_visual_shift \
       --abstract_root data/VBVR-Bench-Data --output_dir results/vbvr_bench_visual_shift

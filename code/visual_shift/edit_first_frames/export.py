@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the edits as edited_first_frames/<bench>/ in the layout of Zane-QIU/XVReason-VisualShift.
+"""Write the edits as edited_first_frames/<bench>/ in the layout of xvreason/VisualShift.
 
 index.csv (id, file, source) plus one image per item: the accepted edit (source = edited), or the
 benchmark's own first frame (source = original) when the writer chose not to edit the item or no edit

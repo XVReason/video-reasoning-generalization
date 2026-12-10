@@ -25,7 +25,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("--bench", required=True, help="vbvr_bench_visual_shift/ of Zane-QIU/XVReason-VisualShift")
+    ap.add_argument("--bench", required=True, help="vbvr_bench_visual_shift/ of xvreason/VisualShift")
     ap.add_argument(
         "--state-root", default=None, help="<family>/<sample>/input.json recovered states"
     )

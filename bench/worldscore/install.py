@@ -8,7 +8,7 @@
 /path/to/WorldScore is github.com/haoyi-duan/WorldScore (we used 344983c) with its environment
 set up and the dataset (Howieeeee/WorldScore) under $DATA_PATH/WorldScore-Dataset. --lora_dir
 holds the Hub adapters side by side, e.g. from
-    hf download Zane-QIU/XVReason-Wan2.2-Abstract --local-dir /ckpt/xvreason/XVReason-Wan2.2-Abstract
+    hf download xvreason/Wan2.2-Abstract --local-dir /ckpt/xvreason/XVReason-Wan2.2-Abstract
 
 It adds, for each backbone, a base model and one model per released adapter:
     xvr_wan22_base  xvr_wan22_abstract  xvr_wan22_perception  xvr_wan22_embodiment  xvr_wan22_simulation

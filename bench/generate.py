@@ -8,7 +8,7 @@ GPU / driver nondeterminism.
 
   # the paper's Abstract-reasoning LoRA on VIPER
   python bench/generate.py --bench viper --backbone wan2.2 \
-      --lora Zane-QIU/XVReason-Wan2.2-Abstract --tag wan22abstract --out outputs/viper
+      --lora xvreason/Wan2.2-Abstract --tag wan22abstract --out outputs/viper
 
   # base model, first 20 items only, 8 GPUs
   for i in $(seq 0 7); do CUDA_VISIBLE_DEVICES=$i python bench/generate.py --bench vreasonbench \
@@ -17,7 +17,7 @@ GPU / driver nondeterminism.
 --lora takes a Hub repo id or a local directory holding the adapter files
 (high_noise.safetensors + low_noise.safetensors for Wan2.2, adapter.safetensors for LTX-2.3).
 A repo id may name a folder of the repo: the Abstract repos keep the data-scaling checkpoints in
-10k/ 50k/ 200k/ 500k/, e.g. --lora Zane-QIU/XVReason-Wan2.2-Abstract/200k.
+10k/ 50k/ 200k/ 500k/, e.g. --lora xvreason/Wan2.2-Abstract/200k.
 --tag names the run inside the output tree wherever the benchmark's scorer reads a model name
 from it; keep it free of '_' (V-ReasonBench splits file names on '_').
 
@@ -108,7 +108,7 @@ def resolve_lora(spec, backbone):
         return None
     d = Path(spec)
     if not d.exists():
-        # "<user>/<repo>" or "<user>/<repo>/<folder>", e.g. Zane-QIU/XVReason-Wan2.2-Abstract/200k
+        # "<user>/<repo>" or "<user>/<repo>/<folder>", e.g. xvreason/Wan2.2-Abstract/200k
         from huggingface_hub import snapshot_download
         parts = spec.split("/")
         repo, sub = "/".join(parts[:2]), "/".join(parts[2:])

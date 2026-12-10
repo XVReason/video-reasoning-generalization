@@ -54,7 +54,7 @@ def vbvr_bench(src, work):
 
 
 def vbvr_bench_visual_shift(src, work):
-    """src: the `vbvr_bench_visual_shift/` folder of Zane-QIU/XVReason-VisualShift.
+    """src: the `vbvr_bench_visual_shift/` folder of xvreason/VisualShift.
 
     Each Blender clip replaces one VBVR-Bench item one-to-one; the model is conditioned on its
     frame 0 and the Blender-scene prompt. Frame 0 ships as a PNG (first_frames/) so nobody has
@@ -224,7 +224,7 @@ def main():
     ap.add_argument("--src", required=True, help="the benchmark's official download (see bench/README.md)")
     ap.add_argument("--ids", default=None, help="ID list (default: bench/ids/<bench>.*, the paper's subset)")
     ap.add_argument("--visual_shift", default=None,
-                    help="edited_first_frames/<bench>/ of Zane-QIU/XVReason-VisualShift: replace each "
+                    help="edited_first_frames/<bench>/ of xvreason/VisualShift: replace each "
                          "item's first frame with its visually shifted version (prompts unchanged)")
     ap.add_argument("--out_dir", default=str(HERE / "manifests"))
     args = ap.parse_args()

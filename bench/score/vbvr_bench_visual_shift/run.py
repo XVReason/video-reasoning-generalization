@@ -31,7 +31,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--model_path", required=True, help="directory of generated videos")
-    ap.add_argument("--gt_base", required=True, help="vbvr_bench_visual_shift/ of Zane-QIU/XVReason-VisualShift")
+    ap.add_argument("--gt_base", required=True, help="vbvr_bench_visual_shift/ of xvreason/VisualShift")
     ap.add_argument("--state_root", default=None)
     ap.add_argument("--abstract_root", default=None)
     ap.add_argument("--output_dir", default=None)

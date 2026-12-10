@@ -1,8 +1,8 @@
 # Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation
 
-🌐 [Project page](https://zane-zyqiu.github.io/xvreason) &middot;
-🤗 [Models](https://huggingface.co/collections/Zane-QIU/xvreason-models-6a92baa324390954fedde999) &middot;
-🤗 [Datasets](https://huggingface.co/collections/Zane-QIU/xvreason-datasets-6a92baa6e710781835aed649)
+🌐 [Project page](https://xvreason.github.io/xvreason) &middot;
+🤗 [Models](https://huggingface.co/collections/xvreason/xvreason-models-6b1a4bb454c4871e3d9487c7) &middot;
+🤗 [Datasets](https://huggingface.co/collections/xvreason/xvreason-datasets-6b1a4bb8d620b25c1217bb07)
 
 <p align="center"><img src="assets/teaser.png" width="100%" alt="XVReason overview"></p>
 
@@ -33,21 +33,21 @@ and beats in-domain fine-tuning on all three application domains, with no extra 
 
 | | What | Where |
 |---|---|---|
-| **Models** | Four domain LoRAs for each of Wan2.2-I2V-A14B and LTX-2.3 (8 adapters, 50K clips each) | [🤗 Models](https://huggingface.co/collections/Zane-QIU/xvreason-models-6a92baa324390954fedde999) |
+| **Models** | Four domain LoRAs for each of Wan2.2-I2V-A14B and LTX-2.3 (8 adapters, 50K clips each) | [🤗 Models](https://huggingface.co/collections/xvreason/xvreason-models-6b1a4bb454c4871e3d9487c7) |
 | **ReasonGraft** | Weight-space merge of a reasoning and an in-domain LoRA | [`code/scripts/merge_loras.py`](code/scripts/merge_loras.py) |
 | **Training data** | Per domain: redistributable video, or a manifest plus a fetch or rebuild script | [Training data](#training-data) |
 | **XVReason-Bench** | The perception benchmark, item lists for every benchmark, and the scoring code | [`bench/`](bench/README.md) |
-| **Visual-shift split** | 884 first frames for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench (363 moved into real-world scenes; the rest keep the benchmark's original frame) and 500 Blender re-renderings of VBVR-Bench | [🤗 XVReason-VisualShift](https://huggingface.co/datasets/Zane-QIU/XVReason-VisualShift), [`code/visual_shift/`](code/visual_shift/) |
+| **Visual-shift split** | 884 first frames for VIPER, Gen-ViRe, V-ReasonBench and VideoThinkBench (363 moved into real-world scenes; the rest keep the benchmark's original frame) and 500 Blender re-renderings of VBVR-Bench | [🤗 XVReason-VisualShift](https://huggingface.co/datasets/xvreason/VisualShift), [`code/visual_shift/`](code/visual_shift/) |
 | **Task types** | Reasoning / instruction-following label of each VBVR task type | [`data/vbvr_task_types/`](data/vbvr_task_types/) |
 
 The eight adapters, loaded by Hub repo id:
 
 | Domain | Wan2.2-I2V-A14B | LTX-2.3 |
 |---|---|---|
-| Abstract reasoning (the paper's Reasoning FT) | [`Zane-QIU/XVReason-Wan2.2-Abstract`](https://huggingface.co/Zane-QIU/XVReason-Wan2.2-Abstract) | [`Zane-QIU/XVReason-LTX2.3-Abstract`](https://huggingface.co/Zane-QIU/XVReason-LTX2.3-Abstract) |
-| Perception | [`Zane-QIU/XVReason-Wan2.2-Perception`](https://huggingface.co/Zane-QIU/XVReason-Wan2.2-Perception) | [`Zane-QIU/XVReason-LTX2.3-Perception`](https://huggingface.co/Zane-QIU/XVReason-LTX2.3-Perception) |
-| Embodiment | [`Zane-QIU/XVReason-Wan2.2-Embodiment`](https://huggingface.co/Zane-QIU/XVReason-Wan2.2-Embodiment) | [`Zane-QIU/XVReason-LTX2.3-Embodiment`](https://huggingface.co/Zane-QIU/XVReason-LTX2.3-Embodiment) |
-| Simulation | [`Zane-QIU/XVReason-Wan2.2-Simulation`](https://huggingface.co/Zane-QIU/XVReason-Wan2.2-Simulation) | [`Zane-QIU/XVReason-LTX2.3-Simulation`](https://huggingface.co/Zane-QIU/XVReason-LTX2.3-Simulation) |
+| Abstract reasoning (the paper's Reasoning FT) | [`xvreason/Wan2.2-Abstract`](https://huggingface.co/xvreason/Wan2.2-Abstract) | [`xvreason/LTX2.3-Abstract`](https://huggingface.co/xvreason/LTX2.3-Abstract) |
+| Perception | [`xvreason/Wan2.2-Perception`](https://huggingface.co/xvreason/Wan2.2-Perception) | [`xvreason/LTX2.3-Perception`](https://huggingface.co/xvreason/LTX2.3-Perception) |
+| Embodiment | [`xvreason/Wan2.2-Embodiment`](https://huggingface.co/xvreason/Wan2.2-Embodiment) | [`xvreason/LTX2.3-Embodiment`](https://huggingface.co/xvreason/LTX2.3-Embodiment) |
+| Simulation | [`xvreason/Wan2.2-Simulation`](https://huggingface.co/xvreason/Wan2.2-Simulation) | [`xvreason/LTX2.3-Simulation`](https://huggingface.co/xvreason/LTX2.3-Simulation) |
 
 ## Quick start
 
@@ -55,7 +55,7 @@ Generation runs on [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-St
 in the paper was produced with the fork at `Video-Reason/VBVR-Wan2.2@14883ca`.
 
 ```bash
-git clone https://github.com/Zane-ZYQiu/xvreason && cd xvreason
+git clone https://github.com/XVReason/xvreason && cd xvreason
 pip install git+https://github.com/Video-Reason/VBVR-Wan2.2@14883ca
 pip install huggingface_hub pandas pyarrow opencv-python-headless
 ```
@@ -67,7 +67,7 @@ on Wan2.2 (base models and adapters download on first use):
 hf download Monosail/VIPER --repo-type dataset --local-dir data/VIPER
 python bench/prepare.py viper --src data/VIPER                 # -> bench/manifests/viper.json (309 items)
 python bench/generate.py --bench viper --backbone wan2.2 \
-    --lora Zane-QIU/XVReason-Wan2.2-Abstract --tag wan22abstract --out outputs/viper
+    --lora xvreason/Wan2.2-Abstract --tag wan22abstract --out outputs/viper
 OPENAI_API_KEY=... bash bench/score/viper/eval.sh --viper_repo /path/to/VIPER \
     --videos outputs/viper --tag wan22abstract
 ```
@@ -79,8 +79,8 @@ Omit `--lora` for the base model. `--shard i --num_shards N` splits generation a
 expert, then pass the merged folder to `--lora`:
 
 ```bash
-hf download Zane-QIU/XVReason-Wan2.2-Abstract --local-dir ckpt/abstract
-hf download Zane-QIU/XVReason-Wan2.2-Perception --local-dir ckpt/perception
+hf download xvreason/Wan2.2-Abstract --local-dir ckpt/abstract
+hf download xvreason/Wan2.2-Perception --local-dir ckpt/perception
 for e in high_noise low_noise; do
   python code/scripts/merge_loras.py --method concat --scale1 0.3 --scale2 0.7 \
       --lora1 ckpt/abstract/$e.safetensors --lora2 ckpt/perception/$e.safetensors \
@@ -94,7 +94,7 @@ For LTX-2.3, merge the single `adapter.safetensors` the same way.
 ## Results
 
 <details open>
-<summary><b>Training clips</b>, one per domain (more on the <a href="https://zane-zyqiu.github.io/xvreason">project page</a>)</summary>
+<summary><b>Training clips</b>, one per domain (more on the <a href="https://xvreason.github.io/xvreason">project page</a>)</summary>
 
 | Abstract reasoning | Perception | Embodied manipulation | World simulation |
 |:---:|:---:|:---:|:---:|
@@ -160,10 +160,10 @@ from the upstream release, checking each against its md5.
 | Domain | Source | How to get it |
 |---|---|---|
 | Abstract reasoning | [VBVR](https://huggingface.co/datasets/Video-Reason/VBVR-Dataset) | public upstream; task-type labels in `data/vbvr_task_types/` |
-| Perception | COCO 2017 | rebuilt from your COCO download, see below; [🤗 XVReason-Perception](https://huggingface.co/datasets/Zane-QIU/XVReason-Perception) has the parameters and the edge ground truth |
-| Embodied manipulation | DROID, RoboTwin 2.0 | [🤗 XVReason-Embodiment](https://huggingface.co/datasets/Zane-QIU/XVReason-Embodiment) |
+| Perception | COCO 2017 | rebuilt from your COCO download, see below; [🤗 XVReason-Perception](https://huggingface.co/datasets/xvreason/Perception) has the parameters and the edge ground truth |
+| Embodied manipulation | DROID, RoboTwin 2.0 | [🤗 XVReason-Embodiment](https://huggingface.co/datasets/xvreason/Embodiment) |
 | | RoVid-X (100,000 clips) | `python code/data/fetch_rovidx.py --out ./rovidx` |
-| Simulation | SpatialVID-HQ; RealEstate10K and DL3DV-10K via RealCam-Vid | captions in [🤗 XVReason-Simulation](https://huggingface.co/datasets/Zane-QIU/XVReason-Simulation); video via `python code/data/fetch_simulation.py --out ./simulation` |
+| Simulation | SpatialVID-HQ; RealEstate10K and DL3DV-10K via RealCam-Vid | captions in [🤗 XVReason-Simulation](https://huggingface.co/datasets/xvreason/Simulation); video via `python code/data/fetch_simulation.py --out ./simulation` |
 
 **RoVid-X.** `fetch_rovidx.py` streams the 256 upstream shards of `DAGroup-PKU/RoVid-X` and keeps
 the 100,000 selected clips as `video/<id>.mp4`, plus `prompts.jsonl` with our captions. The
