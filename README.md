@@ -1,6 +1,6 @@
 # Video Reasoning Generalizes to Perception, Embodiment, and Real-World Simulation
 
-🌐 [Project page](https://xvreason.github.io/xvreason) &middot;
+🌐 [Project page](https://xvreason.github.io/video-reasoning-generalization) &middot;
 🤗 [Models](https://huggingface.co/collections/xvreason/xvreason-models-6b1a4bb454c4871e3d9487c7) &middot;
 🤗 [Datasets](https://huggingface.co/collections/xvreason/xvreason-datasets-6b1a4bb8d620b25c1217bb07)
 
@@ -55,7 +55,7 @@ Generation runs on [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-St
 in the paper was produced with the fork at `Video-Reason/VBVR-Wan2.2@14883ca`.
 
 ```bash
-git clone https://github.com/XVReason/xvreason && cd xvreason
+git clone https://github.com/XVReason/video-reasoning-generalization && cd video-reasoning-generalization
 pip install git+https://github.com/Video-Reason/VBVR-Wan2.2@14883ca
 pip install huggingface_hub pandas pyarrow opencv-python-headless
 ```
@@ -94,7 +94,7 @@ For LTX-2.3, merge the single `adapter.safetensors` the same way.
 ## Results
 
 <details open>
-<summary><b>Training clips</b>, one per domain (more on the <a href="https://xvreason.github.io/xvreason">project page</a>)</summary>
+<summary><b>Training clips</b>, one per domain (more on the <a href="https://xvreason.github.io/video-reasoning-generalization">project page</a>)</summary>
 
 | Abstract reasoning | Perception | Embodied manipulation | World simulation |
 |:---:|:---:|:---:|:---:|
